@@ -199,27 +199,42 @@ namespace
     void testStateTransitions()
     {
         AnimationFSM state;
-        require(!state.update(false, false, true), "Idle remains idle after its loop");
-        state.update(true, false, false);
+        auto update = [&](bool moving, bool airborne, bool finished)
+        {
+            LocomotionMotion motion;
+            motion.wants_move = moving;
+            motion.horizontal_speed = moving ? 2.f : 0.f;
+            motion.airborne = airborne;
+            return state.update(motion, finished, finished ? 1.f : 0.f);
+        };
+        require(!update(false, false, true), "Idle remains idle after its loop");
+        update(true, false, false);
         require(std::string(state.getStateName()) == "walk_start", "Movement begins with walk start");
-        state.update(true, true, true);
+        update(true, true, true);
         require(std::string(state.getStateName()) == "jump_start", "Jump has priority over walk completion");
-        state.update(true, false, false);
+        update(true, false, false);
         require(std::string(state.getStateName()) == "jump_end", "Early landing interrupts jump start");
-        state.update(false, true, false);
+        update(false, true, false);
         require(std::string(state.getStateName()) == "jump_start", "A new jump interrupts landing");
-        state.update(false, true, true);
+        update(false, true, true);
         require(std::string(state.getStateName()) == "jump_loop", "Completed takeoff enters flight loop");
-        state.update(false, false, false);
-        state.update(true, false, true);
+        update(false, false, false);
+        update(true, false, true);
         require(std::string(state.getStateName()) == "walk_run", "Moving landing resumes locomotion");
-        state.update(false, false, false);
+        update(false, false, false);
         require(std::string(state.getStateName()) == "walk_stop", "Stopping plays walk stop");
-        state.update(true, false, false);
+        update(true, false, false);
         require(std::string(state.getStateName()) == "walk_start", "Movement interrupts walk stop");
-        state.update(false, false, false);
-        state.update(false, false, true);
+        update(false, false, false);
+        update(false, false, true);
         require(std::string(state.getStateName()) == "idle", "Completed stop returns to idle");
+        LocomotionMotion motion;
+        motion.just_landed = true;
+        state.update(motion, false, 0.f);
+        motion.just_landed = false;
+        motion.horizontal_speed = 1.f;
+        state.update(motion, false, 0.13f);
+        require(state.getState() == AnimationFSM::State::walk_stop, "Landing while braking enters stop before the clip ends");
     }
 
     // Exposes protected resource data for assertions without changing runtime visibility.

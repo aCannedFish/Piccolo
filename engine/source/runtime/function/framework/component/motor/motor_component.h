@@ -2,6 +2,7 @@
 
 #include "runtime/resource/res_type/components/motor.h"
 
+#include "runtime/function/animation/locomotion_motion.h"
 #include "runtime/function/controller/character_controller.h"
 #include "runtime/function/framework/component/component.h"
 
@@ -42,6 +43,7 @@ namespace Piccolo
 
         float getSpeedRatio() const { return m_move_speed_ratio; }
         bool  getIsMoving() const { return m_is_moving; }
+        const LocomotionMotion& getLocomotionMotion() const { return m_motion; }
         bool isJumping() const
         {
             return m_jump_state != JumpState::idle;
@@ -68,6 +70,8 @@ namespace Piccolo
         Vector3 m_desired_horizontal_move_direction;
         Vector3 m_jump_initial_velocity;
         Vector3 m_target_position;
+
+        LocomotionMotion m_motion;
 
         MotorState m_motor_state {MotorState::moving};
         JumpState  m_jump_state {JumpState::idle};

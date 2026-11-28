@@ -18,16 +18,14 @@ namespace Piccolo
         m_skeleton.buildSkeleton(*skeleton_res);
         m_animation_fsm = AnimationFSM();
         m_state_phase   = 0.f;
+        m_state_time = 0.f;
     }
 
     void AnimationComponent::tick(float delta_time)
     {
         const auto            parent      = m_parent_object.lock();
         const MotorComponent* motor       = parent ? parent->tryGetComponentConst(MotorComponent) : nullptr;
-        const float           speed_ratio = motor ? motor->getSpeedRatio() : 0.f;
-        const bool            is_moving   = motor && motor->getIsMoving() && speed_ratio > 0.01f;
-        const bool            is_jumping  = motor && motor->isJumping();
-        updateAnimation(delta_time, speed_ratio, is_moving, is_jumping);
+        updateAnimation(delta_time, motor ? motor->getLocomotionMotion() : LocomotionMotion {});
     }
 
     namespace
@@ -76,12 +74,25 @@ namespace Piccolo
 
     void AnimationComponent::updateAnimation(float delta_time, float speed_ratio, bool is_moving, bool is_jumping)
     {
+        // Preview callers supply speed in multiples of the default player's 2 m/s walk speed.
+        LocomotionMotion motion;
+        motion.wants_move = is_moving;
+        motion.airborne = is_jumping;
+        motion.speed_ratio = speed_ratio;
+        motion.horizontal_speed = speed_ratio * 2.f;
+        motion.horizontal_distance = motion.horizontal_speed * std::max(delta_time, 0.f);
+        updateAnimation(delta_time, motion);
+    }
+
+    void AnimationComponent::updateAnimation(float delta_time, const LocomotionMotion& motion)
+    {
         BlendState* active_blend = &m_animation_res.blend_state;
         if (m_animation_res.use_locomotion)
         {
-            if (m_animation_fsm.update(is_moving, is_jumping, m_state_phase >= 1.f))
+            if (m_animation_fsm.update(motion, m_state_phase >= 1.f, m_state_time))
             {
                 m_state_phase = 0.f;
+                m_state_time = 0.f;
             }
             auto&      states = m_animation_res.locomotion_states;
             const auto state  = std::find_if(states.begin(), states.end(), [this](const AnimationStateRes& resource) {
@@ -91,7 +102,8 @@ namespace Piccolo
             {
                 throw std::invalid_argument(std::string("Missing animation state: ") + m_animation_fsm.getStateName());
             }
-            updateSpeedWeights(*state, speed_ratio);
+            m_state_time += std::max(delta_time, 0.f);
+            updateSpeedWeights(*state, motion.speed_ratio);
             active_blend = &state->blend_state;
 
             // Shared phase keeps blended walk and run footfalls synchronized.

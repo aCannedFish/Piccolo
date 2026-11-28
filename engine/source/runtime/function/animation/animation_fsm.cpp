@@ -2,27 +2,34 @@
 
 namespace Piccolo
 {
-    bool AnimationFSM::update(bool is_moving, bool is_jumping, bool clip_finished)
+    bool AnimationFSM::update(const LocomotionMotion& motion, bool clip_finished, float state_time)
     {
         const State previous = m_state;
+        // Holding a direction against a wall should not repeatedly start and stop a stride.
+        const bool walking = motion.wants_move && motion.horizontal_speed > 0.02f;
+        if (motion.just_landed)
+        {
+            m_state = State::jump_end;
+            return previous != m_state;
+        }
         switch (m_state)
         {
             case State::idle:
-                if (is_jumping)
+                if (motion.airborne)
                 {
                     m_state = State::jump_start;
                 }
-                else if (is_moving)
+                else if (walking)
                 {
                     m_state = State::walk_start;
                 }
                 break;
             case State::walk_start:
-                if (is_jumping)
+                if (motion.airborne)
                 {
                     m_state = State::jump_start;
                 }
-                else if (!is_moving)
+                else if (!motion.wants_move)
                 {
                     m_state = State::walk_stop;
                 }
@@ -32,21 +39,21 @@ namespace Piccolo
                 }
                 break;
             case State::walk_run:
-                if (is_jumping)
+                if (motion.airborne)
                 {
                     m_state = State::jump_start;
                 }
-                else if (!is_moving)
+                else if (!motion.wants_move)
                 {
                     m_state = State::walk_stop;
                 }
                 break;
             case State::walk_stop:
-                if (is_jumping)
+                if (motion.airborne)
                 {
                     m_state = State::jump_start;
                 }
-                else if (is_moving)
+                else if (walking)
                 {
                     m_state = State::walk_start;
                 }
@@ -56,7 +63,7 @@ namespace Piccolo
                 }
                 break;
             case State::jump_start:
-                if (!is_jumping)
+                if (!motion.airborne)
                 {
                     m_state = State::jump_end;
                 }
@@ -66,19 +73,23 @@ namespace Piccolo
                 }
                 break;
             case State::jump_loop:
-                if (!is_jumping)
+                if (!motion.airborne)
                 {
                     m_state = State::jump_end;
                 }
                 break;
             case State::jump_end:
-                if (is_jumping)
+                if (motion.airborne)
                 {
                     m_state = State::jump_start;
                 }
+                else if (state_time >= 0.12f && motion.horizontal_speed > 0.1f)
+                {
+                    m_state = motion.wants_move ? State::walk_run : State::walk_stop;
+                }
                 else if (clip_finished)
                 {
-                    m_state = is_moving ? State::walk_run : State::idle;
+                    m_state = walking ? State::walk_run : State::idle;
                 }
                 break;
         }

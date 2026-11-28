@@ -52,6 +52,8 @@ namespace Piccolo
 
     void MotorComponent::tickPlayerMotor(float delta_time)
     {
+        m_motion = {};
+        m_motion.airborne = isJumping();
         if (!m_parent_object.lock())
             return;
 
@@ -73,12 +75,24 @@ namespace Piccolo
         if (command >= (unsigned int)GameCommand::invalid)
             return;
 
+        const bool was_airborne = isJumping();
+        const Vector3 start = transform_component->getPosition();
         calculatedDesiredHorizontalMoveSpeed(command, delta_time);
         calculatedDesiredVerticalMoveSpeed(command, delta_time);
         calculatedDesiredMoveDirection(command, transform_component->getRotation());
         calculateDesiredDisplacement(delta_time);
         calculateTargetPosition(transform_component->getPosition());
 
+        Vector3 horizontal_delta = m_target_position - start;
+        horizontal_delta.z = 0.f;
+        m_motion.horizontal_distance = horizontal_delta.length();
+        if (delta_time > 0.f && m_motor_res.m_move_speed > 0.f)
+        {
+            m_motion.horizontal_speed = m_motion.horizontal_distance / delta_time;
+            m_motion.speed_ratio = m_motion.horizontal_speed / m_motor_res.m_move_speed;
+        }
+        m_motion.airborne = isJumping();
+        m_motion.just_landed = was_airborne && !m_motion.airborne;
         transform_component->setPosition(m_target_position);
     }
 
@@ -88,6 +102,7 @@ namespace Piccolo
                                  (unsigned int)GameCommand::left | (unsigned int)GameCommand::right) &
                                 command;
         has_move_command &= ((unsigned int)GameCommand::free_carema & command) == 0;
+        m_motion.wants_move = has_move_command;
         bool has_sprint_command = (unsigned int)GameCommand::sprint & command;
 
         bool  is_acceleration    = false;

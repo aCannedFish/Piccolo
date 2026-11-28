@@ -1,5 +1,7 @@
 #pragma once
 
+#include "runtime/function/animation/locomotion_motion.h"
+
 namespace Piccolo
 {
     // Selects locomotion phases from motor contacts and one-shot playback completion.
@@ -18,7 +20,8 @@ namespace Piccolo
             jump_end
         };
 
-        bool        update(bool is_moving, bool is_jumping, bool clip_finished);
+        bool        update(const LocomotionMotion& motion, bool clip_finished, float state_time);
+        State getState() const { return m_state; }
         const char* getStateName() const;
         bool        isLooping() const;
 

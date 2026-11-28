@@ -22,6 +22,7 @@ namespace Piccolo
 
         // Explicit motor signals let gameplay and preview tools use the same playback path.
         void updateAnimation(float delta_time, float speed_ratio, bool is_moving, bool is_jumping);
+        void updateAnimation(float delta_time, const LocomotionMotion& motion);
         const char* getAnimationStateName() const;
 
         const AnimationResult& getResult() const;
@@ -34,6 +35,7 @@ namespace Piccolo
 
         Skeleton m_skeleton;
         AnimationFSM m_animation_fsm;
+        float m_state_time {0.f};
         float m_state_phase {0.f};
     };
 } // namespace Piccolo
