@@ -4,6 +4,9 @@
 #include "runtime/function/framework/component/motor/motor_component.h"
 #include "runtime/function/framework/component/transform/transform_component.h"
 #include "runtime/function/framework/object/object.h"
+#include "runtime/function/framework/world/world_manager.h"
+#include "runtime/function/global/global_context.h"
+#include "runtime/function/physics/physics_scene.h"
 
 #include <algorithm>
 #include <stdexcept>
@@ -20,6 +23,8 @@ namespace Piccolo
         buildGaitProfiles(*skeleton_res);
         m_has_pose = false;
         m_facing_yaw = 0.f;
+        m_last_actor_height.reset();
+        m_mesh_height_offset = 0.f;
         m_last_base_pose.clear();
         m_foot_locks = {};
         m_contact = {};
@@ -37,7 +42,9 @@ namespace Piccolo
         const auto* transform = parent ? parent->tryGetComponentConst(TransformComponent) : nullptr;
         // Use the same transform buffer as MeshComponent when converting foot anchors.
         const Transform* model = transform ? &transform->getTransformConst() : nullptr;
-        updateAnimation(delta_time, motor ? motor->getLocomotionMotion() : LocomotionMotion {}, model);
+        const auto& world = g_runtime_global_context.m_world_manager;
+        const auto scene = (motor && world) ? world->getCurrentActivePhysicsScene().lock() : nullptr;
+        updateAnimation(delta_time, motor ? motor->getLocomotionMotion() : LocomotionMotion {}, model, scene.get());
     }
 
     namespace
@@ -213,7 +220,8 @@ namespace Piccolo
         updateAnimation(delta_time, motion);
     }
 
-    void AnimationComponent::updateAnimation(float delta_time, const LocomotionMotion& motion, const Transform* model)
+    void AnimationComponent::updateAnimation(float delta_time, const LocomotionMotion& motion, const Transform* model,
+                                             PhysicsScene* scene)
     {
         BlendState* active_blend = &m_animation_res.blend_state;
         if (m_animation_res.use_locomotion)
@@ -312,7 +320,8 @@ namespace Piccolo
         {
             const float dt = std::max(0.f, delta_time);
             updateMeshFacing(*model, motion, dt);
-            applyFootLocks(getMeshTransform(*model), dt, motion.airborne);
+            updateGroundHeight(model->m_position.z, motion, dt);
+            applyFootLocks(getMeshTransform(*model), dt, motion.airborne, scene);
         }
         else
         {
@@ -324,6 +333,7 @@ namespace Piccolo
     Transform AnimationComponent::getMeshTransform(const Transform& actor) const
     {
         Transform mesh = actor;
+        mesh.m_position.z += m_mesh_height_offset;
         mesh.m_rotation = actor.m_rotation * Quaternion(Radian(m_facing_yaw), Vector3::UNIT_Z);
         return mesh;
     }
@@ -344,7 +354,23 @@ namespace Piccolo
         m_facing_yaw = std::remainder(m_facing_yaw + std::clamp(error * response, -max_turn, max_turn), Math_TWO_PI);
     }
 
-    void AnimationComponent::applyFootLocks(const Transform& model, float dt, bool airborne)
+    void AnimationComponent::updateGroundHeight(float height, const LocomotionMotion& motion, float dt)
+    {
+        const float change = height - m_last_actor_height.value_or(height);
+        m_last_actor_height = height;
+        if (motion.airborne || motion.just_landed || std::abs(change) > 0.32f)
+        {
+            m_mesh_height_offset = 0.f;
+            return;
+        }
+
+        // Tread collisions can raise the capsule several centimetres in one tick.
+        // Ease the displayed body toward that height while leaving the collision shape exact.
+        const float retention = std::exp(-18.f * dt);
+        m_mesh_height_offset = std::clamp((m_mesh_height_offset - change) * retention, -0.15f, 0.15f);
+    }
+
+    void AnimationComponent::applyFootLocks(const Transform& model, float dt, bool airborne, PhysicsScene* scene)
     {
         if (std::abs(model.m_scale.x * model.m_scale.y * model.m_scale.z) < 1e-6f)
         {
@@ -369,6 +395,23 @@ namespace Piccolo
                 if (lock.weight == 0.f)
                 {
                     lock.world_toe = to_world.transformAffine(toe);
+                    if (scene)
+                    {
+                        // Each foot can land on a different tread. Acquire the anchor from
+                        // the walkable surface below that toe, once at the start of stance.
+                        const Vector3 origin = lock.world_toe + Vector3::UNIT_Z * 0.32f;
+                        std::vector<PhysicsHitInfo> ground;
+                        if (!scene->raycast(origin, Vector3::NEGATIVE_UNIT_Z, 0.67f, ground) ||
+                            ground.front().hit_normal.z < 0.7071068f)
+                        {
+                            continue;
+                        }
+                        const float sole_height = ground.front().hit_position.z + 0.01f;
+                        if (std::abs(sole_height - lock.world_toe.z) > 0.035f)
+                        {
+                            lock.world_toe.z = sole_height;
+                        }
+                    }
                 }
                 lock.planted = true;
             }

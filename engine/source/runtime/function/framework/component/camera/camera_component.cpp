@@ -5,6 +5,7 @@
 
 #include "runtime/function/character/character.h"
 #include "runtime/function/framework/component/transform/transform_component.h"
+#include "runtime/function/framework/component/animation/animation_component.h"
 #include "runtime/function/framework/level/level.h"
 #include "runtime/function/framework/object/object.h"
 #include "runtime/function/framework/world/world_manager.h"
@@ -128,9 +129,17 @@ namespace Piccolo
         const float horizontal_offset = param->m_horizontal_offset;
         Vector3     offset            = Vector3(0, horizontal_offset, vertical_offset);
 
-        Vector3 center_pos = current_character->getPosition() + Vector3::UNIT_Z * vertical_offset;
-        m_position =
-            current_character->getRotation() * param->m_cursor_pitch * offset + current_character->getPosition();
+        Vector3 follow_position = current_character->getPosition();
+        const auto actor = current_character->getObject().lock();
+        const auto* animation = actor ? actor->tryGetComponentConst(AnimationComponent) : nullptr;
+        const auto* transform = actor ? actor->tryGetComponentConst(TransformComponent) : nullptr;
+        if (animation && transform)
+        {
+            // Follow the same visual height as the mesh during supported stair movement.
+            follow_position.z = animation->getMeshTransform(transform->getTransformConst()).m_position.z;
+        }
+        Vector3 center_pos = follow_position + Vector3::UNIT_Z * vertical_offset;
+        m_position = current_character->getRotation() * param->m_cursor_pitch * offset + follow_position;
 
         m_forward = center_pos - m_position;
         m_up = current_character->getRotation() * param->m_cursor_pitch * Vector3::UNIT_Z;

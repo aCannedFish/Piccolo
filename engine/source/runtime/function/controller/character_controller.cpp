@@ -39,6 +39,7 @@ namespace Piccolo
     namespace
     {
         constexpr float kContactOffset        = 0.005f;
+        constexpr float kMaxStepHeight = 0.30f; // The default stairs have 0.25 m risers.
         constexpr float kGroundProbeDistance  = 0.05f;
         constexpr float kMinimumGroundNormalZ = 0.7071068f;
 
@@ -63,11 +64,62 @@ namespace Piccolo
             }
             return false;
         }
+
+        // A capsule resting on a sharp tread edge can return a nearly horizontal normal.
+        // Verify the top face just inside that edge before treating it as stair support.
+        bool isTreadEdge(PhysicsScene& scene, const PhysicsHitInfo& edge)
+        {
+            if (edge.hit_normal.z <= 0.f || edge.hit_normal.z >= kMinimumGroundNormalZ)
+            {
+                return false;
+            }
+            Vector3 inward(-edge.hit_normal.x, -edge.hit_normal.y, 0.f);
+            const Vector3 origin = edge.hit_position + inward.normalisedCopy() * kContactOffset +
+                                   Vector3::UNIT_Z * (2.f * kContactOffset);
+            std::vector<PhysicsHitInfo> hits;
+            return scene.raycast(origin, Vector3::NEGATIVE_UNIT_Z, 4.f * kContactOffset, hits) &&
+                   hits.front().body_id == edge.body_id && hits.front().hit_normal.z >= kMinimumGroundNormalZ;
+        }
+
+        bool tryStepUp(PhysicsScene& scene, const RigidBodyShape& capsule, const Vector3& direction,
+                       float distance, Vector3& position)
+        {
+            // Sweep the full capsule on each leg of the path. Commit only after finding
+            // a reachable tread; a blocked trial leaves the ordinary wall slide intact.
+            float lift = kMaxStepHeight + kContactOffset;
+            PhysicsHitInfo hit;
+            if (findBlockingHit(scene, capsule, position, Vector3::UNIT_Z, lift, hit))
+            {
+                lift = hit.hit_distance - kContactOffset;
+                if (lift <= kContactOffset)
+                {
+                    return false;
+                }
+            }
+            const Vector3 raised = position + Vector3::UNIT_Z * lift;
+            if (findBlockingHit(scene, capsule, raised, direction, distance + kContactOffset, hit))
+            {
+                return false;
+            }
+            const Vector3 ahead = raised + direction * distance;
+            if (!findBlockingHit(scene, capsule, ahead, Vector3::NEGATIVE_UNIT_Z, lift + kContactOffset, hit))
+            {
+                return false;
+            }
+            if (hit.hit_position.z > position.z + lift ||
+                (hit.hit_normal.z < kMinimumGroundNormalZ && !isTreadEdge(scene, hit)))
+            {
+                return false;
+            }
+            position = ahead - Vector3::UNIT_Z * std::max(hit.hit_distance - kContactOffset, 0.f);
+            return true;
+        }
     } // namespace
 
     Vector3 CharacterController::move(PhysicsScene& scene, const Vector3& current_position, const Vector3& displacement)
     {
         Vector3 position = current_position;
+        const bool walking_on_ground = m_is_grounded && displacement.z <= 0.f;
         m_is_grounded    = false;
         m_hit_ceiling    = false;
 
@@ -106,23 +158,39 @@ namespace Piccolo
                 position += remaining;
                 break;
             }
+            if (walking_on_ground && iteration == 0 && hit.hit_normal.z >= 0.f &&
+                tryStepUp(scene, m_rigidbody_shape, direction, distance, position))
+            {
+                break;
+            }
             const float travel = std::clamp(hit.hit_distance - kContactOffset, 0.f, distance);
             position += direction * travel;
             remaining -= direction * travel;
-            remaining -= hit.hit_normal * std::min(remaining.dotProduct(hit.hit_normal), 0.f);
+            Vector3 slide_normal = hit.hit_normal;
+            if (walking_on_ground && slide_normal.z < kMinimumGroundNormalZ)
+            {
+                // A rejected riser or steep wall cannot lift a grounded capsule.
+                slide_normal.z = 0.f;
+                slide_normal.normalise();
+            }
+            remaining -= slide_normal * std::min(remaining.dotProduct(slide_normal), 0.f);
         }
 
         // Probe at the final horizontal position so walking off a platform starts a fall.
         if (displacement.z <= 0.f)
         {
+            // Follow a descending tread only from supported movement. Airborne characters
+            // keep their short landing probe and fall normally from high ledges.
+            const float probe_distance = walking_on_ground ? kMaxStepHeight : kGroundProbeDistance;
             PhysicsHitInfo ground;
             m_is_grounded = findBlockingHit(scene,
                                             m_rigidbody_shape,
                                             position,
                                             Vector3::NEGATIVE_UNIT_Z,
-                                            kGroundProbeDistance + kContactOffset,
+                                            probe_distance + kContactOffset,
                                             ground) &&
-                            ground.hit_normal.z >= kMinimumGroundNormalZ;
+                            (ground.hit_normal.z >= kMinimumGroundNormalZ ||
+                             (walking_on_ground && isTreadEdge(scene, ground)));
             if (m_is_grounded)
             {
                 position.z -= std::max(ground.hit_distance - kContactOffset, 0.f);

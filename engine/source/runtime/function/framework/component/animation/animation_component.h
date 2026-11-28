@@ -6,9 +6,12 @@
 #include "runtime/resource/res_type/components/animation.h"
 
 #include <map>
+#include <optional>
 
 namespace Piccolo
 {
+    class PhysicsScene;
+
     // Advances clip playback and publishes the skeleton matrices used by rendering.
     REFLECTION_TYPE(AnimationComponent)
     CLASS(AnimationComponent : public Component, WhiteListFields)
@@ -24,7 +27,8 @@ namespace Piccolo
 
         // Explicit motor signals let gameplay and preview tools use the same playback path.
         void updateAnimation(float delta_time, float speed_ratio, bool is_moving, bool is_jumping);
-        void updateAnimation(float delta_time, const LocomotionMotion& motion, const Transform* model = nullptr);
+        void updateAnimation(float delta_time, const LocomotionMotion& motion, const Transform* model = nullptr,
+                             PhysicsScene* scene = nullptr);
         // Rendering and foot IK use the same facing offset relative to the actor.
         Transform getMeshTransform(const Transform& actor) const;
         const char* getAnimationStateName() const;
@@ -61,7 +65,10 @@ namespace Piccolo
         };
         std::array<FootLock, 2> m_foot_locks {};
         LocalPose m_last_base_pose;
-        void applyFootLocks(const Transform& model, float dt, bool airborne);
+        void applyFootLocks(const Transform& model, float dt, bool airborne, PhysicsScene* scene);
+        void updateGroundHeight(float height, const LocomotionMotion& motion, float dt);
+        std::optional<float> m_last_actor_height;
+        float m_mesh_height_offset {0.f};
         float m_facing_yaw {0.f};
         void updateMeshFacing(const Transform& actor, const LocomotionMotion& motion, float dt);
         bool m_has_pose {false};

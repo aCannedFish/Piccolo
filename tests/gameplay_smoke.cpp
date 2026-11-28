@@ -93,6 +93,11 @@ namespace
             require(visited_states.count(state) > 0, std::string("Gameplay visits ") + state);
         }
 
+        // Use an open corridor so this braking test measures a commanded stop, not contact with a wall.
+        transform->setPosition(Vector3(10.f, -9.f, 0.005f));
+        transform->setRotation(Quaternion::IDENTITY);
+        character->setRotation(Quaternion::IDENTITY);
+        tick();
         const Vector3 start = transform->getPosition();
         context.m_input_system->onKey(GLFW_KEY_S, 0, GLFW_PRESS, 0);
         context.m_input_system->onKey(GLFW_KEY_LEFT_SHIFT, 0, GLFW_PRESS, 0);
@@ -139,6 +144,67 @@ namespace
         }
         require(saw_braking_step, "The final step begins before the player is stationary");
         require(std::string(animation->getAnimationStateName()) == "idle", "Braking completes in idle");
+        // Drive the actual input path on open ground with both diagonal key chords.
+        transform->setPosition(Vector3(10.f, -7.f, 0.005f));
+        tick();
+        context.m_input_system->onKey(GLFW_KEY_W, 0, GLFW_PRESS, 0);
+        for (int key : {GLFW_KEY_A, GLFW_KEY_D})
+        {
+            context.m_input_system->onKey(key, 0, GLFW_PRESS, 0);
+            for (int frame = 0; frame < 55; ++frame)
+            {
+                tick();
+            }
+            const Vector3 travel = motor->getLocomotionMotion().horizontal_displacement.normalisedCopy();
+            const auto mesh = animation->getMeshTransform(transform->getTransformConst());
+            require((mesh.m_rotation * Vector3::NEGATIVE_UNIT_Y).dotProduct(travel) > 0.999f,
+                    "W plus a lateral key aligns the displayed gait with travel");
+            const float actor_alignment = (transform->getRotation() * Vector3::NEGATIVE_UNIT_Y).dotProduct(travel);
+            requireNear(actor_alignment, std::sqrt(0.5f), "Movement remains diagonal in the input frame", 0.01f);
+            context.m_input_system->onKey(key, 0, GLFW_RELEASE, 0);
+        }
+        context.m_input_system->onKey(GLFW_KEY_W, 0, GLFW_RELEASE, 0);
+        for (int frame = 0; frame < 90; ++frame)
+        {
+            tick();
+        }
+
+        // Start just before the low end of the default staircase. W points toward -X.
+        const Quaternion stair_heading(Radian(Degree(-90.f)), Vector3::UNIT_Z);
+        transform->setPosition(Vector3(7.4f, -1.51802f, 0.005f));
+        transform->setRotation(stair_heading);
+        character->setRotation(stair_heading);
+        tick();
+        for (int direction : {-1, 1})
+        {
+            const bool ascending = direction < 0;
+            const int key = ascending ? GLFW_KEY_W : GLFW_KEY_S;
+            context.m_input_system->onKey(key, 0, GLFW_PRESS, 0);
+            int frames = 0;
+            float peak_body_step = 0.f;
+            float peak_mesh_step = 0.f;
+            while (ascending ? motor->getTargetPosition().x > 5.f : motor->getTargetPosition().x < 7.4f)
+            {
+                const Transform before = transform->getTransformConst();
+                const float old_visual_z = animation->getMeshTransform(before).m_position.z;
+                tick();
+                const Transform after = transform->getTransformConst();
+                const float new_visual_z = animation->getMeshTransform(after).m_position.z;
+                peak_body_step = std::max(peak_body_step, std::abs(after.m_position.z - before.m_position.z));
+                peak_mesh_step = std::max(peak_mesh_step, std::abs(new_visual_z - old_visual_z));
+                const auto& motion = motor->getLocomotionMotion();
+                require(!motion.airborne && !motion.just_landed, "Stair walking has continuous support");
+                const std::string state = animation->getAnimationStateName();
+                require(state.find("jump_") != 0, "Stairs keep a grounded animation");
+                require(++frames < 240, "Player traverses the default staircase");
+            }
+            context.m_input_system->onKey(key, 0, GLFW_RELEASE, 0);
+            std::cout << (ascending ? "Ascent" : "Descent") << " peak height change per frame: capsule "
+                      << peak_body_step << ", mesh " << peak_mesh_step << " m.\n";
+            require(peak_mesh_step < peak_body_step, "Displayed stair motion softens the steepest height change");
+            requireNear(motor->getTargetPosition().z, ascending ? 2.005f : 0.005f,
+                        "Default staircase reaches its endpoint", 0.02f);
+        }
         std::cout << "Moving landing lasted " << landing_frames << " frames.\n";
         std::cout << "Gameplay passed. Jump heights: " << first_height << ", " << second_height << " metres.\n";
         context.m_window_system->setFocusMode(false);

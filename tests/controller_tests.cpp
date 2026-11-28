@@ -87,6 +87,81 @@ namespace
         require(!controller.isGrounded(), "Ceiling does not count as ground");
     }
 
+    // Same compound boxes, spacing and capsule as the default level's Stairs and Player.
+    void testStaircase(PhysicsScene& scene)
+    {
+        RigidBodyComponentRes stairs {};
+        stairs.m_shapes.resize(8);
+        for (int i = 0; i < 8; ++i)
+        {
+            auto& shape = stairs.m_shapes[i];
+            shape.m_type = RigidBodyShapeType::box;
+            shape.m_geometry = PICCOLO_REFLECTION_NEW(Box);
+            const float half_height = 0.125f * (i + 1);
+            static_cast<Box*>(shape.m_geometry.getPtr())->m_half_extents = Vector3(0.125f, 1.f, half_height);
+            shape.m_local_transform.m_position = Vector3(0.875f - i * 0.25f, 0.f, half_height);
+        }
+        require(scene.createRigidBody(Transform(Vector3(0.f, -14.f, 0.f), Quaternion::IDENTITY, Vector3::UNIT_SCALE),
+                                      stairs) != s_invalid_rigidbody_id, "Stair fixture loads");
+        for (float dt : {1.f / 30.f, 1.f / 60.f, 1.f / 120.f})
+        {
+            for (float speed : {2.f, 4.f})
+            {
+                CharacterController controller {Capsule()};
+                Vector3 position(1.55f, -14.f, 0.005f);
+                position = controller.move(scene, position, Vector3::ZERO);
+                for (int direction : {-1, 1})
+                {
+                    const bool ascending = direction < 0;
+                    int frames = 0;
+                    int lost_support = 0;
+                    float max_height_change = 0.f;
+                    while (ascending ? position.x > -0.86f : position.x < 1.55f)
+                    {
+                        const Vector3 previous = position;
+                        position = controller.move(scene, previous, Vector3(direction * speed * dt, 0.f, 0.f));
+                        const float dz = position.z - previous.z;
+                        require(ascending ? dz > -0.008f : dz < 0.008f, "Stair height remains monotonic");
+                        max_height_change = std::max(max_height_change, std::abs(dz));
+                        if (!controller.isGrounded())
+                        {
+                            ++lost_support;
+                        }
+                        require(++frames < 6.f / dt, "Character traverses the stairs without sticking");
+                    }
+                    std::cout << (ascending ? "Up" : "Down") << " speed=" << speed << " dt=" << dt
+                              << " unsupported frames=" << lost_support << " peak dz=" << max_height_change << '\n';
+                    require(lost_support == 0, "Consecutive treads keep continuous ground support");
+                    requireNear(position.z, ascending ? 2.005f : 0.005f, "Stair traversal reaches the correct level", 0.01f);
+                }
+            }
+        }
+    }
+
+    void testStepLimits(PhysicsScene& scene)
+    {
+        addBox(scene, Vector3(-7.f, -4.f, 0.25f), Vector3(0.6f, 0.6f, 0.25f));
+        addBox(scene, Vector3(-7.f, -7.f, 0.125f), Vector3(0.6f, 0.6f, 0.125f));
+        addBox(scene, Vector3(-7.f, -7.f, 2.23f), Vector3(2.f, 1.f, 0.05f));
+        for (float y : {-4.f, -7.f})
+        {
+            CharacterController controller {Capsule()};
+            Vector3 position(-9.f, y, 0.005f);
+            for (int frame = 0; frame < 100; ++frame)
+            {
+                position = controller.move(scene, position, Vector3(0.04f, 0.f, 0.f));
+            }
+            require(position.x < -7.6f && position.z < 0.02f, "High ledges and low headroom block step-up");
+        }
+
+        CharacterController controller {Capsule()};
+        Vector3 ledge(-7.f, -4.f, 0.505f);
+        ledge = controller.move(scene, ledge, Vector3::ZERO);
+        require(controller.isGrounded(), "Start on the tall ledge");
+        ledge = controller.move(scene, ledge, Vector3(0.f, 1.5f, 0.f));
+        require(!controller.isGrounded() && ledge.z > 0.49f, "A large drop starts a real fall");
+    }
+
     void testSweepContract(PhysicsScene& scene)
     {
         RigidBodyShape shape;
@@ -122,7 +197,9 @@ int main()
         testLeavingPlatform(scene);
         testCeiling(scene);
         testSweepContract(scene);
-        std::cout << "Passed 6 controller regression cases.\n";
+        testStaircase(scene);
+        testStepLimits(scene);
+        std::cout << "Passed 8 controller regression cases.\n";
         return 0;
     }
     catch (const std::exception& error)
