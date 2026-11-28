@@ -69,8 +69,7 @@ namespace Piccolo
 
         std::vector<Vector3> positions(m_bone_count, Vector3::ZERO);
         std::vector<Vector3> scales(m_bone_count, Vector3::ZERO);
-        std::vector<Quaternion> rotations(m_bone_count, Quaternion(0.f, 0.f, 0.f, 0.f));
-        std::vector<Quaternion> reference_rotations(m_bone_count, Quaternion::IDENTITY);
+        std::vector<Quaternion> rotations(m_bone_count, Quaternion::IDENTITY);
         std::vector<float> total_weights(m_bone_count, 0.f);
 
         const size_t clip_count = std::min({static_cast<size_t>(std::max(blend_state.clip_count, 0)),
@@ -107,26 +106,30 @@ namespace Piccolo
                 const AnimationChannel& channel = clip.node_channels[channel_index];
                 const Vector3 position = sampleTrack(channel.position_keys, frame, Vector3::ZERO, Vector3::lerp);
                 const Vector3 scale = sampleTrack(channel.scaling_keys, frame, Vector3::UNIT_SCALE, Vector3::lerp);
-                Quaternion rotation = sampleTrack(
+                const Quaternion rotation = sampleTrack(
                     channel.rotation_keys, frame, Quaternion::IDENTITY,
-                    [](const Quaternion& from, const Quaternion& to, float ratio)
+                    [](Quaternion from, Quaternion to, float ratio)
                     {
-                        return Quaternion::nLerp(ratio, from, to, true);
+                        // Serialized keys can be rounded. SLERP uses unit quaternions to measure the arc.
+                        from.normalise();
+                        to.normalise();
+                        return Quaternion::sLerp(ratio, from, to, true);
                     });
 
-                // Equivalent quaternions q and -q must share a hemisphere before summation.
+                // Fold clips in resource order. Each new pose contributes its share of the accumulated weight.
+                const float combined_weight = total_weights[bone_index] + weight;
                 if (total_weights[bone_index] == 0.f)
                 {
-                    reference_rotations[bone_index] = rotation;
+                    rotations[bone_index] = rotation;
                 }
-                if (reference_rotations[bone_index].dot(rotation) < 0.f)
+                else
                 {
-                    rotation = -rotation;
+                    const float fraction = weight / combined_weight;
+                    rotations[bone_index] = Quaternion::sLerp(fraction, rotations[bone_index], rotation, true);
                 }
                 positions[bone_index] += position * weight;
                 scales[bone_index] += scale * weight;
-                rotations[bone_index] = rotations[bone_index] + rotation * weight;
-                total_weights[bone_index] += weight;
+                total_weights[bone_index] = combined_weight;
             }
         }
 

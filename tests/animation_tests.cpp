@@ -92,6 +92,32 @@ namespace
         requireNear(std::abs(skeleton.getBones()[0].getOrientation().w), 1.f, "Opposite signs preserve rotation");
     }
 
+    // At a quarter of a 120-degree arc, SLERP turns by 30 degrees.
+    // The midpoint alone cannot distinguish spherical and normalized linear interpolation.
+    void testSphericalRotation()
+    {
+        Skeleton skeleton;
+        skeleton.buildSkeleton(makeSkeleton());
+        auto blend = makeBlend();
+        const Quaternion end(Radian(Degree(120.f)), Vector3::UNIT_Z);
+        blend.clip_count = 1;
+        blend.blend_clip[0].total_frame = 2;
+        blend.blend_clip[0].node_channels[0].rotation_keys = {Quaternion::IDENTITY, -end};
+        blend.blend_ratio[0] = 0.25f;
+        skeleton.applyAnimation(blend);
+        Vector3 direction = skeleton.getBones()[0].getOrientation() * Vector3::UNIT_X;
+        requireNear(direction.y, 0.5f, "Quarter-frame rotation follows the short arc");
+
+        blend.clip_count = 2;
+        blend.blend_ratio[0] = 0.f;
+        blend.blend_clip[1].node_channels[0].rotation_keys = {-end};
+        blend.blend_weight[0].blend_weight[0] = 3.f;
+        blend.blend_weight[1].blend_weight[0] = 1.f;
+        skeleton.applyAnimation(blend);
+        direction = skeleton.getBones()[0].getOrientation() * Vector3::UNIT_X;
+        requireNear(direction.y, 0.5f, "A 3:1 blend follows a quarter of the short arc");
+    }
+
     void testIndependentTracks()
     {
         Skeleton skeleton;
@@ -278,6 +304,7 @@ int main()
     {
         testWeightedPose();
         testRotationAndScale();
+        testSphericalRotation();
         testIndependentTracks();
         testZeroWeightAndInvalidMapping();
         testSkeletonRebuild();
@@ -285,7 +312,7 @@ int main()
         testStateTransitions();
         testLocomotionPlayback();
         testLegacyPlayback();
-        std::cout << "Passed 9 animation regression cases.\n";
+        std::cout << "Passed 10 animation regression cases.\n";
         return 0;
     }
     catch (const std::exception& error)
