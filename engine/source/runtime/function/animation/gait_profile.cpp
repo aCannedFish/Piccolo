@@ -8,10 +8,7 @@ namespace Piccolo
 {
     namespace
     {
-        float wrapPhase(float phase)
-        {
-            return phase - std::floor(phase);
-        }
+        float wrapPhase(float phase) { return phase - std::floor(phase); }
 
         int findBone(const Skeleton& skeleton, const std::string& name)
         {
@@ -24,7 +21,7 @@ namespace Piccolo
             }
             return -1;
         }
-    }
+    } // namespace
 
     bool BipedRig::resolve(const Skeleton& skeleton)
     {
@@ -32,11 +29,11 @@ namespace Piccolo
         for (int side = 0; side < 2; ++side)
         {
             const std::string prefix = side == 0 ? "biped L " : "biped R ";
-            auto& leg = legs[side];
-            leg.thigh = findBone(skeleton, prefix + "Thigh");
-            leg.calf = findBone(skeleton, prefix + "Calf");
-            leg.ankle = findBone(skeleton, prefix + "Foot");
-            leg.toe = findBone(skeleton, prefix + "Toe0");
+            auto&             leg    = legs[side];
+            leg.thigh                = findBone(skeleton, prefix + "Thigh");
+            leg.calf                 = findBone(skeleton, prefix + "Calf");
+            leg.ankle                = findBone(skeleton, prefix + "Foot");
+            leg.toe                  = findBone(skeleton, prefix + "Toe0");
             if (leg.thigh < 0 || leg.calf < 0 || leg.ankle < 0 || leg.toe < 0)
             {
                 return false;
@@ -52,20 +49,20 @@ namespace Piccolo
 
     FootFrame measureFeet(const Skeleton& skeleton, const BipedRig& rig)
     {
-        FootFrame frame;
+        FootFrame   frame;
         const Bone* bones = skeleton.getBones();
-        frame.pelvis = bones[rig.pelvis]._getDerivedPosition();
+        frame.pelvis      = bones[rig.pelvis]._getDerivedPosition();
         for (int side = 0; side < 2; ++side)
         {
             frame.ankles[side] = bones[rig.legs[side].ankle]._getDerivedPosition();
-            frame.toes[side] = bones[rig.legs[side].toe]._getDerivedPosition();
+            frame.toes[side]   = bones[rig.legs[side].toe]._getDerivedPosition();
         }
         return frame;
     }
 
-    void GaitProfile::build(Skeleton& scratch, const BipedRig& rig, BlendStateWithClipData& clips, int clip_index)
+    void GaitProfile::build(Skeleton& scratch, const BipedRig& rig, BlendStateWithClipData& clip, bool gait_cycle)
     {
-        const int count = clips.blend_clip[clip_index].total_frame;
+        const int count = clip.blend_clip.front().total_frame;
         if (count < 2)
         {
             return;
@@ -73,27 +70,40 @@ namespace Piccolo
         frames.resize(count);
         for (int i = 0; i < count; ++i)
         {
-            clips.blend_ratio[clip_index] = static_cast<float>(i) / (count - 1);
-            scratch.applyAnimation(clips);
+            clip.blend_ratio.front() = static_cast<float>(i) / (count - 1);
+            scratch.applyAnimation(clip);
             frames[i] = measureFeet(scratch, rig);
         }
 
-        float travel = 0.f;
-        int intervals = 0;
-        int marked_feet = 0;
+        float travel      = 0.f;
+        int   intervals   = 0;
+        int   marked_feet = 0;
         for (int side = 0; side < 2; ++side)
         {
             float ankle_floor = frames.front().ankles[side].z;
-            float toe_floor = frames.front().toes[side].z;
+            float toe_floor   = frames.front().toes[side].z;
             for (const auto& frame : frames)
             {
                 ankle_floor = std::min(ankle_floor, frame.ankles[side].z);
-                toe_floor = std::min(toe_floor, frame.toes[side].z);
+                toe_floor   = std::min(toe_floor, frame.toes[side].z);
             }
             for (auto& frame : frames)
             {
-                frame.planted[side] = frame.toes[side].z <= toe_floor + 0.035f &&
-                                      frame.ankles[side].z <= ankle_floor + 0.055f;
+                frame.planted[side] =
+                    frame.toes[side].z <= toe_floor + 0.035f && frame.ankles[side].z <= ankle_floor + 0.055f;
+            }
+            if (gait_cycle)
+            {
+                // A swinging foot can pass close to the floor. During true forward-gait
+                // stance its model-space ankle travels backward (+Y).
+                const int period = count - 1;
+                for (int i = 0; i < period; ++i)
+                {
+                    const float before      = frames[(i + period - 1) % period].ankles[side].y;
+                    const float after       = frames[(i + 1) % period].ankles[side].y;
+                    frames[i].planted[side] = frames[i].planted[side] && after > before;
+                }
+                frames.back().planted[side] = frames.front().planted[side];
             }
             // Ignore the repeated end sample when finding the circular contact edge.
             for (int i = 0; i < count - 1; ++i)
@@ -127,7 +137,7 @@ namespace Piccolo
     float GaitProfile::clipPhase(float gait_phase) const
     {
         const float split = wrapPhase(touchdown[1] - touchdown[0]);
-        const float t = wrapPhase(gait_phase);
+        const float t     = wrapPhase(gait_phase);
         if (t < 0.5f)
         {
             return wrapPhase(touchdown[0] + 2.f * t * split);
@@ -138,7 +148,7 @@ namespace Piccolo
     float GaitProfile::gaitPhase(float clip_phase) const
     {
         const float split = wrapPhase(touchdown[1] - touchdown[0]);
-        const float t = wrapPhase(clip_phase - touchdown[0]);
+        const float t     = wrapPhase(clip_phase - touchdown[0]);
         if (t < split)
         {
             return 0.5f * t / split;
@@ -154,12 +164,12 @@ namespace Piccolo
 
     float GaitProfile::closestEntry(const FootFrame& current, float last_phase) const
     {
-        float best_cost = std::numeric_limits<float>::max();
-        size_t best = 0;
+        float  best_cost = std::numeric_limits<float>::max();
+        size_t best      = 0;
         for (size_t i = 0; i <= static_cast<size_t>(last_phase * (frames.size() - 1)); ++i)
         {
             const auto& candidate = frames[i];
-            float cost = (candidate.pelvis - current.pelvis).squaredLength();
+            float       cost      = (candidate.pelvis - current.pelvis).squaredLength();
             for (int side = 0; side < 2; ++side)
             {
                 cost += (candidate.ankles[side] - current.ankles[side]).squaredLength();
@@ -172,9 +182,9 @@ namespace Piccolo
             if (cost < best_cost)
             {
                 best_cost = cost;
-                best = i;
+                best      = i;
             }
         }
         return static_cast<float>(best) / (frames.size() - 1);
     }
-}
+} // namespace Piccolo

@@ -17,33 +17,33 @@ namespace Piccolo
 
     struct BipedRig
     {
-        int pelvis {-1};
+        int                     pelvis {-1};
         std::array<LegBones, 2> legs;
-        bool resolve(const Skeleton& skeleton);
+        bool                    resolve(const Skeleton& skeleton);
     };
 
     struct FootFrame
     {
-        Vector3 pelvis;
+        Vector3                pelvis;
         std::array<Vector3, 2> ankles;
         std::array<Vector3, 2> toes;
-        std::array<bool, 2> planted {};
+        std::array<bool, 2>    planted {};
     };
 
     // A clip's evenly spaced foot samples are derived once from the original animation.
     struct GaitProfile
     {
         std::vector<FootFrame> frames;
-        std::array<float, 2> touchdown {};
-        float cycle_distance {0.f};
-        bool has_cycle {false};
+        std::array<float, 2>   touchdown {};
+        float                  cycle_distance {0.f};
+        bool                   has_cycle {false};
 
-        void build(Skeleton& scratch, const BipedRig& rig, BlendStateWithClipData& clips, int clip_index);
-        float clipPhase(float gait_phase) const;
-        float gaitPhase(float clip_phase) const;
-        float closestEntry(const FootFrame& current, float last_phase) const;
+        void             build(Skeleton& scratch, const BipedRig& rig, BlendStateWithClipData& clip, bool gait_cycle);
+        float            clipPhase(float gait_phase) const;
+        float            gaitPhase(float clip_phase) const;
+        float            closestEntry(const FootFrame& current, float last_phase) const;
         const FootFrame& frameAt(float phase) const;
     };
 
     FootFrame measureFeet(const Skeleton& skeleton, const BipedRig& rig);
-}
+} // namespace Piccolo

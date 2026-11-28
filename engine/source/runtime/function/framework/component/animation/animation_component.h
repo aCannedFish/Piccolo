@@ -2,10 +2,10 @@
 
 #include "runtime/function/animation/animation_fsm.h"
 #include "runtime/function/animation/gait_profile.h"
-
-#include <map>
 #include "runtime/function/framework/component/component.h"
 #include "runtime/resource/res_type/components/animation.h"
+
+#include <map>
 
 namespace Piccolo
 {
@@ -24,7 +24,7 @@ namespace Piccolo
 
         // Explicit motor signals let gameplay and preview tools use the same playback path.
         void updateAnimation(float delta_time, float speed_ratio, bool is_moving, bool is_jumping);
-        void updateAnimation(float delta_time, const LocomotionMotion& motion);
+        void updateAnimation(float delta_time, const LocomotionMotion& motion, const Transform* model = nullptr);
         const char* getAnimationStateName() const;
 
         const AnimationResult& getResult() const;
@@ -50,6 +50,16 @@ namespace Piccolo
         BipedRig m_rig;
         std::map<std::string, std::vector<GaitProfile>> m_profiles;
         std::array<float, 2> m_contact {};
+        // Contact anchors are stored in world space while the skeleton is evaluated in model space.
+        struct FootLock
+        {
+            Vector3 world_toe;
+            float weight {0.f};
+            bool planted {false};
+        };
+        std::array<FootLock, 2> m_foot_locks {};
+        LocalPose m_last_base_pose;
+        void applyFootLocks(const Transform& model, float dt, bool airborne);
         bool m_has_pose {false};
         void buildGaitProfiles(const SkeletonData& definition);
         void advanceGait(AnimationStateRes& state, const LocomotionMotion& motion, float delta_time,

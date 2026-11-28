@@ -2,6 +2,7 @@
 
 #include "runtime/function/animation/animation_system.h"
 #include "runtime/function/framework/component/motor/motor_component.h"
+#include "runtime/function/framework/component/transform/transform_component.h"
 #include "runtime/function/framework/object/object.h"
 
 #include <algorithm>
@@ -18,6 +19,8 @@ namespace Piccolo
         m_skeleton.buildSkeleton(*skeleton_res);
         buildGaitProfiles(*skeleton_res);
         m_has_pose = false;
+        m_last_base_pose.clear();
+        m_foot_locks = {};
         m_contact = {};
         m_transition = {};
         m_previous_blend = {};
@@ -30,7 +33,10 @@ namespace Piccolo
     {
         const auto            parent      = m_parent_object.lock();
         const MotorComponent* motor       = parent ? parent->tryGetComponentConst(MotorComponent) : nullptr;
-        updateAnimation(delta_time, motor ? motor->getLocomotionMotion() : LocomotionMotion {});
+        const auto* transform = parent ? parent->tryGetComponentConst(TransformComponent) : nullptr;
+        // Use the same transform buffer as MeshComponent when converting foot anchors.
+        const Transform* model = transform ? &transform->getTransformConst() : nullptr;
+        updateAnimation(delta_time, motor ? motor->getLocomotionMotion() : LocomotionMotion {}, model);
     }
 
     namespace
@@ -90,6 +96,10 @@ namespace Piccolo
         {
             const BlendState& blend = state.blend_state;
             auto& profiles = m_profiles[state.name];
+            if (blend.clip_count <= 0)
+            {
+                continue;
+            }
             profiles.resize(blend.clip_count);
             // Isolate each clip before sampling so its markers do not depend on gameplay weights.
             for (int i = 0; i < blend.clip_count; ++i)
@@ -102,7 +112,7 @@ namespace Piccolo
                 single.blend_weight = {1.f};
                 single.blend_ratio = {0.f};
                 auto clip = AnimationManager::getBlendStateWithClipData(single);
-                profiles[i].build(scratch, m_rig, clip, 0);
+                profiles[i].build(scratch, m_rig, clip, state.name == "walk_run");
             }
         }
     }
@@ -113,6 +123,7 @@ namespace Piccolo
         auto& blend = state.blend_state;
         const auto found = m_profiles.find(state.name);
         const bool profiled = found != m_profiles.end() && !found->second.empty() &&
+            found->second.size() == static_cast<size_t>(blend.clip_count) &&
             std::all_of(found->second.begin(), found->second.end(), [](const GaitProfile& p) { return p.frames.size() >= 2; });
         bool distance_driven = profiled && state.name == "walk_run";
         float stride = 0.f;
@@ -201,7 +212,7 @@ namespace Piccolo
         updateAnimation(delta_time, motion);
     }
 
-    void AnimationComponent::updateAnimation(float delta_time, const LocomotionMotion& motion)
+    void AnimationComponent::updateAnimation(float delta_time, const LocomotionMotion& motion, const Transform* model)
     {
         BlendState* active_blend = &m_animation_res.blend_state;
         if (m_animation_res.use_locomotion)
@@ -214,7 +225,7 @@ namespace Piccolo
                 m_transition.duration = m_animation_fsm.getState() == AnimationFSM::State::jump_end ? 0.10f : 0.15f;
                 if (interrupted || m_previous_blend.clip_count == 0)
                 {
-                    m_transition.snapshot = m_skeleton.currentLocalPose();
+                    m_transition.snapshot = m_has_pose ? m_last_base_pose : m_skeleton.currentLocalPose();
                 }
                 else
                 {
@@ -294,8 +305,74 @@ namespace Piccolo
             }
         }
         m_skeleton.applyLocalPose(pose);
+        m_last_base_pose = std::move(pose);
         m_has_pose = true;
+        if (model && !m_profiles.empty())
+        {
+            applyFootLocks(*model, std::max(0.f, delta_time), motion.airborne);
+        }
+        else
+        {
+            m_foot_locks = {};
+        }
         m_animation_res.animation_result = m_skeleton.outputAnimationResult();
+    }
+
+    void AnimationComponent::applyFootLocks(const Transform& model, float dt, bool airborne)
+    {
+        if (std::abs(model.m_scale.x * model.m_scale.y * model.m_scale.z) < 1e-6f)
+        {
+            m_foot_locks = {};
+            return;
+        }
+        const Matrix4x4 to_world = model.getMatrix();
+        const Matrix4x4 to_model = to_world.inverseAffine();
+        const FootFrame feet = measureFeet(m_skeleton, m_rig);
+        for (int side = 0; side < 2; ++side)
+        {
+            FootLock& lock = m_foot_locks[side];
+            const Vector3 toe = feet.toes[side];
+            // Require both an authored stance and a low displayed toe during pose transitions.
+            // Hysteresis prevents flicker when walk and run disagree near a contact boundary.
+            if (airborne || m_contact[side] < 0.35f || toe.z > 0.10f)
+            {
+                lock.planted = false;
+            }
+            else if (!lock.planted && m_contact[side] > 0.65f && toe.z < 0.065f)
+            {
+                if (lock.weight == 0.f)
+                {
+                    lock.world_toe = to_world.transformAffine(toe);
+                }
+                lock.planted = true;
+            }
+            if (lock.planted)
+            {
+                lock.weight = std::min(1.f, lock.weight + dt / 0.045f);
+            }
+            else
+            {
+                lock.weight = std::max(0.f, lock.weight - dt / 0.065f);
+            }
+            if (lock.weight == 0.f)
+            {
+                continue;
+            }
+            Vector3 correction = to_model.transformAffine(lock.world_toe) - toe;
+            // Limit extension when a single landing clip must cover running or sideways motion.
+            const auto& leg = m_rig.legs[side];
+            const Bone* bones = m_skeleton.getBones();
+            const Vector3 knee = bones[leg.calf]._getDerivedPosition();
+            const float leg_length = (bones[leg.thigh]._getDerivedPosition() - knee).length() +
+                                     (feet.ankles[side] - knee).length();
+            const float max_correction = 0.3f * leg_length;
+            if (correction.length() > max_correction)
+            {
+                correction = correction.normalisedCopy() * max_correction;
+                lock.world_toe = to_world.transformAffine(toe + correction);
+            }
+            m_skeleton.solveLeg(m_rig.legs[side], feet.ankles[side] + correction * lock.weight);
+        }
     }
 
     const char* AnimationComponent::getAnimationStateName() const { return m_animation_fsm.getStateName(); }

@@ -6,6 +6,7 @@
 
 namespace Piccolo
 {
+    struct LegBones;
     class SkeletonData;
     class BlendStateWithClipData;
 
@@ -28,6 +29,8 @@ namespace Piccolo
         LocalPose sampleLocalPose(const BlendStateWithClipData& blend_state) const;
         LocalPose currentLocalPose() const;
         void applyLocalPose(const LocalPose& pose);
+        // Aim the thigh and calf at a model-space ankle target, retaining foot orientation.
+        void solveLeg(const LegBones& leg, const Vector3& target);
         AnimationResult outputAnimationResult();
         void            resetSkeleton();
         const Bone*     getBones() const;

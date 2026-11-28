@@ -1,6 +1,7 @@
 #include "runtime/function/animation/skeleton.h"
 
 #include "runtime/core/math/math.h"
+#include "runtime/function/animation/gait_profile.h"
 
 #include <algorithm>
 #include <cmath>
@@ -170,6 +171,67 @@ namespace Piccolo
             m_bones[i].setPosition(pose[i].m_position);
             m_bones[i].setOrientation(pose[i].m_rotation);
             m_bones[i].setScale(pose[i].m_scale);
+            m_bones[i].update();
+        }
+    }
+
+    namespace
+    {
+        void setModelOrientation(Bone& bone, const Quaternion& orientation)
+        {
+            const Node* parent = bone.getParent();
+            bone.setOrientation(parent ? parent->_getDerivedOrientation().inverse() * orientation : orientation);
+            bone.update();
+        }
+    }
+
+    void Skeleton::solveLeg(const LegBones& leg, const Vector3& target)
+    {
+        Bone& thigh = m_bones[leg.thigh];
+        Bone& calf = m_bones[leg.calf];
+        Bone& ankle = m_bones[leg.ankle];
+        const Vector3 hip = thigh._getDerivedPosition();
+        const Vector3 upper = calf._getDerivedPosition() - hip;
+        const Vector3 lower = ankle._getDerivedPosition() - calf._getDerivedPosition();
+        const Quaternion foot_rotation = ankle._getDerivedOrientation();
+        const float a = upper.length();
+        const float b = lower.length();
+        const Vector3 reach = target - hip;
+        constexpr float epsilon = 0.0001f;
+        if (a < epsilon || b < epsilon || reach.length() < epsilon)
+        {
+            return;
+        }
+
+        // Keep the authored knee bend plane. Clamp the reach just inside full extension.
+        const Vector3 axis = reach.normalisedCopy();
+        const Vector3 old_axis = (upper + lower).normalisedCopy();
+        Vector3 bend = upper - old_axis * upper.dotProduct(old_axis);
+        if (bend.squaredLength() < epsilon * epsilon)
+        {
+            Vector3 pole = Vector3::NEGATIVE_UNIT_Y;
+            if (std::abs(old_axis.dotProduct(pole)) > 0.9f)
+            {
+                pole = Vector3::UNIT_X;
+            }
+            bend = pole - old_axis * pole.dotProduct(old_axis);
+        }
+        bend = old_axis.getRotationTo(axis) * bend.normalisedCopy();
+        const float distance = std::clamp(reach.length(), std::abs(a - b) + epsilon, a + b - epsilon);
+        const float along = (a * a + distance * distance - b * b) / (2.f * distance);
+        const float across = std::sqrt(std::max(0.f, a * a - along * along));
+        const Vector3 knee = hip + axis * along + bend * across;
+        setModelOrientation(thigh, upper.getRotationTo(knee - hip) * thigh._getDerivedOrientation());
+        calf.update();
+        ankle.update();
+        const Vector3 shin = ankle._getDerivedPosition() - calf._getDerivedPosition();
+        const Vector3 goal = hip + axis * distance - calf._getDerivedPosition();
+        setModelOrientation(calf, shin.getRotationTo(goal) * calf._getDerivedOrientation());
+        setModelOrientation(ankle, foot_rotation);
+
+        // Refresh the toes and any other descendants before producing the skinning palette.
+        for (int i = leg.thigh + 1; i < m_bone_count; ++i)
+        {
             m_bones[i].update();
         }
     }

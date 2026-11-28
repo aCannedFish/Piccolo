@@ -17,7 +17,7 @@
 | 编辑器快捷键、视口相机操作 | [editor_input_manager.cpp](engine/source/editor/source/editor_input_manager.cpp) | `EditorInputManager::registerInput()`、`processEditorCommand()` |
 | 角色移动、加速、跳跃 | [motor_component.cpp](engine/source/runtime/function/framework/component/motor/motor_component.cpp) | `MotorComponent::tickPlayerMotor()` |
 | 第一、第三人称与自由相机 | [camera_component.cpp](engine/source/runtime/function/framework/component/camera/camera_component.cpp) | `CameraComponent::tick()` |
-| 骨骼动画播放与混合 | [animation_component.cpp](engine/source/runtime/function/framework/component/animation/animation_component.cpp)、[skeleton.cpp](engine/source/runtime/function/animation/skeleton.cpp) | `AnimationComponent::tick()`、`Skeleton::applyAnimation()` |
+| 骨骼动画播放与混合 | [animation_component.cpp](engine/source/runtime/function/framework/component/animation/animation_component.cpp)、[skeleton.cpp](engine/source/runtime/function/animation/skeleton.cpp) | `AnimationComponent::tick()`、`Skeleton::sampleLocalPose()` |
 | 刚体、射线、碰撞查询 | [physics_scene.cpp](engine/source/runtime/function/physics/physics_scene.cpp) | `PhysicsScene::createRigidBody()`、`raycast()`、`sweep()`、`isOverlap()` |
 | Lua 脚本与组件字段访问 | [lua_component.cpp](engine/source/runtime/function/framework/component/lua/lua_component.cpp) | `LuaComponent::postLoadResource()`、`tick()`、`invoke()` |
 | 粒子发射与 GPU 模拟 | [particle_manager.cpp](engine/source/runtime/function/particle/particle_manager.cpp)、[particle_pass.cpp](engine/source/runtime/function/render/passes/particle_pass.cpp) | `ParticleManager::createParticleEmitter()`、`ParticlePass::simulate()` |
@@ -163,7 +163,7 @@ WorldManager
 | 粒子管理 | [function/particle/](engine/source/runtime/function/particle/) | `ParticleManager` 读取全局粒子配置，组织发射器描述和创建请求；GPU 模拟位于渲染 Pass 与计算 shader |
 | UI 接口 | [function/ui/](engine/source/runtime/function/ui/) | `WindowUI` 定义 `initialize()` 和 `preRender()`，由编辑器实现界面内容 |
 
-追踪角色移动时，可以按 `InputSystem → MotorComponent → CharacterController → PhysicsScene → TransformComponent` 阅读。控制器分开扫描竖直和水平位移，向 Motor 返回落地与触顶状态。追踪骨骼动画时，可以按 `AnimationComponent → AnimationFSM → AnimationManager → Skeleton → MeshComponent → mesh.vert` 阅读。状态资源决定播放片段，Skeleton 按逐骨骼权重混合局部变换。
+追踪角色移动时，可以按 `InputSystem → MotorComponent → CharacterController → PhysicsScene → TransformComponent` 阅读。控制器分开扫描竖直和水平位移，向 Motor 返回落地与触顶状态。追踪骨骼动画时，可以按 `AnimationComponent → AnimationFSM → AnimationManager → Skeleton → MeshComponent → mesh.vert` 阅读。Motor 提供碰撞后的水平位移和落地事件。AnimationComponent 使用 [步态采样](engine/source/runtime/function/animation/gait_profile.cpp) 推进走跑相位、选择入口并混合新旧姿态，最后按左右脚的支撑区间求解腿部 IK。实现与读回指标见 [LOG.md](LOG.md#19-支撑脚)。
 
 根目录 [tests/](tests/) 包含动画、控制器、反射回归测试，以及需显示设备的完整场景测试。构建和运行命令见 [README.md](README.md#运行测试)，各项实现说明见 [LOG.md](LOG.md)。
 

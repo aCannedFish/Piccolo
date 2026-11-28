@@ -96,15 +96,50 @@ namespace
         const Vector3 start = transform->getPosition();
         context.m_input_system->onKey(GLFW_KEY_S, 0, GLFW_PRESS, 0);
         context.m_input_system->onKey(GLFW_KEY_LEFT_SHIFT, 0, GLFW_PRESS, 0);
-        for (int frame = 0; frame < 120; ++frame)
+        for (int frame = 0; frame < 24; ++frame)
         {
             tick();
         }
+
+        // Keep moving through impact and observe the actual Motor-to-animation signals.
+        context.m_input_system->onKey(GLFW_KEY_SPACE, 0, GLFW_PRESS, 0);
+        tick();
+        context.m_input_system->onKey(GLFW_KEY_SPACE, 0, GLFW_RELEASE, 0);
+        int landing_frames = 0;
+        bool saw_moving_landing = false;
+        for (int frame = 0; frame < 100; ++frame)
+        {
+            tick();
+            const auto& motion = motor->getLocomotionMotion();
+            if (motion.just_landed && motion.horizontal_speed > 0.1f)
+            {
+                saw_moving_landing = true;
+            }
+            if (saw_moving_landing && std::string(animation->getAnimationStateName()) == "jump_end")
+            {
+                ++landing_frames;
+            }
+        }
+        require(saw_moving_landing, "Player landed while moving");
+        require(landing_frames > 0 && landing_frames <= 12, "Moving player resumes gait shortly after impact");
         context.m_input_system->onKey(GLFW_KEY_S, 0, GLFW_RELEASE, 0);
         context.m_input_system->onKey(GLFW_KEY_LEFT_SHIFT, 0, GLFW_RELEASE, 0);
         require((transform->getPosition() - start).length() > 0.1f, "Input moves the default player");
         require(visited_states.count("walk_start") > 0, "Movement plays its start animation");
         require(visited_states.count("walk_run") > 0, "Sustained movement reaches walk/run blending");
+        bool saw_braking_step = false;
+        for (int frame = 0; frame < 150; ++frame)
+        {
+            tick();
+            const auto& motion = motor->getLocomotionMotion();
+            if (std::string(animation->getAnimationStateName()) == "walk_stop" && motion.horizontal_speed > 0.05f)
+            {
+                saw_braking_step = true;
+            }
+        }
+        require(saw_braking_step, "The final step begins before the player is stationary");
+        require(std::string(animation->getAnimationStateName()) == "idle", "Braking completes in idle");
+        std::cout << "Moving landing lasted " << landing_frames << " frames.\n";
         std::cout << "Gameplay passed. Jump heights: " << first_height << ", " << second_height << " metres.\n";
         context.m_window_system->setFocusMode(false);
     }

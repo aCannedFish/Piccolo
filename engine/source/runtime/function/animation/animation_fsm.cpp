@@ -2,11 +2,24 @@
 
 namespace Piccolo
 {
+    bool AnimationFSM::update(bool is_moving, bool is_jumping, bool clip_finished)
+    {
+        // Older preview callers provide flags only. Use clip completion for their landing transition.
+        LocomotionMotion motion;
+        motion.wants_move = is_moving;
+        motion.horizontal_speed = is_moving ? 1.f : 0.f;
+        motion.airborne = is_jumping;
+        return update(motion, clip_finished, 0.f);
+    }
+
     bool AnimationFSM::update(const LocomotionMotion& motion, bool clip_finished, float state_time)
     {
         const State previous = m_state;
         // Holding a direction against a wall should not repeatedly start and stop a stride.
         const bool walking = motion.wants_move && motion.horizontal_speed > 0.02f;
+        // Above this speed the player still needs several steps to brake. Keep sampling
+        // the distance-driven gait until the remaining travel fits the forward-stop clip.
+        const bool final_step = !motion.wants_move && motion.speed_ratio <= 0.55f;
         if (motion.just_landed)
         {
             m_state = State::jump_end;
@@ -29,11 +42,11 @@ namespace Piccolo
                 {
                     m_state = State::jump_start;
                 }
-                else if (!motion.wants_move)
+                else if (final_step)
                 {
                     m_state = State::walk_stop;
                 }
-                else if (clip_finished)
+                else if (clip_finished || motion.speed_ratio >= 1.f)
                 {
                     m_state = State::walk_run;
                 }
@@ -43,7 +56,7 @@ namespace Piccolo
                 {
                     m_state = State::jump_start;
                 }
-                else if (!motion.wants_move)
+                else if (final_step)
                 {
                     m_state = State::walk_stop;
                 }
@@ -85,7 +98,7 @@ namespace Piccolo
                 }
                 else if (state_time >= 0.12f && motion.horizontal_speed > 0.1f)
                 {
-                    m_state = motion.wants_move ? State::walk_run : State::walk_stop;
+                    m_state = final_step ? State::walk_stop : State::walk_run;
                 }
                 else if (clip_finished)
                 {

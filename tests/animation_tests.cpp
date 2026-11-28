@@ -248,6 +248,10 @@ namespace
         }
 
         const AnimationComponentRes& resource() const { return m_animation_res; }
+        const LocalPose& beforeIK() const { return m_last_base_pose; }
+        const std::vector<GaitProfile>& gaitCycles() const { return m_profiles.at("walk_run"); }
+        bool planted(int side) const { return m_foot_locks[side].planted; }
+        float lockWeight(int side) const { return m_foot_locks[side].weight; }
     };
 
     AnimationComponentRes loadPlayerAnimation()
@@ -323,6 +327,14 @@ namespace
             }
             throw std::runtime_error("Missing walk/run state");
         };
+        // The same canonical phase maps to the corresponding footfall in each clip.
+        for (const auto& profile : animation.gaitCycles())
+        {
+            require(profile.has_cycle && profile.cycle_distance > 0.f, "Both source clips have a measured stride");
+            requireNear(profile.clipPhase(0.f), profile.touchdown[0], "Left touchdown is the cycle origin");
+            requireNear(profile.clipPhase(0.5f), profile.touchdown[1], "Right touchdown is the half-cycle marker");
+            requireNear(profile.gaitPhase(profile.clipPhase(0.72f)), 0.72f, "Phase mapping is invertible");
+        }
         const float stationary = phase();
         animation.updateAnimation(0.2f, motion);
         requireNear(phase(), stationary, "Blocked movement freezes the stride clock");
@@ -338,7 +350,7 @@ namespace
         animation.updateAnimation(0.2f, 0.f, false, false);
         animation.updateAnimation(0.05f, 1.f, true, false);
         const LocalPose before = animation.getSkeleton().currentLocalPose();
-        animation.updateAnimation(0.f, 1.f, false, false);
+        animation.updateAnimation(0.f, 0.4f, false, false);
         require(std::string(animation.getAnimationStateName()) == "walk_stop", "Releasing during startup begins a stop");
         const LocalPose after = animation.getSkeleton().currentLocalPose();
         for (size_t i = 0; i < before.size(); ++i)
@@ -346,6 +358,87 @@ namespace
             requireNear((after[i].m_position - before[i].m_position).length(), 0.f, "Interrupted position is continuous");
             requireNear(std::abs(before[i].m_rotation.dot(after[i].m_rotation)), 1.f, "Interrupted rotation is continuous");
         }
+    }
+
+    // Measure toe displacement from each contact's first world position on identical source poses.
+    // Include the lock fade-in and reach limit in the measurement.
+    void testFootDrift(bool landing)
+    {
+        PlaybackFixture animation;
+        const auto resource = loadPlayerAnimation();
+        animation.load(resource);
+        Skeleton raw;
+        raw.buildSkeleton(*AnimationManager::tryLoadSkeleton(resource.skeleton_file_path));
+        BipedRig rig;
+        require(rig.resolve(raw), "Default robot has both IK chains");
+        std::array<bool, 2> tracking {};
+        std::array<Vector3, 2> first_raw, first_ik;
+        float raw_max = 0.f;
+        float ik_max = 0.f;
+        int measured = 0;
+        Transform model;
+        model.m_position = Vector3(2.f, 3.f, 0.f);
+        model.m_rotation = Quaternion(Radian(Degree(35.f)), Vector3::UNIT_Z);
+        constexpr float dt = 1.f / 60.f;
+        for (int frame = 0; frame < 210; ++frame)
+        {
+            LocomotionMotion motion;
+            motion.wants_move = landing || frame < 145;
+            motion.airborne = landing && frame >= 110 && frame < 145;
+            motion.just_landed = landing && frame == 145;
+            motion.horizontal_speed = motion.wants_move ? 4.f : std::max(0.f, 4.f - (frame - 144) * dt * 4.f);
+            motion.speed_ratio = motion.horizontal_speed / 2.f;
+            motion.horizontal_distance = motion.horizontal_speed * dt;
+            model.m_position += model.m_rotation * Vector3::NEGATIVE_UNIT_Y * motion.horizontal_distance;
+            animation.updateAnimation(dt, motion, &model);
+            if (frame == 140 && landing)
+            {
+                requireNear(animation.lockWeight(0) + animation.lockWeight(1), 0.f, "Airborne feet release their anchors");
+            }
+            const bool measure = frame >= 145 && frame < (landing ? 162 : 205);
+            if (!measure)
+            {
+                continue;
+            }
+            raw.applyLocalPose(animation.beforeIK());
+            for (int side = 0; side < 2; ++side)
+            {
+                if (!animation.planted(side))
+                {
+                    tracking[side] = false;
+                    continue;
+                }
+                const auto& leg = rig.legs[side];
+                const auto* solved = animation.getSkeleton().getBones();
+                const auto* original = raw.getBones();
+                const auto matrix = model.getMatrix();
+                const Vector3 authored = matrix.transformAffine(original[leg.toe]._getDerivedPosition());
+                const Vector3 corrected = matrix.transformAffine(solved[leg.toe]._getDerivedPosition());
+                requireNear((solved[leg.calf]._getDerivedPosition() - solved[leg.ankle]._getDerivedPosition()).length(),
+                            (original[leg.calf]._getDerivedPosition() - original[leg.ankle]._getDerivedPosition()).length(),
+                            "IK preserves shin length");
+                if (!tracking[side])
+                {
+                    first_raw[side] = authored;
+                    first_ik[side] = corrected;
+                    tracking[side] = true;
+                    continue;
+                }
+                Vector3 raw_delta = authored - first_raw[side];
+                Vector3 ik_delta = corrected - first_ik[side];
+                raw_delta.z = 0.f;
+                ik_delta.z = 0.f;
+                raw_max = std::max(raw_max, raw_delta.length());
+                ik_max = std::max(ik_max, ik_delta.length());
+                ++measured;
+            }
+        }
+        std::cout << (landing ? "Running landing" : "Running stop") << ": " << measured
+                  << " stance samples, max horizontal toe drift " << raw_max << " -> " << ik_max << " m.\n";
+        require(measured >= 3 && raw_max > 0.01f, "Motion contains a measurable stance interval");
+        require(ik_max < 0.5f * raw_max, "Foot locking halves peak drift for the shipped forward gait");
+        const float drift_tolerance = landing ? 0.03f : 0.06f;
+        require(ik_max < drift_tolerance, "Support-foot drift remains within the reference scenario tolerance");
     }
 
     void testLegacyPlayback()
@@ -374,8 +467,10 @@ int main()
         testLocomotionPlayback();
         testDistanceClock();
         testInterruptedTransition();
+        testFootDrift(false);
+        testFootDrift(true);
         testLegacyPlayback();
-        std::cout << "Passed 12 animation regression cases.\n";
+        std::cout << "Passed 14 animation regression cases.\n";
         return 0;
     }
     catch (const std::exception& error)
