@@ -451,3 +451,11 @@ Option 使用 GLFW 的左右 Alt 键码。新增分支位于原有右键分支�
 先读 `Skeleton::applyAnimation()` 中对 `rotation_keys` 的采样。代码将资源中的四元数归一化，再按小数帧位置调用 `Quaternion::sLerp()`。接着看同一函数中 `combined_weight` 的计算。每根骨骼以首个有效片段的旋转为起点，再按资源顺序逐次插值，新片段的插值比例等于其权重除以累计权重。三个及以上片段参与时，结果与片段顺序有关。球面插值的公式和小角度处理见 `quaternion.cpp` 中的 `Quaternion::sLerp()`。
 
 `tests/animation_tests.cpp` 的 `testSphericalRotation()` 使用 120° 旋转弧，在关键帧进度 25% 和片段权重 3∶1 两种情况下检查结果是否为 30°，并用符号相反的四元数验证短弧选择。旧实现的关键帧用例实测得到方向向量的 y 分量 0.466321，SLERP 的期望值是 0.5。改动后，macOS Debug 和 Release 编辑器均重新构建成功，两种配置下的 10 组动画回归用例均通过。
+
+## 15 启动脚本
+
+2026-11-28。仓库根目录新增 `run_macos_debug.sh` 和 `run_macos_release.sh`。两个入口分别检查 `bin/Debug/PiccoloEditor` 和 `bin/Release/PiccoloEditor`。脚本根据自身位置定位仓库，找到可执行文件便进入对应的部署目录，用 `exec` 启动编辑器。文件缺失时调用 `build_macos.sh` 并传入对应模式。构建失败会把退出状态返回给调用方。
+
+阅读时先看任一启动脚本中的路径与文件检查，再看 `build_macos.sh` 如何选择 preset。编辑器 CMake 文件的 POST_BUILD 负责部署程序和资源。本次将部署的编辑器登记为 macOS Ninja 构建的副产物，使增量构建也能识别部署文件缺失。
+
+从仓库外分别调用两个脚本，已有的 Debug 和 Release 编辑器均加载了默认世界。在含空格的临时目录中用替身构建脚本验证了首次启动会构建指定模式、再次启动跳过构建，以及构建失败时返回错误码。两个 preset 生成的 Ninja 规则都包含对应部署路径。

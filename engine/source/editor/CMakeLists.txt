@@ -45,7 +45,11 @@ if(ENABLE_PHYSICS_DEBUG_RENDERER)
 )
 endif()
 
-add_custom_command(TARGET ${TARGET_NAME} POST_BUILD ${POST_BUILD_COMMANDS} VERBATIM)
+# Let the macOS Ninja presets restore a missing launcher binary on an incremental build.
+if(APPLE AND CMAKE_GENERATOR STREQUAL "Ninja")
+  set(EDITOR_DEPLOY_BYPRODUCT BYPRODUCTS "${CMAKE_INSTALL_PREFIX}/${CMAKE_BUILD_TYPE}/${TARGET_NAME}")
+endif()
+add_custom_command(TARGET ${TARGET_NAME} POST_BUILD ${EDITOR_DEPLOY_BYPRODUCT} ${POST_BUILD_COMMANDS} VERBATIM)
 
 #precompile
 #set global vari used by precompile
