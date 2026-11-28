@@ -25,6 +25,8 @@ namespace Piccolo
         // Explicit motor signals let gameplay and preview tools use the same playback path.
         void updateAnimation(float delta_time, float speed_ratio, bool is_moving, bool is_jumping);
         void updateAnimation(float delta_time, const LocomotionMotion& motion, const Transform* model = nullptr);
+        // Rendering and foot IK use the same facing offset relative to the actor.
+        Transform getMeshTransform(const Transform& actor) const;
         const char* getAnimationStateName() const;
 
         const AnimationResult& getResult() const;
@@ -60,6 +62,8 @@ namespace Piccolo
         std::array<FootLock, 2> m_foot_locks {};
         LocalPose m_last_base_pose;
         void applyFootLocks(const Transform& model, float dt, bool airborne);
+        float m_facing_yaw {0.f};
+        void updateMeshFacing(const Transform& actor, const LocomotionMotion& motion, float dt);
         bool m_has_pose {false};
         void buildGaitProfiles(const SkeletonData& definition);
         void advanceGait(AnimationStateRes& state, const LocomotionMotion& motion, float delta_time,

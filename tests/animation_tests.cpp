@@ -441,6 +441,66 @@ namespace
         require(ik_max < drift_tolerance, "Support-foot drift remains within the reference scenario tolerance");
     }
 
+    void testDiagonalGait()
+    {
+        PlaybackFixture robot;
+        robot.load(loadPlayerAnimation());
+        Transform actor;
+        actor.m_rotation = Quaternion(Radian(Degree(30.f)), Vector3::UNIT_Z);
+        constexpr float dt = 1.f / 60.f;
+        BipedRig rig;
+        require(rig.resolve(robot.getSkeleton()), "Player has both legs");
+        for (const float lateral : {1.f, -1.f})
+        {
+            const Vector3 heading = actor.m_rotation * Vector3(lateral, -1.f, 0.f).normalisedCopy();
+            LocomotionMotion motion;
+            motion.wants_move = true;
+            motion.horizontal_speed = 2.f;
+            motion.speed_ratio = 1.f;
+            motion.horizontal_distance = motion.horizontal_speed * dt;
+            motion.horizontal_displacement = heading * motion.horizontal_distance;
+            Vector3 previous = robot.getMeshTransform(actor).m_rotation * Vector3::NEGATIVE_UNIT_Y;
+            std::array<Vector3, 2> contact_start;
+            std::array<bool, 2> in_contact {};
+            float drift = 0.f;
+            int samples = 0;
+            for (int frame = 0; frame < 120; ++frame)
+            {
+                actor.m_position += motion.horizontal_displacement;
+                robot.updateAnimation(dt, motion, &actor);
+                const Transform mesh = robot.getMeshTransform(actor);
+                const Vector3 forward = mesh.m_rotation * Vector3::NEGATIVE_UNIT_Y;
+                require(forward.dotProduct(previous) >= std::cos(Math_TWO_PI * dt) - 0.0001f,
+                        "Changing diagonal input turns the mesh at a bounded angular speed");
+                previous = forward;
+                if (frame < 40)
+                {
+                    continue;
+                }
+                require(forward.dotProduct(heading) > 0.999f, "Diagonal gait faces its resolved velocity");
+                for (int side = 0; side < 2; ++side)
+                {
+                    const auto& toe = robot.getSkeleton().getBones()[rig.legs[side].toe];
+                    const Vector3 point = mesh.getMatrix().transformAffine(toe._getDerivedPosition());
+                    if (robot.planted(side) && in_contact[side])
+                    {
+                        Vector3 delta = point - contact_start[side];
+                        delta.z = 0.f;
+                        drift = std::max(drift, delta.length());
+                        ++samples;
+                    }
+                    else
+                    {
+                        contact_start[side] = point;
+                    }
+                    in_contact[side] = robot.planted(side);
+                }
+            }
+            require(samples > 20 && drift < 0.06f, "Diagonal stance keeps the toes near their world anchors");
+            std::cout << "Diagonal " << lateral << " max stance drift " << drift << " m.\n";
+        }
+    }
+
     void testLegacyPlayback()
     {
         auto resource           = loadPlayerAnimation();
@@ -469,8 +529,9 @@ int main()
         testInterruptedTransition();
         testFootDrift(false);
         testFootDrift(true);
+        testDiagonalGait();
         testLegacyPlayback();
-        std::cout << "Passed 14 animation regression cases.\n";
+        std::cout << "Passed 15 animation regression cases.\n";
         return 0;
     }
     catch (const std::exception& error)

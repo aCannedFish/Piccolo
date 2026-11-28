@@ -19,6 +19,7 @@ namespace Piccolo
         m_skeleton.buildSkeleton(*skeleton_res);
         buildGaitProfiles(*skeleton_res);
         m_has_pose = false;
+        m_facing_yaw = 0.f;
         m_last_base_pose.clear();
         m_foot_locks = {};
         m_contact = {};
@@ -309,13 +310,38 @@ namespace Piccolo
         m_has_pose = true;
         if (model && !m_profiles.empty())
         {
-            applyFootLocks(*model, std::max(0.f, delta_time), motion.airborne);
+            const float dt = std::max(0.f, delta_time);
+            updateMeshFacing(*model, motion, dt);
+            applyFootLocks(getMeshTransform(*model), dt, motion.airborne);
         }
         else
         {
             m_foot_locks = {};
         }
         m_animation_res.animation_result = m_skeleton.outputAnimationResult();
+    }
+
+    Transform AnimationComponent::getMeshTransform(const Transform& actor) const
+    {
+        Transform mesh = actor;
+        mesh.m_rotation = actor.m_rotation * Quaternion(Radian(m_facing_yaw), Vector3::UNIT_Z);
+        return mesh;
+    }
+
+    void AnimationComponent::updateMeshFacing(const Transform& actor, const LocomotionMotion& motion, float dt)
+    {
+        // Keep the last heading at rest and through a jump. Small contact corrections
+        // against a wall should not turn the character.
+        if (motion.airborne || motion.horizontal_speed < 0.05f || motion.horizontal_displacement.isZeroLength())
+        {
+            return;
+        }
+        const Vector3 local = actor.m_rotation.inverse() * motion.horizontal_displacement;
+        const float target = std::atan2(local.x, -local.y);
+        const float error = std::remainder(target - m_facing_yaw, Math_TWO_PI);
+        const float response = 1.f - std::exp(-14.f * dt);
+        const float max_turn = Math_TWO_PI * dt;
+        m_facing_yaw = std::remainder(m_facing_yaw + std::clamp(error * response, -max_turn, max_turn), Math_TWO_PI);
     }
 
     void AnimationComponent::applyFootLocks(const Transform& model, float dt, bool airborne)

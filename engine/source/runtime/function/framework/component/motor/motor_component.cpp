@@ -85,6 +85,7 @@ namespace Piccolo
 
         Vector3 horizontal_delta = m_target_position - start;
         horizontal_delta.z = 0.f;
+        m_motion.horizontal_displacement = horizontal_delta;
         m_motion.horizontal_distance = horizontal_delta.length();
         if (delta_time > 0.f && m_motor_res.m_move_speed > 0.f)
         {

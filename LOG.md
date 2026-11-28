@@ -521,3 +521,11 @@ build/macos-debug/tests/PiccoloGameplaySmoke "$PWD/bin/Debug/PiccoloEditor.ini"
 ```
 
 macOS Debug 和 Release 编辑器均已重新构建。两个配置的 4 个 CTest 目标及完整关卡测试均通过，其中动画目标包含 14 组用例。默认跳跃高度与原玩法测试一致，两次完整运行日志中均未出现 Vulkan validation error。
+
+## 20 斜向步态
+
+2026-11-28。W+A/D 会让角色斜向前进，旧动画输入只保留水平位移长度。模型面向前方播放走跑时，锁脚需要用髋、膝补偿约 45° 的方向差，在交换支撑脚时容易出现扭摆。
+
+Motor 现在把碰撞后的水平位移向量传给动画。AnimationComponent 将它转换到角色局部空间，求出模型前轴（−Y）到行进方向的偏航角。模型沿最短方向转动，响应采用按时间计算的指数衰减，角速度上限为每秒 360°。停下和腾空时保留最后的局部朝向。这个偏航只作用于显示，玩家输入、胶囊和第三人称相机仍以角色自身的朝向为基准。MeshComponent 绘制与足部 IK 使用同一个模型变换，脚趾的世界锚点因此与画面一致。
+
+阅读时从 `MotorComponent::tickPlayerMotor()` 的 horizontal_displacement 开始，再读 `AnimationComponent::updateMeshFacing()`、`getMeshTransform()` 与 `MeshComponent::tick()`。验证见 `testDiagonalGait()`。测试在旋转了 30° 的角色坐标系中以 2 m/s 先向左前、再向右前行进，检查换向角速度、稳定后的朝向及支撑脚漂移。两条轨迹测得的最大水平漂移分别为 0.42 cm 和 0.43 cm。Debug 编辑器构建和 15 组动画用例通过。

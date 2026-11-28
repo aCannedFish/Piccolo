@@ -77,6 +77,9 @@ namespace Piccolo
                     animation_result.m_transforms.push_back({Matrix4x4(node.transform)});
                 }
             }
+            const Transform& actor = transform_component->getTransformConst();
+            const Matrix4x4 model_matrix = animation_component ? animation_component->getMeshTransform(actor).getMatrix()
+                                                               : actor.getMatrix();
             for (GameObjectPartDesc& mesh_part : m_raw_meshes)
             {
                 if (animation_component)
@@ -88,7 +91,7 @@ namespace Piccolo
                 Matrix4x4 object_transform_matrix = mesh_part.m_transform_desc.m_transform_matrix;
 
                 mesh_part.m_transform_desc.m_transform_matrix =
-                    transform_component->getMatrix() * object_transform_matrix;
+                    model_matrix * object_transform_matrix;
                 dirty_mesh_parts.push_back(mesh_part);
 
                 mesh_part.m_transform_desc.m_transform_matrix = object_transform_matrix;
