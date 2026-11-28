@@ -4,6 +4,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <stdexcept>
 
 namespace Piccolo
 {
@@ -61,12 +62,11 @@ namespace Piccolo
 
     void Skeleton::applyAnimation(const BlendStateWithClipData& blend_state)
     {
-        if (!m_bones)
-        {
-            return;
-        }
-        resetSkeleton();
+        applyLocalPose(sampleLocalPose(blend_state));
+    }
 
+    LocalPose Skeleton::sampleLocalPose(const BlendStateWithClipData& blend_state) const
+    {
         std::vector<Vector3> positions(m_bone_count, Vector3::ZERO);
         std::vector<Vector3> scales(m_bone_count, Vector3::ZERO);
         std::vector<Quaternion> rotations(m_bone_count, Quaternion::IDENTITY);
@@ -133,20 +133,44 @@ namespace Piccolo
             }
         }
 
-        // Apply each blended offset once, then propagate transforms in parent-first order.
-        // Bones with no contributing animation retain their bind pose.
-        for (size_t bone_index = 0; bone_index < static_cast<size_t>(m_bone_count); ++bone_index)
+        LocalPose pose(m_bone_count);
+        for (size_t i = 0; i < pose.size(); ++i)
         {
-            const float weight = total_weights[bone_index];
-            if (weight > 0.f)
+            pose[i] = Transform(m_bones[i].getInitialPosition(), m_bones[i].getInitialOrientation(),
+                                m_bones[i].getInitialScale());
+            if (total_weights[i] > 0.f)
             {
-                Quaternion rotation = rotations[bone_index];
-                rotation.normalise();
-                m_bones[bone_index].rotate(rotation);
-                m_bones[bone_index].scale(scales[bone_index] / weight);
-                m_bones[bone_index].translate(positions[bone_index] / weight);
+                pose[i].m_position += positions[i] / total_weights[i];
+                pose[i].m_rotation = pose[i].m_rotation * rotations[i];
+                pose[i].m_rotation.normalise();
+                pose[i].m_scale = pose[i].m_scale * (scales[i] / total_weights[i]);
             }
-            m_bones[bone_index].update();
+        }
+        return pose;
+    }
+
+    LocalPose Skeleton::currentLocalPose() const
+    {
+        LocalPose pose(m_bone_count);
+        for (size_t i = 0; i < pose.size(); ++i)
+        {
+            pose[i] = Transform(m_bones[i].getPosition(), m_bones[i].getOrientation(), m_bones[i].getScale());
+        }
+        return pose;
+    }
+
+    void Skeleton::applyLocalPose(const LocalPose& pose)
+    {
+        if (pose.size() != static_cast<size_t>(m_bone_count))
+        {
+            throw std::invalid_argument("Pose size must match the skeleton.");
+        }
+        for (size_t i = 0; i < pose.size(); ++i)
+        {
+            m_bones[i].setPosition(pose[i].m_position);
+            m_bones[i].setOrientation(pose[i].m_rotation);
+            m_bones[i].setScale(pose[i].m_scale);
+            m_bones[i].update();
         }
     }
 

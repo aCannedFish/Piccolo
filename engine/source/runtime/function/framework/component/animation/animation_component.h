@@ -33,6 +33,22 @@ namespace Piccolo
         META(Enable)
         AnimationComponentRes m_animation_res;
 
+        // An uninterrupted fade advances the outgoing clips. An interrupted fade starts
+        // from the last displayed pose so that a second transition cannot pop.
+        struct PoseTransition
+        {
+            float duration {0.f};
+            float elapsed {0.f};
+            BlendState outgoing;
+            bool looping {false};
+            std::vector<float> phase_rates;
+            LocalPose snapshot;
+        };
+        PoseTransition m_transition;
+        BlendState m_previous_blend;
+        std::vector<float> m_previous_rates;
+        bool m_previous_looping {false};
+
         Skeleton m_skeleton;
         AnimationFSM m_animation_fsm;
         float m_state_time {0.f};

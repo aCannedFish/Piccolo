@@ -302,6 +302,23 @@ namespace
         require(std::string(animation.getAnimationStateName()) == "idle", "Landing completes into idle");
     }
 
+    void testInterruptedTransition()
+    {
+        PlaybackFixture animation;
+        animation.load(loadPlayerAnimation());
+        animation.updateAnimation(0.2f, 0.f, false, false);
+        animation.updateAnimation(0.05f, 1.f, true, false);
+        const LocalPose before = animation.getSkeleton().currentLocalPose();
+        animation.updateAnimation(0.f, 1.f, false, false);
+        require(std::string(animation.getAnimationStateName()) == "walk_stop", "Releasing during startup begins a stop");
+        const LocalPose after = animation.getSkeleton().currentLocalPose();
+        for (size_t i = 0; i < before.size(); ++i)
+        {
+            requireNear((after[i].m_position - before[i].m_position).length(), 0.f, "Interrupted position is continuous");
+            requireNear(std::abs(before[i].m_rotation.dot(after[i].m_rotation)), 1.f, "Interrupted rotation is continuous");
+        }
+    }
+
     void testLegacyPlayback()
     {
         auto resource           = loadPlayerAnimation();
@@ -326,8 +343,9 @@ int main()
         testResourceWeights();
         testStateTransitions();
         testLocomotionPlayback();
+        testInterruptedTransition();
         testLegacyPlayback();
-        std::cout << "Passed 10 animation regression cases.\n";
+        std::cout << "Passed 11 animation regression cases.\n";
         return 0;
     }
     catch (const std::exception& error)

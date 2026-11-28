@@ -9,6 +9,9 @@ namespace Piccolo
     class SkeletonData;
     class BlendStateWithClipData;
 
+    // Parent-relative transforms in skeleton order, including the binding pose.
+    using LocalPose = std::vector<Transform>;
+
     // Owns the bind-pose hierarchy and applies weighted local animation offsets.
     class Skeleton
     {
@@ -22,6 +25,9 @@ namespace Piccolo
 
         void            buildSkeleton(const SkeletonData& skeleton_definition);
         void            applyAnimation(const BlendStateWithClipData& blend_state);
+        LocalPose sampleLocalPose(const BlendStateWithClipData& blend_state) const;
+        LocalPose currentLocalPose() const;
+        void applyLocalPose(const LocalPose& pose);
         AnimationResult outputAnimationResult();
         void            resetSkeleton();
         const Bone*     getBones() const;

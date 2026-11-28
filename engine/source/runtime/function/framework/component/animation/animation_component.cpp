@@ -16,6 +16,8 @@ namespace Piccolo
         auto skeleton_res = AnimationManager::tryLoadSkeleton(m_animation_res.skeleton_file_path);
 
         m_skeleton.buildSkeleton(*skeleton_res);
+        m_transition = {};
+        m_previous_blend = {};
         m_animation_fsm = AnimationFSM();
         m_state_phase   = 0.f;
         m_state_time = 0.f;
@@ -91,6 +93,19 @@ namespace Piccolo
         {
             if (m_animation_fsm.update(motion, m_state_phase >= 1.f, m_state_time))
             {
+                const bool interrupted = m_transition.elapsed < m_transition.duration;
+                m_transition = {};
+                m_transition.duration = m_animation_fsm.getState() == AnimationFSM::State::jump_end ? 0.10f : 0.15f;
+                if (interrupted || m_previous_blend.clip_count == 0)
+                {
+                    m_transition.snapshot = m_skeleton.currentLocalPose();
+                }
+                else
+                {
+                    m_transition.outgoing = m_previous_blend;
+                    m_transition.phase_rates = m_previous_rates;
+                    m_transition.looping = m_previous_looping;
+                }
                 m_state_phase = 0.f;
                 m_state_time = 0.f;
             }
@@ -129,6 +144,9 @@ namespace Piccolo
                 m_state_phase = std::min(m_state_phase, 1.f);
             }
             active_blend->blend_ratio.assign(active_blend->clip_count, m_state_phase);
+            m_previous_rates.assign(active_blend->clip_count, total_weight / duration);
+            m_previous_looping = m_animation_fsm.isLooping();
+            m_previous_blend = *active_blend;
         }
         else
         {
@@ -145,7 +163,31 @@ namespace Piccolo
             }
         }
 
-        m_skeleton.applyAnimation(AnimationManager::getBlendStateWithClipData(*active_blend));
+        LocalPose pose = m_skeleton.sampleLocalPose(AnimationManager::getBlendStateWithClipData(*active_blend));
+        if (m_animation_res.use_locomotion && m_transition.elapsed < m_transition.duration)
+        {
+            m_transition.elapsed += std::max(delta_time, 0.f);
+            const float t = std::min(m_transition.elapsed / m_transition.duration, 1.f);
+            const float weight = t * t * (3.f - 2.f * t);
+            LocalPose source = m_transition.snapshot;
+            if (m_transition.outgoing.clip_count > 0)
+            {
+                for (int i = 0; i < m_transition.outgoing.clip_count; ++i)
+                {
+                    float& phase = m_transition.outgoing.blend_ratio[i];
+                    phase += std::max(delta_time, 0.f) * m_transition.phase_rates[i];
+                    phase = m_transition.looping ? phase - std::floor(phase) : std::min(phase, 1.f);
+                }
+                source = m_skeleton.sampleLocalPose(AnimationManager::getBlendStateWithClipData(m_transition.outgoing));
+            }
+            for (size_t i = 0; i < pose.size(); ++i)
+            {
+                pose[i].m_position = Vector3::lerp(source[i].m_position, pose[i].m_position, weight);
+                pose[i].m_scale = Vector3::lerp(source[i].m_scale, pose[i].m_scale, weight);
+                pose[i].m_rotation = Quaternion::sLerp(weight, source[i].m_rotation, pose[i].m_rotation, true);
+            }
+        }
+        m_skeleton.applyLocalPose(pose);
         m_animation_res.animation_result = m_skeleton.outputAnimationResult();
     }
 
