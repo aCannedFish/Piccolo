@@ -16,6 +16,9 @@ namespace Piccolo
         auto skeleton_res = AnimationManager::tryLoadSkeleton(m_animation_res.skeleton_file_path);
 
         m_skeleton.buildSkeleton(*skeleton_res);
+        buildGaitProfiles(*skeleton_res);
+        m_has_pose = false;
+        m_contact = {};
         m_transition = {};
         m_previous_blend = {};
         m_animation_fsm = AnimationFSM();
@@ -74,6 +77,118 @@ namespace Piccolo
         }
     } // namespace
 
+    void AnimationComponent::buildGaitProfiles(const SkeletonData& definition)
+    {
+        m_profiles.clear();
+        if (!m_animation_res.use_locomotion || !m_rig.resolve(m_skeleton))
+        {
+            return;
+        }
+        Skeleton scratch;
+        scratch.buildSkeleton(definition);
+        for (const auto& state : m_animation_res.locomotion_states)
+        {
+            const BlendState& blend = state.blend_state;
+            auto& profiles = m_profiles[state.name];
+            profiles.resize(blend.clip_count);
+            // Isolate each clip before sampling so its markers do not depend on gameplay weights.
+            for (int i = 0; i < blend.clip_count; ++i)
+            {
+                BlendState single;
+                single.clip_count = 1;
+                single.blend_clip_file_path = {blend.blend_clip_file_path.at(i)};
+                single.blend_anim_skel_map_path = {blend.blend_anim_skel_map_path.at(i)};
+                single.blend_mask_file_path = {blend.blend_mask_file_path.at(i)};
+                single.blend_weight = {1.f};
+                single.blend_ratio = {0.f};
+                auto clip = AnimationManager::getBlendStateWithClipData(single);
+                profiles[i].build(scratch, m_rig, clip, 0);
+            }
+        }
+    }
+
+    void AnimationComponent::advanceGait(AnimationStateRes& state, const LocomotionMotion& motion, float dt,
+                                         float duration, bool entering)
+    {
+        auto& blend = state.blend_state;
+        const auto found = m_profiles.find(state.name);
+        const bool profiled = found != m_profiles.end() && !found->second.empty() &&
+            std::all_of(found->second.begin(), found->second.end(), [](const GaitProfile& p) { return p.frames.size() >= 2; });
+        bool distance_driven = profiled && state.name == "walk_run";
+        float stride = 0.f;
+        if (distance_driven)
+        {
+            for (size_t i = 0; i < found->second.size(); ++i)
+            {
+                distance_driven = distance_driven && found->second[i].has_cycle;
+                stride += blend.blend_weight[i] * found->second[i].cycle_distance;
+            }
+        }
+
+        if (entering && m_has_pose && profiled && (distance_driven || state.name == "walk_stop" || state.name == "jump_end"))
+        {
+            FootFrame current = measureFeet(m_skeleton, m_rig);
+            for (int side = 0; side < 2; ++side)
+            {
+                current.planted[side] = m_contact[side] >= 0.5f;
+            }
+            const auto dominant = std::max_element(blend.blend_weight.begin(), blend.blend_weight.end());
+            const auto& profile = found->second[dominant - blend.blend_weight.begin()];
+            // A stop needs enough frames left to settle. A landing begins near the impact.
+            float search_end = 1.f;
+            if (state.name == "walk_stop")
+            {
+                search_end = 0.55f;
+            }
+            else if (state.name == "jump_end")
+            {
+                search_end = 0.2f;
+            }
+            const float entry = profile.closestEntry(current, search_end);
+            m_state_phase = distance_driven ? profile.gaitPhase(entry) : entry;
+        }
+
+        const float step = distance_driven ? motion.horizontal_distance / stride : dt / duration;
+        const float previous = m_state_phase;
+        m_state_phase += step;
+        if (m_animation_fsm.isLooping())
+        {
+            m_state_phase -= std::floor(m_state_phase);
+        }
+        else
+        {
+            m_state_phase = std::min(m_state_phase, 1.f);
+        }
+
+        m_contact = {};
+        blend.blend_ratio.resize(blend.clip_count);
+        m_previous_rates.assign(blend.clip_count, 1.f / duration);
+        for (int i = 0; i < blend.clip_count; ++i)
+        {
+            float phase = m_state_phase;
+            if (distance_driven)
+            {
+                const auto& profile = found->second[i];
+                phase = profile.clipPhase(m_state_phase);
+                float advance = phase - profile.clipPhase(previous);
+                advance -= std::floor(advance);
+                m_previous_rates[i] = dt > 0.f ? advance / dt : 0.f;
+            }
+            blend.blend_ratio[i] = phase;
+            if (profiled && !motion.airborne)
+            {
+                const FootFrame& sample = found->second[i].frameAt(phase);
+                for (int side = 0; side < 2; ++side)
+                {
+                    if (sample.planted[side])
+                    {
+                        m_contact[side] += blend.blend_weight[i];
+                    }
+                }
+            }
+        }
+    }
+
     void AnimationComponent::updateAnimation(float delta_time, float speed_ratio, bool is_moving, bool is_jumping)
     {
         // Preview callers supply speed in multiples of the default player's 2 m/s walk speed.
@@ -91,7 +206,8 @@ namespace Piccolo
         BlendState* active_blend = &m_animation_res.blend_state;
         if (m_animation_res.use_locomotion)
         {
-            if (m_animation_fsm.update(motion, m_state_phase >= 1.f, m_state_time))
+            const bool entering = m_animation_fsm.update(motion, m_state_phase >= 1.f, m_state_time);
+            if (entering)
             {
                 const bool interrupted = m_transition.elapsed < m_transition.duration;
                 m_transition = {};
@@ -134,17 +250,7 @@ namespace Piccolo
             {
                 throw std::invalid_argument("Locomotion animation needs a positive duration and weight.");
             }
-            m_state_phase += std::max(delta_time, 0.f) * total_weight / duration;
-            if (m_animation_fsm.isLooping())
-            {
-                m_state_phase -= std::floor(m_state_phase);
-            }
-            else
-            {
-                m_state_phase = std::min(m_state_phase, 1.f);
-            }
-            active_blend->blend_ratio.assign(active_blend->clip_count, m_state_phase);
-            m_previous_rates.assign(active_blend->clip_count, total_weight / duration);
+            advanceGait(*state, motion, std::max(delta_time, 0.f), duration / total_weight, entering);
             m_previous_looping = m_animation_fsm.isLooping();
             m_previous_blend = *active_blend;
         }
@@ -188,6 +294,7 @@ namespace Piccolo
             }
         }
         m_skeleton.applyLocalPose(pose);
+        m_has_pose = true;
         m_animation_res.animation_result = m_skeleton.outputAnimationResult();
     }
 

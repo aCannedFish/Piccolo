@@ -287,8 +287,8 @@ namespace
             {
                 requireNear(state.blend_state.blend_weight[0], 0.5f, "Midpoint walk weight");
                 requireNear(state.blend_state.blend_weight[1], 0.5f, "Midpoint run weight");
-                requireNear(
-                    state.blend_state.blend_ratio[0], state.blend_state.blend_ratio[1], "Walk and run share phase");
+                require(state.blend_state.blend_ratio[0] >= 0.f && state.blend_state.blend_ratio[1] < 1.f,
+                        "Walk and run sample valid phases");
             }
         }
         animation.updateAnimation(0.7f, 1.5f, true, true);
@@ -300,6 +300,35 @@ namespace
         require(std::string(animation.getAnimationStateName()) == "jump_end", "Landing plays the end clip");
         animation.updateAnimation(0.f, 0.f, false, false);
         require(std::string(animation.getAnimationStateName()) == "idle", "Landing completes into idle");
+    }
+
+    void testDistanceClock()
+    {
+        PlaybackFixture animation;
+        animation.load(loadPlayerAnimation());
+        LocomotionMotion motion;
+        motion.wants_move = true;
+        motion.horizontal_speed = 2.f;
+        motion.speed_ratio = 1.f;
+        animation.updateAnimation(2.f, motion);
+        animation.updateAnimation(0.f, motion);
+        require(std::string(animation.getAnimationStateName()) == "walk_run", "Fixture reached the gait cycle");
+        auto phase = [&]() {
+            for (const auto& state : animation.resource().locomotion_states)
+            {
+                if (state.name == "walk_run")
+                {
+                    return state.blend_state.blend_ratio[0];
+                }
+            }
+            throw std::runtime_error("Missing walk/run state");
+        };
+        const float stationary = phase();
+        animation.updateAnimation(0.2f, motion);
+        requireNear(phase(), stationary, "Blocked movement freezes the stride clock");
+        motion.horizontal_distance = 0.08f;
+        animation.updateAnimation(0.04f, motion);
+        require(std::abs(phase() - stationary) > 0.005f, "Actual travel advances the stride");
     }
 
     void testInterruptedTransition()
@@ -343,9 +372,10 @@ int main()
         testResourceWeights();
         testStateTransitions();
         testLocomotionPlayback();
+        testDistanceClock();
         testInterruptedTransition();
         testLegacyPlayback();
-        std::cout << "Passed 11 animation regression cases.\n";
+        std::cout << "Passed 12 animation regression cases.\n";
         return 0;
     }
     catch (const std::exception& error)

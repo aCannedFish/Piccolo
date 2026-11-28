@@ -1,7 +1,9 @@
 #pragma once
 
 #include "runtime/function/animation/animation_fsm.h"
-#include "runtime/function/animation/skeleton.h"
+#include "runtime/function/animation/gait_profile.h"
+
+#include <map>
 #include "runtime/function/framework/component/component.h"
 #include "runtime/resource/res_type/components/animation.h"
 
@@ -44,6 +46,15 @@ namespace Piccolo
             std::vector<float> phase_rates;
             LocalPose snapshot;
         };
+        // Each state can reference multiple gait clips with different touchdown phases.
+        BipedRig m_rig;
+        std::map<std::string, std::vector<GaitProfile>> m_profiles;
+        std::array<float, 2> m_contact {};
+        bool m_has_pose {false};
+        void buildGaitProfiles(const SkeletonData& definition);
+        void advanceGait(AnimationStateRes& state, const LocomotionMotion& motion, float delta_time,
+                         float duration, bool entering);
+
         PoseTransition m_transition;
         BlendState m_previous_blend;
         std::vector<float> m_previous_rates;
