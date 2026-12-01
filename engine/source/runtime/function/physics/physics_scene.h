@@ -116,20 +116,26 @@ namespace Piccolo
         /// overlap test
         /// @shape: rigidbody shape
         /// @return: true if overlapped with any rigidbodies
+        /// 检查给定形状在指定世界变换下是否与任意刚体重叠。
         bool isOverlap(const RigidBodyShape& shape, const Matrix4x4& global_transform);
 
+        /// 返回指定刚体中每个子形状的世界空间轴对齐包围盒。
         void getShapeBoundingBoxes(uint32_t body_id, std::vector<AxisAlignedBox>& out_bounding_boxes) const;
 
 #ifdef ENABLE_PHYSICS_DEBUG_RENDERER
+        /// 绘制物理场景。
         void drawPhysicsScene(JPH::DebugRenderer* debug_renderer);
 #endif
 
     protected:
-        // we use single Jolt physics system for each scene
+        // 每个 PhysicsScene 独占一套 Jolt 世界和任务资源。
+        /// 保存 Jolt 物理世界、任务系统、分配器和宽相位层映射。
         JoltPhysics m_physics;
 
+        /// 保存重力、容量和物理更新频率配置。
         PhysicsConfig m_config;
 
+        /// 保存等待下一次 tick 安全移除的刚体 ID。
         std::vector<uint32_t> m_pending_remove_bodies;
     };
 } // namespace Piccolo

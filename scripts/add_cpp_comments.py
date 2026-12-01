@@ -436,6 +436,9 @@ def annotate_file(path: Path, check_only: bool) -> tuple[int, int]:
                 function_depths.append(brace_depth + line.count("{"))
                 pending_function = False
                 brace_depth += line.count("{") - line.count("}")
+            elif ";" in stripped:
+                # 多行函数声明在分号处结束，不会进入函数体作用域。
+                pending_function = False
             continue
 
         if stripped.startswith(("META(", "REFLECTION_")):
