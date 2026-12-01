@@ -10,6 +10,7 @@ layout(input_attachment_index = 1, set = 0, binding = 1) uniform highp subpassIn
 
 layout(location = 0) out highp vec4 out_color;
 
+// 按 UI 透明度把场景颜色与编辑器界面合成。
 void main()
 {
     highp vec4 scene_color = subpassLoad(in_scene_color).rgba;

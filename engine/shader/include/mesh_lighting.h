@@ -4,6 +4,7 @@
 #define MAX_REFLECTION_LOD 8.0
 
 // Normal Distribution function --------------------------------------
+// 计算 GGX 微表面法线分布项。
 highp float D_GGX(highp float dotNH, highp float roughness)
 {
     highp float alpha  = roughness * roughness;
@@ -13,6 +14,7 @@ highp float D_GGX(highp float dotNH, highp float roughness)
 }
 
 // Geometric Shadowing function --------------------------------------
+// 计算 Schlick-Smith GGX 几何遮蔽项。
 highp float G_SchlicksmithGGX(highp float dotNL, highp float dotNV, highp float roughness)
 {
     highp float r  = (roughness + 1.0);
@@ -23,22 +25,26 @@ highp float G_SchlicksmithGGX(highp float dotNL, highp float dotNV, highp float 
 }
 
 // Fresnel function ----------------------------------------------------
+// 计算输入值的五次方，供 Fresnel 近似复用。
 highp float Pow5(highp float x)
 {
     return (x * x * x * x * x);
 }
 
+// 计算 Schlick Fresnel 反射率。
 highp vec3 F_Schlick(highp float cosTheta, highp vec3 F0) 
 { 
     return F0 + (1.0 - F0) * Pow5(1.0 - cosTheta); 
     }
 
+// 计算考虑粗糙度上限的环境光 Fresnel 反射率。
 highp vec3 F_SchlickR(highp float cosTheta, highp vec3 F0, highp float roughness)
 {
     return F0 + (max(vec3(1.0 - roughness, 1.0 - roughness, 1.0 - roughness), F0) - F0) * Pow5(1.0 - cosTheta);
 }
 
 // Specular and diffuse BRDF composition --------------------------------------------
+// 组合漫反射与 GGX 镜面反射，返回给定光线方向的 BRDF。
 highp vec3 BRDF(highp vec3  L,
                 highp vec3  V,
                 highp vec3  N,
@@ -77,6 +83,8 @@ highp vec3 BRDF(highp vec3  L,
     return color;
 }
 
+// 把 NDC 平面坐标转换为纹理 UV。
 highp vec2 ndcxy_to_uv(highp vec2 ndcxy) { return ndcxy * vec2(0.5, 0.5) + vec2(0.5, 0.5); }
 
+// 把纹理 UV 转换为 NDC 平面坐标。
 highp vec2 uv_to_ndcxy(highp vec2 uv) { return uv * vec2(2.0, 2.0) + vec2(-1.0, -1.0); }

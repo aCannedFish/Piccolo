@@ -8,8 +8,10 @@ layout(input_attachment_index = 0, set = 0, binding = 0) uniform highp subpassIn
 
 layout(location = 0) out highp vec4 out_color;
 
+// 应用 Uncharted 2 电影曲线映射 HDR 颜色。
 highp vec3 Uncharted2Tonemap(highp vec3 x);
 
+// 把 HDR 场景颜色映射到显示范围并执行 gamma 校正。
 void main()
 {
     highp vec3 color = subpassLoad(in_color).rgb;
@@ -26,6 +28,7 @@ void main()
     out_color = vec4(color, 1.0f);
 }
 
+// 应用 Uncharted 2 电影曲线映射 HDR 颜色。
 highp vec3 Uncharted2Tonemap(highp vec3 x)
 {
     highp float A = 0.15;

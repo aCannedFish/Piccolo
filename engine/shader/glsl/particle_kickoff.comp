@@ -47,6 +47,7 @@ struct Argument
 layout(std140, binding = 3) buffer ArgumentBuffer { Argument argument; };
 
 layout(local_size_x = 1) in;
+// 重置粒子模拟计数器，并为存活粒子生成计算任务数量。
 void main()
 {
     int emitCount = min(counter.dead_count, ubo.xemit_count);

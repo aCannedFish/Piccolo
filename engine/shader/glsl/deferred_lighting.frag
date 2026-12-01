@@ -55,6 +55,7 @@ layout(location = 0) out highp vec4 out_color;
 
 #include "mesh_lighting.h"
 
+// 读取 G-buffer，计算直接光、阴影和 IBL，输出 HDR 场景颜色。
 void main()
 {
     PGBufferData gbuffer;

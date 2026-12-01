@@ -12,6 +12,7 @@ layout(set = 0, binding = 2) uniform sampler2D sparktexture;
 
 layout(location = 0) out highp vec4 out_scene_color;
 
+// 采样粒子纹理并与逐粒子颜色相乘。
 void main() { 
     out_scene_color.xyz = 4.0f * texture(sparktexture, in_uv).r * in_color.xyz;
     out_scene_color.w = texture(sparktexture, in_uv).r;

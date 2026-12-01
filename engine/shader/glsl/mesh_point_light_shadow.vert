@@ -24,6 +24,7 @@ layout(location = 0) in highp vec3 in_position;
 
 layout(location = 0) out highp vec3 out_position_world_space;
 
+// 准备点光源阴影几何阶段使用的世界空间顶点。
 void main()
 {
     highp mat4 model_matrix = mesh_instances[gl_InstanceIndex].model_matrix;

@@ -35,12 +35,14 @@ layout(location = 1) out highp vec4 out_gbuffer_b;
 layout(location = 2) out highp vec4 out_gbuffer_c;
 // layout(location = 3) out highp vec4 out_scene_color;
 
+// 采样基础色纹理，并乘以材质实例的基础色系数。
 highp vec3 getBasecolor()
 {
     highp vec3 basecolor = texture(base_color_texture_sampler, in_texcoord).xyz * baseColorFactor.xyz;
     return basecolor;
 }
 
+// 采样切线空间法线贴图，并通过 TBN 矩阵转换到世界空间。
 highp vec3 calculateNormal()
 {
     highp vec3 tangent_normal = texture(normal_texture_sampler, in_texcoord).xyz * 2.0 - 1.0;
@@ -53,6 +55,7 @@ highp vec3 calculateNormal()
     return normalize(TBN * tangent_normal);
 }
 
+// 把材质法线、基础色、金属度和粗糙度编码到 G-buffer。
 void main()
 {
     PGBufferData gbuffer;

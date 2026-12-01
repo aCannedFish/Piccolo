@@ -22,6 +22,7 @@ layout(location = 1) in highp vec3 in_inv_length_position_view_space;
 
 layout(location = 0) out highp float out_depth;
 
+// 把点光源到片元的归一化距离写入阴影图层。
 void main()
 {
     // perspective correct interpolation_

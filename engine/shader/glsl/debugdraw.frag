@@ -9,6 +9,7 @@ layout(location = 0) out vec4 outColor;
 layout(set = 0, binding = 2) uniform sampler2D texSampler;
 
 
+// 输出调试绘制图元的顶点颜色。
 void main(){
     outColor = fragColor;
     if(fragTexCoord.x >= 0.0f && fragTexCoord.y >= 0.0f)

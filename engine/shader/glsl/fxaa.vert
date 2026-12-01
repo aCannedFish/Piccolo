@@ -6,6 +6,7 @@
 
 layout(location = 0) out vec2 out_uv;
 
+// 生成 FXAA 全屏三角形和对应纹理坐标。
 void main()
 {
     const vec3 fullscreen_triangle_positions[3] =

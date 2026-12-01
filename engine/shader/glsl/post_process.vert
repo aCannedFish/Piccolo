@@ -4,6 +4,7 @@
 
 #include "constants.h"
 
+// 生成 Tone Mapping、调色和暗角共用的全屏三角形。
 void main()
 {
     const vec3 fullscreen_triangle_positions[3] =

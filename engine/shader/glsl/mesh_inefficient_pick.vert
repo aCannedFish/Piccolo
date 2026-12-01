@@ -33,6 +33,7 @@ layout(location = 0) in vec3 in_position;
 
 layout(location = 0) flat out highp uint out_nodeid;
 
+// 把网格变换到拾取 Pass 的裁剪空间。
 void main()
 {
     highp mat4 model_matrix = model_matrices[gl_InstanceIndex];

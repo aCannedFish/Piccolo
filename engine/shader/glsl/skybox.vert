@@ -38,6 +38,7 @@ layout(set = 0, binding = 0) readonly buffer _skybox_per_frame
 
 layout(location = 0) out vec3 out_UVW;
 
+// 生成天空盒立方体顶点，并移除视图矩阵中的平移。
 void main()
 {
     const vec3 cube_corner_vertex_offsets[8] = vec3[8](vec3(1.0, 1.0, 1.0),

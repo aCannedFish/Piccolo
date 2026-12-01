@@ -39,6 +39,7 @@ layout(location = 3) in vec2 in_texcoord;
 
 layout(location = 0) out vec3 out_color; // output in location 0 for fragment shader
 
+// 变换坐标轴顶点，并根据选中状态设置高亮颜色。
 void main()
 {
     vec3 world_position = (model_matrix * vec4(in_position, 1.0)).xyz;

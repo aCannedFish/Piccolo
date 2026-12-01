@@ -28,6 +28,7 @@ layout(set = 0, binding = 1) readonly buffer _unused_name_perdrawcall { Particle
 layout(location = 0) out vec4 out_color;
 layout(location = 1) out vec2 out_uv;
 
+// 把粒子扩展为面向相机的公告板顶点。
 void main()
 {
     const vec2 vertex_buffer[4] = vec2[4](vec2(-0.5, 0.5), vec2(0.5, 0.5), vec2(-0.5, -0.5), vec2(0.5, -0.5));

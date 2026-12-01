@@ -27,6 +27,7 @@ layout(set = 1, binding = 0) readonly buffer _unused_name_per_mesh_joint_binding
 
 layout(location = 0) in highp vec3 in_position;
 
+// 把静态或蒙皮网格变换到方向光裁剪空间。
 void main()
 {
     highp mat4 model_matrix = mesh_instances[gl_InstanceIndex].model_matrix;

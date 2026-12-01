@@ -6,6 +6,7 @@
 
 layout(location = 0) out vec2 out_texcoord;
 
+// 生成延迟光照使用的全屏三角形。
 void main()
 {
     vec3 fullscreen_triangle_positions[3] = vec3[3](vec3(3.0, 1.0, 0.5), vec3(-1.0, 1.0, 0.5), vec3(-1.0, -3.0, 0.5));

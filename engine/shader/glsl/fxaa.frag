@@ -48,6 +48,7 @@ vec2 KERNEL_STEP_MAT[] = vec2[9](
     +-----------------+---+---+---+---+---+---+---+---+---+---+---+---+
 */
 #define STEP_COUNT_MAX   12
+// 返回 FXAA 指定搜索步的采样距离。
 float QUALITY(int i) {
     if (i < 5) return 1.0;
     if (i == 5) return 1.5;
@@ -58,6 +59,7 @@ float QUALITY(int i) {
 
 
 // L = 0.299 * R + 0.587 * G + 0.114 * B
+// 把 RGB 颜色转换为 FXAA 使用的亮度。
 float RGB2LUMA(vec3 color) {
     return dot(vec3(0.299, 0.578, 0.114), color);
 }
@@ -68,6 +70,7 @@ float RGB2LUMA(vec3 color) {
 #define SUBPIXEL_QUALITY    0.75
 #define GRADIENT_SCALE      0.25
 
+// 分析局部亮度梯度并沿边缘方向执行 FXAA 采样。
 void main()
 {
     highp ivec2 screen_size = textureSize(in_color, 0);

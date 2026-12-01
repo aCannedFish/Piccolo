@@ -582,3 +582,11 @@ macOS Debug 和 Release 编辑器均已重新构建。两个配置的 4 个 CTes
 MetaParser 注释说明 libclang 索引、翻译单元、Cursor 封装、类与字段元数据、Mustache 渲染数据和生成器输出路径。阅读代码生成流程可从 `MetaParser::parse()` 进入 `buildClassAST()`，再查看 ReflectionGenerator 与 SerializerGenerator 如何使用模板。测试代码的函数注释说明各用例覆盖的运行模块。
 
 覆盖检查未发现脚本可识别的未注释类型、直接成员或函数。PiccoloParser、macOS Debug 编辑器和 4 个 CTest 目标构建及运行通过。
+
+## 26 Shader 注释与全工程验证
+
+本步骤覆盖 `engine/shader/glsl` 和 `engine/shader/include` 中的第一方 shader。30 个 shader 入口和公共头文件中的辅助函数均增加中文说明，内容包括顶点空间变换、G-buffer 编解码、GGX BRDF、阴影映射、粒子发射与模拟、Tone Mapping、FXAA、调色、暗角和 UI 合成。G-buffer 与公共结构体字段补充了纹理通道、坐标空间和 CPU/GPU 布局约定。
+
+`mesh_lighting.inl` 的实现注释说明点光源衰减、双抛物面阴影层选择、方向光阴影和 IBL 汇总顺序。新增 `scripts/add_shader_comments.py`，按文件和函数名称检查 shader 入口说明。检查结果为 55 个可识别 shader 函数全部具有中文注释。
+
+最终覆盖检查扫描 `engine/source` 与根目录测试共 264 个第一方 C++ 文件，未发现脚本可识别的未注释类型、直接成员或函数。Debug、Release 均完成 PiccoloParser、PiccoloEditor 和四个 CTest 目标的构建，两个配置的测试全部通过。第三方库和 `_generated` 自动生成文件不在本轮修改范围内。

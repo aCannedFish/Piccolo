@@ -27,6 +27,7 @@ layout(location = 0) in highp vec3 in_positions_world_space[];
 layout(location = 0) out highp float out_inv_length;
 layout(location = 1) out highp vec3 out_inv_length_position_view_space;
 
+// 把每个三角形复制到影响它的点光源双抛物面图层。
 void main()
 {
     for (highp int point_light_index = 0; point_light_index < int(point_light_count) && point_light_index < m_max_point_light_count; ++point_light_index)

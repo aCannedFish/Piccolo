@@ -10,6 +10,7 @@ layout(location = 0) out highp vec4 out_color;
 
 // The LUT stores N blue slices horizontally in an N*N by N texture.
 // Tone mapping supplies sRGB values. The LUT contains the graded sRGB values.
+// 使用二维 LUT 对场景颜色执行三维 Color Grading 插值。
 void main()
 {
     highp ivec2 lut_size = textureSize(color_grading_lut_texture_sampler, 0);

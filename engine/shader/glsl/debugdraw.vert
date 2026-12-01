@@ -19,6 +19,7 @@ layout(set = 0, binding = 1) uniform UniformDynamicBufferObject {
 layout(location = 0) out vec4 fragColor;
 layout(location = 1) out vec2 fragTexCoord;
 
+// 使用调试绘制常量变换线段或三角形顶点。
 void main() {
     if(texcoord.x<0)
     {

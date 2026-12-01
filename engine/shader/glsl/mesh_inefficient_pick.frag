@@ -10,6 +10,7 @@ layout(early_fragment_tests) in;
 
 layout (location = 0) out highp uint out_node_id;
 
+// 把渲染实例 ID 写入拾取附件。
 void main()
 {
     out_node_id = in_nodeid;

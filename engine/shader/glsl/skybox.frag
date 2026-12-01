@@ -11,6 +11,7 @@ layout(location = 0) in highp vec3 in_UVW;
 
 layout(location = 0) out highp vec4 out_scene_color;
 
+// 采样天空盒立方体纹理并输出背景颜色。
 void main()
 {
     highp vec3 origin_sample_UVW = vec3(in_UVW.x, in_UVW.z, in_UVW.y);

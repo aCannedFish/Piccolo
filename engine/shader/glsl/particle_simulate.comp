@@ -71,6 +71,7 @@ layout(set = 1, binding = 0, rgba8) uniform readonly image2D in_normal;
 layout(set = 1, binding = 1) uniform sampler2D in_scene_depth;
 
 layout(local_size_x = 256) in;
+// 积分粒子速度和位置，处理深度碰撞并回收死亡粒子。
 void main()
 {
     uint threadId = gl_GlobalInvocationID.x;

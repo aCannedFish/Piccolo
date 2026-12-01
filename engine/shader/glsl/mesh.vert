@@ -61,6 +61,7 @@ layout(location = 1) out vec3 out_normal;
 layout(location = 2) out vec3 out_tangent;
 layout(location = 3) out vec2 out_texcoord;
 
+// 变换静态或蒙皮网格顶点，并输出世界空间顶点属性。
 void main()
 {
     highp mat4  model_matrix           = mesh_instances[gl_InstanceIndex].model_matrix;

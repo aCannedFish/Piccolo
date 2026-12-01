@@ -11,6 +11,7 @@ layout(push_constant) uniform VignetteConstants
 
 layout(location = 0) out highp vec4 out_color;
 
+// 按游戏视口中心距离衰减场景边缘颜色。
 void main()
 {
     highp vec4 color = subpassLoad(in_color);

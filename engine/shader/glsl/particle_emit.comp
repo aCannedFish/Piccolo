@@ -81,11 +81,13 @@ layout(set = 0, binding = 10) uniform sampler2D piccolotexture;
 // - use with indicated fractional seeding method
 const float PHI = 1.61803398874989484820459; // Φ = Golden Ratio
 
+// 根据像素坐标和种子生成确定性伪随机数。
 float gold_noise(in vec2 xy, in float seed) { return fract(tan(distance(xy * PHI, xy) * seed) * xy.x); }
 
 const float PI = 3.1415926535897932384626433832795;
 
 layout(local_size_x = 256) in;
+// 根据发射器类型生成新粒子的初始位置、速度、颜色和寿命。
 void main()
 {
     emitterinfo.life.z += 1;
