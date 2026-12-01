@@ -13,6 +13,7 @@
 
 namespace Piccolo
 {
+    /// 执行 postLoadResource 对应的处理流程。
     void MeshComponent::postLoadResource(std::weak_ptr<GObject> parent_object)
     {
         m_parent_object = parent_object;
@@ -56,6 +57,7 @@ namespace Piccolo
         }
     }
 
+    /// 更新当前对象。
     void MeshComponent::tick(float delta_time)
     {
         if (!m_parent_object.lock())

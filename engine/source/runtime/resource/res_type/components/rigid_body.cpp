@@ -4,6 +4,7 @@
 
 namespace Piccolo
 {
+    /// 构造 RigidBodyShape 实例所需的状态。
     RigidBodyShape::RigidBodyShape(const RigidBodyShape& res) :
         m_local_transform(res.m_local_transform)
     {
@@ -19,6 +20,7 @@ namespace Piccolo
         }
     }
 
+    /// 释放 RigidBodyShape 实例所需的状态。
     RigidBodyShape::~RigidBodyShape()
     {
         PICCOLO_REFLECTION_DELETE(m_geometry);

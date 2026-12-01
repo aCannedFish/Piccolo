@@ -31,6 +31,7 @@
 
 namespace Piccolo
 {
+    /// 构造 PhysicsScene 实例所需的状态。
     PhysicsScene::PhysicsScene(const Vector3& gravity)
     {
         static_assert(s_invalid_rigidbody_id == JPH::BodyID::cInvalidBodyID);
@@ -63,6 +64,7 @@ namespace Piccolo
         m_config.m_gravity = gravity;
     }
 
+    /// 释放 PhysicsScene 实例所需的状态。
     PhysicsScene::~PhysicsScene()
     {
         delete m_physics.m_jolt_physics_system;
@@ -74,11 +76,13 @@ namespace Piccolo
         JPH::Factory::sInstance = nullptr;
     }
 
+    /// 创建rigid_body 数据。
     uint32_t PhysicsScene::createRigidBody(const Transform&             global_transform,
                                            const RigidBodyComponentRes& rigidbody_actor_res)
     {
         JPH::BodyInterface& body_interface = m_physics.m_jolt_physics_system->GetBodyInterface();
 
+        /// 保存JPHShapeData 数据所需的配置与运行数据。
         struct JPHShapeData
         {
             JPH::Shape* shape {nullptr};
@@ -151,8 +155,10 @@ namespace Piccolo
         return jph_body->GetID().GetIndexAndSequenceNumber();
     }
 
+    /// 移除rigid_body 数据。
     void PhysicsScene::removeRigidBody(uint32_t body_id) { m_pending_remove_bodies.push_back(body_id); }
 
+    /// 更新全局变换。
     void PhysicsScene::updateRigidBodyGlobalTransform(uint32_t body_id, const Transform& global_transform)
     {
         JPH::BodyInterface& body_interface = m_physics.m_jolt_physics_system->GetBodyInterface();
@@ -163,6 +169,7 @@ namespace Piccolo
                                               JPH::EActivation::Activate);
     }
 
+    /// 更新当前对象。
     void PhysicsScene::tick(float delta_time)
     {
         const float time_step = 1.f / m_config.m_update_frequency;
@@ -183,6 +190,7 @@ namespace Piccolo
         m_pending_remove_bodies.clear();
     }
 
+    /// 执行 raycast 对应的处理流程。
     bool PhysicsScene::raycast(Vector3                      ray_origin,
                                Vector3                      ray_directory,
                                float                        ray_length,
@@ -232,6 +240,7 @@ namespace Piccolo
         return true;
     }
 
+    /// 执行 sweep 对应的处理流程。
     bool PhysicsScene::sweep(const RigidBodyShape&        shape,
                              const Matrix4x4&             shape_transform,
                              Vector3                      sweep_direction,
@@ -295,6 +304,7 @@ namespace Piccolo
         return true;
     }
 
+    /// 检查overlap 数据。
     bool PhysicsScene::isOverlap(const RigidBodyShape& shape, const Matrix4x4& global_transform)
     {
         const JPH::NarrowPhaseQuery& scene_query = m_physics.m_jolt_physics_system->GetNarrowPhaseQuery();
@@ -323,6 +333,7 @@ namespace Piccolo
         return collector.HadHit();
     }
 
+    /// 返回shape_bounding_boxes 数据。
     void PhysicsScene::getShapeBoundingBoxes(uint32_t body_id, std::vector<AxisAlignedBox>& out_bounding_boxes) const
     {
         JPH::BodyLockRead body_lock(m_physics.m_jolt_physics_system->GetBodyLockInterface(), JPH::BodyID(body_id));
@@ -330,6 +341,7 @@ namespace Piccolo
 
         JPH::TransformedShape body_transformed_shape = body.GetTransformedShape();
 
+        /// 封装 Collector 类型相关的数据和操作。
         struct Collector : JPH::TransformedShapeCollector
         {
             virtual void AddHit(const ResultType& inResult) override { mShapes.push_back(inResult); }
@@ -357,6 +369,7 @@ namespace Piccolo
     }
 
 #ifdef ENABLE_PHYSICS_DEBUG_RENDERER
+    /// 绘制物理场景。
     void PhysicsScene::drawPhysicsScene(JPH::DebugRenderer* debug_renderer)
     {
 #ifdef JPH_DEBUG_RENDERER

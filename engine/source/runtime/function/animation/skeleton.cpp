@@ -9,14 +9,17 @@
 
 namespace Piccolo
 {
+    /// 释放 Skeleton 实例所需的状态。
     Skeleton::~Skeleton() { delete[] m_bones; }
 
+    /// 重置骨架。
     void Skeleton::resetSkeleton()
     {
         for (size_t i = 0; i < m_bone_count; i++)
             m_bones[i].resetToInitialPose();
     }
 
+    /// 构建骨架。
     void Skeleton::buildSkeleton(const SkeletonData& skeleton_definition)
     {
         m_is_flat = skeleton_definition.is_flat;
@@ -43,8 +46,9 @@ namespace Piccolo
 
     namespace
     {
-        // Each track clamps its frame independently. Empty tracks supply an identity offset.
+        // 每条轨道独立限制采样帧；缺失轨道使用单位偏移。
         template<typename Value, typename Interpolator>
+        /// 执行 sampleTrack 对应的处理流程。
         Value sampleTrack(const std::vector<Value>& keys,
                           float frame,
                           const Value& fallback,
@@ -61,11 +65,13 @@ namespace Piccolo
         }
     } // namespace
 
+    /// 应用动画。
     void Skeleton::applyAnimation(const BlendStateWithClipData& blend_state)
     {
         applyLocalPose(sampleLocalPose(blend_state));
     }
 
+    /// 执行 sampleLocalPose 对应的处理流程。
     LocalPose Skeleton::sampleLocalPose(const BlendStateWithClipData& blend_state) const
     {
         std::vector<Vector3> positions(m_bone_count, Vector3::ZERO);
@@ -111,13 +117,13 @@ namespace Piccolo
                     channel.rotation_keys, frame, Quaternion::IDENTITY,
                     [](Quaternion from, Quaternion to, float ratio)
                     {
-                        // Serialized keys can be rounded. SLERP uses unit quaternions to measure the arc.
+                        // 序列化会产生舍入误差，SLERP 前先归一化以正确计算旋转弧。
                         from.normalise();
                         to.normalise();
                         return Quaternion::sLerp(ratio, from, to, true);
                     });
 
-                // Fold clips in resource order. Each new pose contributes its share of the accumulated weight.
+                // 按资源顺序合并片段，新姿态按其权重占累计权重的比例执行 SLERP。
                 const float combined_weight = total_weights[bone_index] + weight;
                 if (total_weights[bone_index] == 0.f)
                 {
@@ -150,6 +156,7 @@ namespace Piccolo
         return pose;
     }
 
+    /// 执行 currentLocalPose 对应的处理流程。
     LocalPose Skeleton::currentLocalPose() const
     {
         LocalPose pose(m_bone_count);
@@ -160,6 +167,7 @@ namespace Piccolo
         return pose;
     }
 
+    /// 应用local_pose 数据。
     void Skeleton::applyLocalPose(const LocalPose& pose)
     {
         if (pose.size() != static_cast<size_t>(m_bone_count))
@@ -177,6 +185,7 @@ namespace Piccolo
 
     namespace
     {
+        /// 设置model_orientation 数据。
         void setModelOrientation(Bone& bone, const Quaternion& orientation)
         {
             const Node* parent = bone.getParent();
@@ -185,6 +194,7 @@ namespace Piccolo
         }
     }
 
+    /// 执行 solveLeg 对应的处理流程。
     void Skeleton::solveLeg(const LegBones& leg, const Vector3& target)
     {
         Bone& thigh = m_bones[leg.thigh];
@@ -203,7 +213,7 @@ namespace Piccolo
             return;
         }
 
-        // Keep the authored knee bend plane. Clamp the reach just inside full extension.
+        // 保留原动画的膝盖弯曲平面，并把目标限制在腿完全伸直之前。
         const Vector3 axis = reach.normalisedCopy();
         const Vector3 old_axis = (upper + lower).normalisedCopy();
         Vector3 bend = upper - old_axis * upper.dotProduct(old_axis);
@@ -229,13 +239,14 @@ namespace Piccolo
         setModelOrientation(calf, shin.getRotationTo(goal) * calf._getDerivedOrientation());
         setModelOrientation(ankle, foot_rotation);
 
-        // Refresh the toes and any other descendants before producing the skinning palette.
+        // 输出蒙皮矩阵前更新脚趾及腿部之后的全部骨骼派生变换。
         for (int i = leg.thigh + 1; i < m_bone_count; ++i)
         {
             m_bones[i].update();
         }
     }
 
+    /// 执行 outputAnimationResult 对应的处理流程。
     AnimationResult Skeleton::outputAnimationResult()
     {
         AnimationResult animation_result;
@@ -275,11 +286,13 @@ namespace Piccolo
         return animation_result;
     }
 
+    /// 返回bones 数据。
     const Bone* Skeleton::getBones() const
     {
         return m_bones;
     }
 
+    /// 返回bones_count 数据。
     int32_t Skeleton::getBonesCount() const
     {
         return m_bone_count;

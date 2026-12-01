@@ -18,6 +18,7 @@
 
 namespace Piccolo
 {
+    /// 执行 postLoadResource 对应的处理流程。
     void CameraComponent::postLoadResource(std::weak_ptr<GObject> parent_object)
     {
         m_parent_object = parent_object;
@@ -46,6 +47,7 @@ namespace Piccolo
         swap_context.getLogicSwapData().m_camera_swap_data = camera_swap_data;
     }
 
+    /// 更新当前对象。
     void CameraComponent::tick(float delta_time)
     {
         if (!m_parent_object.lock())
@@ -75,6 +77,7 @@ namespace Piccolo
         }
     }
 
+    /// 更新相机。
     void CameraComponent::tickFirstPersonCamera(float delta_time)
     {
         std::shared_ptr<Level> current_level = g_runtime_global_context.m_world_manager->getCurrentActiveLevel().lock();
@@ -109,6 +112,7 @@ namespace Piccolo
         current_character->setRotation(object_rotation);
     }
 
+    /// 更新相机。
     void CameraComponent::tickThirdPersonCamera(float delta_time)
     {
         std::shared_ptr<Level> current_level = g_runtime_global_context.m_world_manager->getCurrentActiveLevel().lock();
@@ -156,6 +160,7 @@ namespace Piccolo
         swap_context.getLogicSwapData().m_camera_swap_data = camera_swap_data;
     }
 
+    /// 更新相机。
     void CameraComponent::tickFreeCamera(float delta_time)
     {
         unsigned int command = g_runtime_global_context.m_input_system->getGameCommand();

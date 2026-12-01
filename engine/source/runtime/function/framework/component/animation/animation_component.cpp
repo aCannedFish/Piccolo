@@ -13,6 +13,7 @@
 
 namespace Piccolo
 {
+    /// 执行 postLoadResource 对应的处理流程。
     void AnimationComponent::postLoadResource(std::weak_ptr<GObject> parent_object)
     {
         m_parent_object = parent_object;
@@ -35,12 +36,13 @@ namespace Piccolo
         m_state_time = 0.f;
     }
 
+    /// 更新当前对象。
     void AnimationComponent::tick(float delta_time)
     {
         const auto            parent      = m_parent_object.lock();
         const MotorComponent* motor       = parent ? parent->tryGetComponentConst(MotorComponent) : nullptr;
         const auto* transform = parent ? parent->tryGetComponentConst(TransformComponent) : nullptr;
-        // Use the same transform buffer as MeshComponent when converting foot anchors.
+        // 使用 MeshComponent 同一份变换缓冲，把足部锚点转换到渲染使用的世界空间。
         const Transform* model = transform ? &transform->getTransformConst() : nullptr;
         const auto& world = g_runtime_global_context.m_world_manager;
         const auto scene = (motor && world) ? world->getCurrentActivePhysicsScene().lock() : nullptr;
@@ -49,7 +51,8 @@ namespace Piccolo
 
     namespace
     {
-        // A one-dimensional blend space activates the two samples around the current speed.
+        // 一维 Blend Space 只启用当前速度两侧的相邻样本。
+        /// 更新speed_weights 数据。
         void updateSpeedWeights(AnimationStateRes& state, float speed_ratio)
         {
             const auto& samples = state.speed_ratios;
@@ -91,6 +94,7 @@ namespace Piccolo
         }
     } // namespace
 
+    /// 构建gait_profiles 数据。
     void AnimationComponent::buildGaitProfiles(const SkeletonData& definition)
     {
         m_profiles.clear();
@@ -109,7 +113,7 @@ namespace Piccolo
                 continue;
             }
             profiles.resize(blend.clip_count);
-            // Isolate each clip before sampling so its markers do not depend on gameplay weights.
+            // 分别采样每个片段，避免触地标记受运行时混合权重影响。
             for (int i = 0; i < blend.clip_count; ++i)
             {
                 BlendState single;
@@ -125,6 +129,7 @@ namespace Piccolo
         }
     }
 
+    /// 执行 advanceGait 对应的处理流程。
     void AnimationComponent::advanceGait(AnimationStateRes& state, const LocomotionMotion& motion, float dt,
                                          float duration, bool entering)
     {
@@ -153,7 +158,7 @@ namespace Piccolo
             }
             const auto dominant = std::max_element(blend.blend_weight.begin(), blend.blend_weight.end());
             const auto& profile = found->second[dominant - blend.blend_weight.begin()];
-            // A stop needs enough frames left to settle. A landing begins near the impact.
+            // 收步入口必须留下足够时间完成站稳；落地入口则限制在触地附近。
             float search_end = 1.f;
             if (state.name == "walk_stop")
             {
@@ -208,9 +213,10 @@ namespace Piccolo
         }
     }
 
+    /// 更新动画。
     void AnimationComponent::updateAnimation(float delta_time, float speed_ratio, bool is_moving, bool is_jumping)
     {
-        // Preview callers supply speed in multiples of the default player's 2 m/s walk speed.
+        // 预览接口把速度比例按默认 2 m/s 步速换算为实际水平速度。
         LocomotionMotion motion;
         motion.wants_move = is_moving;
         motion.airborne = is_jumping;
@@ -220,6 +226,7 @@ namespace Piccolo
         updateAnimation(delta_time, motion);
     }
 
+    /// 更新动画。
     void AnimationComponent::updateAnimation(float delta_time, const LocomotionMotion& motion, const Transform* model,
                                              PhysicsScene* scene)
     {
@@ -257,7 +264,7 @@ namespace Piccolo
             updateSpeedWeights(*state, motion.speed_ratio);
             active_blend = &state->blend_state;
 
-            // Shared phase keeps blended walk and run footfalls synchronized.
+            // 公共步态相位用于对齐走路和跑步片段的左右脚触地时刻。
             float duration     = 0.f;
             float total_weight = 0.f;
             for (int index = 0; index < active_blend->clip_count; ++index)
@@ -276,7 +283,7 @@ namespace Piccolo
         }
         else
         {
-            // Legacy resources advance each clip independently at its own duration.
+            // 旧资源没有状态机，仍按各片段自身时长独立推进。
             for (int index = 0; index < active_blend->clip_count; ++index)
             {
                 float&      phase    = active_blend->blend_ratio.at(index);
@@ -330,6 +337,7 @@ namespace Piccolo
         m_animation_res.animation_result = m_skeleton.outputAnimationResult();
     }
 
+    /// 返回网格变换。
     Transform AnimationComponent::getMeshTransform(const Transform& actor) const
     {
         Transform mesh = actor;
@@ -338,10 +346,10 @@ namespace Piccolo
         return mesh;
     }
 
+    /// 更新网格。
     void AnimationComponent::updateMeshFacing(const Transform& actor, const LocomotionMotion& motion, float dt)
     {
-        // Keep the last heading at rest and through a jump. Small contact corrections
-        // against a wall should not turn the character.
+        // 静止和腾空时保持最后朝向；贴墙产生的微小位移不能驱动模型转身。
         if (motion.airborne || motion.horizontal_speed < 0.05f || motion.horizontal_displacement.isZeroLength())
         {
             return;
@@ -354,6 +362,7 @@ namespace Piccolo
         m_facing_yaw = std::remainder(m_facing_yaw + std::clamp(error * response, -max_turn, max_turn), Math_TWO_PI);
     }
 
+    /// 更新ground_height 数据。
     void AnimationComponent::updateGroundHeight(float height, const LocomotionMotion& motion, float dt)
     {
         const float change = height - m_last_actor_height.value_or(height);
@@ -364,12 +373,12 @@ namespace Piccolo
             return;
         }
 
-        // Tread collisions can raise the capsule several centimetres in one tick.
-        // Ease the displayed body toward that height while leaving the collision shape exact.
+        // 台阶碰撞可能让胶囊一帧抬高数厘米。碰撞体保持准确位置，显示模型平滑追随。
         const float retention = std::exp(-18.f * dt);
         m_mesh_height_offset = std::clamp((m_mesh_height_offset - change) * retention, -0.15f, 0.15f);
     }
 
+    /// 应用foot_locks 数据。
     void AnimationComponent::applyFootLocks(const Transform& model, float dt, bool airborne, PhysicsScene* scene)
     {
         if (std::abs(model.m_scale.x * model.m_scale.y * model.m_scale.z) < 1e-6f)
@@ -384,8 +393,7 @@ namespace Piccolo
         {
             FootLock& lock = m_foot_locks[side];
             const Vector3 toe = feet.toes[side];
-            // Require both an authored stance and a low displayed toe during pose transitions.
-            // Hysteresis prevents flicker when walk and run disagree near a contact boundary.
+            // 片段标记和显示姿态都确认支撑后才锁脚。不同阈值形成迟滞，减少接触边界抖动。
             if (airborne || m_contact[side] < 0.35f || toe.z > 0.10f)
             {
                 lock.planted = false;
@@ -397,8 +405,7 @@ namespace Piccolo
                     lock.world_toe = to_world.transformAffine(toe);
                     if (scene)
                     {
-                        // Each foot can land on a different tread. Acquire the anchor from
-                        // the walkable surface below that toe, once at the start of stance.
+                        // 左右脚可能站在不同踏面。支撑开始时分别查询脚趾下方的可站立表面。
                         const Vector3 origin = lock.world_toe + Vector3::UNIT_Z * 0.32f;
                         std::vector<PhysicsHitInfo> ground;
                         if (!scene->raycast(origin, Vector3::NEGATIVE_UNIT_Z, 0.67f, ground) ||
@@ -428,7 +435,7 @@ namespace Piccolo
                 continue;
             }
             Vector3 correction = to_model.transformAffine(lock.world_toe) - toe;
-            // Limit extension when a single landing clip must cover running or sideways motion.
+            // 单一落地片段需要兼容跑动和侧向运动，因此按腿长限制单帧修正范围。
             const auto& leg = m_rig.legs[side];
             const Bone* bones = m_skeleton.getBones();
             const Vector3 knee = bones[leg.calf]._getDerivedPosition();
@@ -444,9 +451,12 @@ namespace Piccolo
         }
     }
 
+    /// 返回动画状态。
     const char* AnimationComponent::getAnimationStateName() const { return m_animation_fsm.getStateName(); }
 
+    /// 返回结果。
     const AnimationResult& AnimationComponent::getResult() const { return m_animation_res.animation_result; }
 
+    /// 返回骨架。
     const Skeleton& AnimationComponent::getSkeleton() const { return m_skeleton; }
 } // namespace Piccolo

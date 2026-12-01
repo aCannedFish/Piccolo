@@ -558,3 +558,11 @@ macOS Debug 和 Release 编辑器均已重新构建。两个配置的 4 个 CTes
 阅读核心层时，可先从 `math/transform.h`、`matrix4.h` 和 `quaternion.h` 理解变换约定，再读 `meta/reflection/reflection.h` 与 `meta/serializer/serializer.h`。反射访问器依赖 MetaParser 生成的函数元组，Serializer 通过运行时类型名称选择构造和写入函数。平台层的 `Path` 和 `FileSystem` 为资产管理器提供路径处理和目录枚举。
 
 覆盖检查未发现脚本可识别的未注释类型、直接成员或函数。macOS Debug 编辑器构建成功，4 个 CTest 目标通过。注释修改没有改变运行逻辑。
+
+## 23 资源与玩法注释
+
+本步骤覆盖 `runtime/resource`、Framework、动画、角色、输入和物理模块，共 84 个第一方 C++ 文件。资源结构的注释说明 JSON 字段含义、路径单位和运行时用途。AssetManager 注释说明 ConfigManager、json11 与生成 Serializer 之间的调用关系。
+
+玩法代码重点补充了动画状态机、步态缓存、姿态过渡、足部 IK、Motor 运动数据、胶囊控制器和 Jolt 场景查询。复杂函数内部使用中文说明采样顺序、相位换算、支撑迟滞、世界与模型空间转换、跨台阶三段扫描、墙面滑动和地面吸附。阅读角色运动可按 `InputSystem → MotorComponent → CharacterController → AnimationComponent → Skeleton → MeshComponent` 的顺序进行。
+
+覆盖检查未发现脚本可识别的未注释类型、直接成员或函数。macOS Debug 编辑器构建成功，4 个 CTest 目标通过。注释修改没有改变资源格式或运行逻辑。

@@ -8,8 +8,10 @@ namespace Piccolo
 {
     namespace
     {
+        /// 执行 wrapPhase 对应的处理流程。
         float wrapPhase(float phase) { return phase - std::floor(phase); }
 
+        /// 查找bone 数据。
         int findBone(const Skeleton& skeleton, const std::string& name)
         {
             for (int i = 0; i < skeleton.getBonesCount(); ++i)
@@ -23,6 +25,7 @@ namespace Piccolo
         }
     } // namespace
 
+    /// 执行 resolve 对应的处理流程。
     bool BipedRig::resolve(const Skeleton& skeleton)
     {
         pelvis = findBone(skeleton, "biped Pelvis");
@@ -47,6 +50,7 @@ namespace Piccolo
         return pelvis >= 0;
     }
 
+    /// 执行 measureFeet 对应的处理流程。
     FootFrame measureFeet(const Skeleton& skeleton, const BipedRig& rig)
     {
         FootFrame   frame;
@@ -60,6 +64,7 @@ namespace Piccolo
         return frame;
     }
 
+    /// 构建当前对象。
     void GaitProfile::build(Skeleton& scratch, const BipedRig& rig, BlendStateWithClipData& clip, bool gait_cycle)
     {
         const int count = clip.blend_clip.front().total_frame;
@@ -94,8 +99,7 @@ namespace Piccolo
             }
             if (gait_cycle)
             {
-                // A swinging foot can pass close to the floor. During true forward-gait
-                // stance its model-space ankle travels backward (+Y).
+                // 摆动脚也可能贴近地面。真正的前进支撑阶段中，脚踝会在模型空间沿 +Y 后移。
                 const int period = count - 1;
                 for (int i = 0; i < period; ++i)
                 {
@@ -105,7 +109,7 @@ namespace Piccolo
                 }
                 frames.back().planted[side] = frames.front().planted[side];
             }
-            // Ignore the repeated end sample when finding the circular contact edge.
+            // 片段末帧与首帧重复，查找循环接触边界时不重复统计末帧。
             for (int i = 0; i < count - 1; ++i)
             {
                 const int previous = (i + count - 2) % (count - 1);
@@ -120,7 +124,7 @@ namespace Piccolo
             {
                 if (frames[i - 1].planted[side] && frames[i].planted[side])
                 {
-                    // The player's forward axis is -Y. A planted foot travels toward +Y in the clip.
+                    // 角色前轴为 -Y，因此支撑脚在片段内沿 +Y 运动。
                     travel += frames[i].ankles[side].y - frames[i - 1].ankles[side].y;
                     ++intervals;
                 }
@@ -134,6 +138,7 @@ namespace Piccolo
         has_cycle = marked_feet == 2 && separation > 0.1f && separation < 0.9f && cycle_distance > 0.05f;
     }
 
+    /// 执行 clipPhase 对应的处理流程。
     float GaitProfile::clipPhase(float gait_phase) const
     {
         const float split = wrapPhase(touchdown[1] - touchdown[0]);
@@ -145,6 +150,7 @@ namespace Piccolo
         return wrapPhase(touchdown[1] + (2.f * t - 1.f) * (1.f - split));
     }
 
+    /// 执行 gaitPhase 对应的处理流程。
     float GaitProfile::gaitPhase(float clip_phase) const
     {
         const float split = wrapPhase(touchdown[1] - touchdown[0]);
@@ -156,12 +162,14 @@ namespace Piccolo
         return 0.5f + 0.5f * (t - split) / (1.f - split);
     }
 
+    /// 执行 frameAt 对应的处理流程。
     const FootFrame& GaitProfile::frameAt(float phase) const
     {
         const size_t index = static_cast<size_t>(std::round(std::clamp(phase, 0.f, 1.f) * (frames.size() - 1)));
         return frames[index];
     }
 
+    /// 执行 closestEntry 对应的处理流程。
     float GaitProfile::closestEntry(const FootFrame& current, float last_phase) const
     {
         float  best_cost = std::numeric_limits<float>::max();

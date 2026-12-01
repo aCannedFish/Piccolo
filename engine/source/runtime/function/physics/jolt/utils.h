@@ -11,11 +11,13 @@
 
 namespace JPH
 {
+    /// 封装 Shape 类型相关的数据和操作。
     class Shape;
 }
 
 namespace Piccolo
 {
+    /// 封装 RigidBodyShape 类型相关的数据和操作。
     class RigidBodyShape;
 
     namespace Layers
@@ -44,13 +46,17 @@ namespace Piccolo
     }; // namespace BroadPhaseLayers
 
     /// BroadPhaseLayerInterface implementation
+    /// 封装 BPLayerInterfaceImpl 类型相关的数据和操作。
     class BPLayerInterfaceImpl final : public JPH::BroadPhaseLayerInterface
     {
     public:
+        /// 构造 BPLayerInterfaceImpl 实例所需的状态。
         BPLayerInterfaceImpl();
 
+        /// 返回num_broad_phase_layers 数据。
         uint32_t GetNumBroadPhaseLayers() const override { return BroadPhaseLayers::NUM_LAYERS; }
 
+        /// 返回broad_phase_layer 数据。
         JPH::BroadPhaseLayer GetBroadPhaseLayer(JPH::ObjectLayer inLayer) const override
         {
             ASSERT(inLayer < Layers::NUM_LAYERS);
@@ -58,6 +64,7 @@ namespace Piccolo
         }
 
 #if defined(JPH_EXTERNAL_PROFILE) || defined(JPH_PROFILE_ENABLED)
+        /// 返回broad_phase_layer_name 数据。
         const char* GetBroadPhaseLayerName(JPH::BroadPhaseLayer inLayer) const override;
 #endif // JPH_EXTERNAL_PROFILE || JPH_PROFILE_ENABLED
 
@@ -66,24 +73,35 @@ namespace Piccolo
     };
 
     /// Function that determines if two object layers can collide
+    /// 执行 ObjectCanCollide 对应的处理流程。
     bool ObjectCanCollide(JPH::ObjectLayer inObject1, JPH::ObjectLayer inObject2);
 
     /// Function that determines if two broadphase layers can collide
+    /// 执行 BroadPhaseCanCollide 对应的处理流程。
     bool BroadPhaseCanCollide(JPH::ObjectLayer inLayer1, JPH::BroadPhaseLayer inLayer2);
 
+    /// 转换vec3 数据。
     inline JPH::Vec3 toVec3(Vector3 v) { return {v.x, v.y, v.z}; }
+    /// 转换vec3 数据。
     inline Vector3   toVec3(JPH::Vec3 v) { return {v.GetX(), v.GetY(), v.GetZ()}; }
 
+    /// 转换vec4 数据。
     inline JPH::Vec4 toVec4(Vector4 v) { return {v.x, v.y, v.z, v.w}; }
+    /// 转换vec4 数据。
     inline Vector4   toVec4(JPH::Vec4 v) { return {v.GetX(), v.GetY(), v.GetZ(), v.GetW()}; }
 
+    /// 转换quat 数据。
     inline JPH::Quat  toQuat(Quaternion q) { return {q.x, q.y, q.z, q.w}; }
+    /// 转换quat 数据。
     inline Quaternion toQuat(JPH::Quat q) { return {q.GetW(), q.GetX(), q.GetY(), q.GetZ()}; }
 
+    /// 转换mat44 数据。
     JPH::Mat44 toMat44(const Matrix4x4& m);
 
+    /// 转换mat44 数据。
     Matrix4x4 toMat44(const JPH::Mat44& m);
 
+    /// 转换shape 数据。
     JPH::Shape* toShape(const RigidBodyShape& shape, const Vector3& scale);
 
 } // namespace Piccolo

@@ -5,6 +5,7 @@
 
 namespace Piccolo
 {
+    /// 执行 postLoadResource 对应的处理流程。
     void TransformComponent::postLoadResource(std::weak_ptr<GObject> parent_gobject)
     {
         m_parent_object       = parent_gobject;
@@ -13,6 +14,7 @@ namespace Piccolo
         m_is_dirty            = true;
     }
 
+    /// 设置位置。
     void TransformComponent::setPosition(const Vector3& new_translation)
     {
         m_transform_buffer[m_next_index].m_position = new_translation;
@@ -20,6 +22,7 @@ namespace Piccolo
         m_is_dirty                                  = true;
     }
 
+    /// 设置scale 数据。
     void TransformComponent::setScale(const Vector3& new_scale)
     {
         m_transform_buffer[m_next_index].m_scale = new_scale;
@@ -28,6 +31,7 @@ namespace Piccolo
         m_is_scale_dirty                         = true;
     }
 
+    /// 设置旋转。
     void TransformComponent::setRotation(const Quaternion& new_rotation)
     {
         m_transform_buffer[m_next_index].m_rotation = new_rotation;
@@ -35,6 +39,7 @@ namespace Piccolo
         m_is_dirty                                  = true;
     }
 
+    /// 更新当前对象。
     void TransformComponent::tick(float delta_time)
     {
         std::swap(m_current_index, m_next_index);
@@ -51,6 +56,7 @@ namespace Piccolo
         }
     }
 
+    /// 尝试处理组件。
     void TransformComponent::tryUpdateRigidBodyComponent()
     {
         if (!m_parent_object.lock())

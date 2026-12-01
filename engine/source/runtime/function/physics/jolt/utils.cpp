@@ -9,6 +9,7 @@
 
 namespace Piccolo
 {
+    /// 构造 BPLayerInterfaceImpl 实例所需的状态。
     BPLayerInterfaceImpl::BPLayerInterfaceImpl()
     {
         // Create a mapping table from object to broad phase layer
@@ -23,6 +24,7 @@ namespace Piccolo
     }
 
 #if defined(JPH_EXTERNAL_PROFILE) || defined(JPH_PROFILE_ENABLED)
+    /// 返回broad_phase_layer_name 数据。
     const char* BPLayerInterfaceImpl::GetBroadPhaseLayerName(JPH::BroadPhaseLayer inLayer) const
     {
         switch ((JPH::BroadPhaseLayer::Type)inLayer)
@@ -44,6 +46,7 @@ namespace Piccolo
     }
 #endif // JPH_EXTERNAL_PROFILE || JPH_PROFILE_ENABLED
 
+    /// 执行 ObjectCanCollide 对应的处理流程。
     bool ObjectCanCollide(JPH::ObjectLayer inObject1, JPH::ObjectLayer inObject2)
     {
         switch (inObject1)
@@ -67,6 +70,7 @@ namespace Piccolo
         }
     }
 
+    /// 执行 BroadPhaseCanCollide 对应的处理流程。
     bool BroadPhaseCanCollide(JPH::ObjectLayer inLayer1, JPH::BroadPhaseLayer inLayer2)
     {
         switch (inLayer1)
@@ -90,6 +94,7 @@ namespace Piccolo
         }
     }
 
+    /// 转换mat44 数据。
     JPH::Mat44 toMat44(const Matrix4x4& m)
     {
         JPH::Vec4 cols[4];
@@ -101,6 +106,7 @@ namespace Piccolo
         return {cols[0], cols[1], cols[2], cols[3]};
     }
 
+    /// 转换mat44 数据。
     Matrix4x4 toMat44(const JPH::Mat44& m)
     {
         Vector4 cols[4];
@@ -112,6 +118,7 @@ namespace Piccolo
         return Matrix4x4(cols[0], cols[1], cols[2], cols[3]).transpose();
     }
 
+    /// 转换shape 数据。
     JPH::Shape* toShape(const RigidBodyShape& shape, const Vector3& scale)
     {
         JPH::Shape* jph_shape = nullptr;

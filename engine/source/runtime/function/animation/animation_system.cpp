@@ -15,6 +15,7 @@ namespace Piccolo
     std::map<std::string, std::shared_ptr<AnimSkelMap>>   AnimationManager::m_animation_skeleton_map_cache;
     std::map<std::string, std::shared_ptr<BoneBlendMask>> AnimationManager::m_skeleton_mask_cache;
 
+    /// 尝试处理骨架。
     std::shared_ptr<SkeletonData> AnimationManager::tryLoadSkeleton(std::string file_path)
     {
         std::shared_ptr<SkeletonData> res;
@@ -32,6 +33,7 @@ namespace Piccolo
         return res;
     }
 
+    /// 尝试处理动画。
     std::shared_ptr<AnimationClip> AnimationManager::tryLoadAnimation(std::string file_path)
     {
         std::shared_ptr<AnimationClip> res;
@@ -49,6 +51,7 @@ namespace Piccolo
         return res;
     }
 
+    /// 尝试处理动画骨架映射表。
     std::shared_ptr<AnimSkelMap> AnimationManager::tryLoadAnimationSkeletonMap(std::string file_path)
     {
         std::shared_ptr<AnimSkelMap> res;
@@ -66,6 +69,7 @@ namespace Piccolo
         return res;
     }
 
+    /// 尝试处理骨架。
     std::shared_ptr<BoneBlendMask> AnimationManager::tryLoadSkeletonMask(std::string file_path)
     {
         std::shared_ptr<BoneBlendMask> res;
@@ -83,6 +87,7 @@ namespace Piccolo
         return res;
     }
 
+    /// 返回状态片段。
     BlendStateWithClipData AnimationManager::getBlendStateWithClipData(const BlendState& blend_state)
     {
 

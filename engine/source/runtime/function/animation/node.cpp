@@ -5,23 +5,29 @@
 namespace Piccolo
 {
     //-----------------------------------------------------------------------
+    /// 构造 Node 实例所需的状态。
     Node::Node(const std::string name) { m_name = name; }
+    /// 释放 Node 实例所需的状态。
     Node::~Node()
     {
         // clear();
     }
     //-----------------------------------------------------------------------
+    /// 清理当前对象。
     void Node::clear() {}
     //-----------------------------------------------------------------------
+    /// 返回parent 数据。
     Node* Node::getParent(void) const { return m_parent; }
 
     //-----------------------------------------------------------------------
+    /// 设置parent 数据。
     void Node::setParent(Node* parent)
     {
         m_parent = parent;
         setDirty();
     }
     //-----------------------------------------------------------------------
+    /// 更新当前对象。
     void Node::update()
     {
         // Update transforms from parent
@@ -29,6 +35,7 @@ namespace Piccolo
         m_is_dirty = false;
     }
     //-----------------------------------------------------------------------
+    /// 更新变换。
     void Node::updateDerivedTransform(void)
     {
         if (m_parent)
@@ -65,9 +72,11 @@ namespace Piccolo
     }
 
     //-----------------------------------------------------------------------
+    /// 返回orientation 数据。
     const Quaternion& Node::getOrientation() const { return m_orientation; }
 
     //-----------------------------------------------------------------------
+    /// 设置orientation 数据。
     void Node::setOrientation(const Quaternion& q)
     {
         // ASSERT(!q.isNaN() && "Invalid orientation supplied as parameter");
@@ -84,6 +93,7 @@ namespace Piccolo
         setDirty();
     }
     //-----------------------------------------------------------------------
+    /// 重置orientation 数据。
     void Node::resetOrientation(void)
     {
         m_orientation = Quaternion::IDENTITY;
@@ -91,6 +101,7 @@ namespace Piccolo
     }
 
     //-----------------------------------------------------------------------
+    /// 设置位置。
     void Node::setPosition(const Vector3& pos)
     {
         if (pos.isNaN())
@@ -102,8 +113,10 @@ namespace Piccolo
     }
 
     //-----------------------------------------------------------------------
+    /// 返回位置。
     const Vector3& Node::getPosition(void) const { return m_position; }
     //-----------------------------------------------------------------------
+    /// 执行 translate 对应的处理流程。
     void Node::translate(const Vector3& d, TransformSpace relativeTo)
     {
         switch (relativeTo)
@@ -132,6 +145,7 @@ namespace Piccolo
     }
 
     //-----------------------------------------------------------------------
+    /// 旋转当前对象。
     void Node::rotate(const Quaternion& q, TransformSpace relativeTo)
     {
         // Normalize Quaternionernion to avoid drift
@@ -158,15 +172,20 @@ namespace Piccolo
 
     //-----------------------------------------------------------------------
     //-----------------------------------------------------------------------
+    /// 返回derived_orientation 数据。
     const Quaternion& Node::_getDerivedOrientation(void) const { return m_derived_orientation; }
     //-----------------------------------------------------------------------
+    /// 返回位置。
     const Vector3& Node::_getDerivedPosition(void) const { return m_derived_position; }
     //-----------------------------------------------------------------------
+    /// 返回derived_scale 数据。
     const Vector3& Node::_getDerivedScale(void) const { return m_derived_scale; }
 
+    /// 返回inverse_tpose 数据。
     const Matrix4x4& Node::_getInverseTpose(void) const { return m_inverse_Tpose; }
 
     //-----------------------------------------------------------------------
+    /// 设置scale 数据。
     void Node::setScale(const Vector3& inScale)
     {
         if (inScale.isNaN())
@@ -177,16 +196,20 @@ namespace Piccolo
         setDirty();
     }
     //-----------------------------------------------------------------------
+    /// 返回scale 数据。
     const Vector3& Node::getScale(void) const { return m_scale; }
     //-----------------------------------------------------------------------
+    /// 执行 scale 对应的处理流程。
     void Node::scale(const Vector3& inScale)
     {
         m_scale = m_scale * inScale;
         setDirty();
     }
     //-----------------------------------------------------------------------
+    /// 返回name 数据。
     const std::string& Node::getName(void) const { return m_name; }
     //-----------------------------------------------------------------------
+    /// 设置as_initial_pose 数据。
     void Node::setAsInitialPose(void)
     {
         m_initial_position    = m_position;
@@ -194,6 +217,7 @@ namespace Piccolo
         m_initial_scale       = m_scale;
     }
     //-----------------------------------------------------------------------
+    /// 重置to_initial_pose 数据。
     void Node::resetToInitialPose(void)
     {
         // m_position = {};// m_initial_position;
@@ -205,18 +229,25 @@ namespace Piccolo
         setDirty();
     }
     //-----------------------------------------------------------------------
+    /// 返回位置。
     const Vector3& Node::getInitialPosition(void) const { return m_initial_position; }
     //-----------------------------------------------------------------------
+    /// 返回initial_orientation 数据。
     const Quaternion& Node::getInitialOrientation(void) const { return m_initial_orientation; }
     //-----------------------------------------------------------------------
+    /// 返回initial_scale 数据。
     const Vector3& Node::getInitialScale(void) const { return m_initial_scale; }
     //-----------------------------------------------------------------------
+    /// 设置dirty 数据。
     void Node::setDirty() { m_is_dirty = true; }
 
+    /// 检查dirty 数据。
     bool Node::isDirty() const { return m_is_dirty; }
     //---------------------------------------------------------------------
+    /// 构造 Bone 实例所需的状态。
     Bone::Bone() : Node(std::string()) {}
 
+    /// 初始化当前对象。
     void Bone::initialize(std::shared_ptr<RawBone> definition, Bone* parent_bone)
     {
         m_definition = definition;
@@ -234,6 +265,7 @@ namespace Piccolo
     }
 
     //---------------------------------------------------------------------
+    /// 返回id 数据。
     size_t Bone::getID(void) const
     {
         if (m_definition)

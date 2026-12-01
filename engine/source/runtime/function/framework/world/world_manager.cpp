@@ -13,8 +13,10 @@
 
 namespace Piccolo
 {
+    /// 释放 WorldManager 实例所需的状态。
     WorldManager::~WorldManager() { clear(); }
 
+    /// 初始化当前对象。
     void WorldManager::initialize()
     {
         m_is_world_loaded   = false;
@@ -24,6 +26,7 @@ namespace Piccolo
         m_level_debugger = std::make_shared<LevelDebugger>();
     }
 
+    /// 清理当前对象。
     void WorldManager::clear()
     {
         // unload all loaded levels
@@ -44,6 +47,7 @@ namespace Piccolo
         m_level_debugger.reset();
     }
 
+    /// 更新当前对象。
     void WorldManager::tick(float delta_time)
     {
         if (!m_is_world_loaded)
@@ -60,6 +64,7 @@ namespace Piccolo
         }
     }
 
+    /// 返回物理场景。
     std::weak_ptr<PhysicsScene> WorldManager::getCurrentActivePhysicsScene() const
     {
         std::shared_ptr<Level> active_level = m_current_active_level.lock();
@@ -71,6 +76,7 @@ namespace Piccolo
         return active_level->getPhysicsScene();
     }
 
+    /// 加载世界。
     bool WorldManager::loadWorld(const std::string& world_url)
     {
         LOG_INFO("loading world: {}", world_url);
@@ -101,6 +107,7 @@ namespace Piccolo
         return true;
     }
 
+    /// 加载关卡。
     bool WorldManager::loadLevel(const std::string& level_url)
     {
         std::shared_ptr<Level> level = std::make_shared<Level>();
@@ -118,6 +125,7 @@ namespace Piccolo
         return true;
     }
 
+    /// 执行 reloadCurrentLevel 对应的处理流程。
     void WorldManager::reloadCurrentLevel()
     {
         auto active_level = m_current_active_level.lock();
@@ -147,6 +155,7 @@ namespace Piccolo
         LOG_INFO("reload current evel succeed");
     }
 
+    /// 保存关卡。
     void WorldManager::saveCurrentLevel()
     {
         auto active_level = m_current_active_level.lock();

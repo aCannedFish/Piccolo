@@ -17,6 +17,7 @@
 
 namespace Piccolo
 {
+    /// 执行 shouldComponentTick 对应的处理流程。
     bool shouldComponentTick(std::string component_type_name)
     {
         if (g_is_editor_mode)
@@ -29,6 +30,7 @@ namespace Piccolo
         }
     }
 
+    /// 释放 GObject 实例所需的状态。
     GObject::~GObject()
     {
         for (auto& component : m_components)
@@ -38,6 +40,7 @@ namespace Piccolo
         m_components.clear();
     }
 
+    /// 更新当前对象。
     void GObject::tick(float delta_time)
     {
         for (auto& component : m_components)
@@ -49,6 +52,7 @@ namespace Piccolo
         }
     }
 
+    /// 检查是否存在组件。
     bool GObject::hasComponent(const std::string& compenent_type_name) const
     {
         for (const auto& component : m_components)
@@ -60,6 +64,7 @@ namespace Piccolo
         return false;
     }
 
+    /// 加载当前对象。
     bool GObject::load(const ObjectInstanceRes& object_instance_res)
     {
         // clear old components
@@ -101,6 +106,7 @@ namespace Piccolo
         return true;
     }
 
+    /// 保存当前对象。
     void GObject::save(ObjectInstanceRes& out_object_instance_res)
     {
         out_object_instance_res.m_name       = m_name;

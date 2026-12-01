@@ -4,6 +4,7 @@
 namespace Piccolo
 {
 
+    /// 查找组件字段。
     bool find_component_field(std::weak_ptr<GObject>     game_object,
                               const char*                field_name,
                               Reflection::FieldAccessor& field_accessor,
@@ -49,6 +50,7 @@ namespace Piccolo
     }
 
     template<typename T>
+    /// 设置当前对象。
     void LuaComponent::set(std::weak_ptr<GObject> game_object, const char* name, T value)
     {
         LOG_INFO(name);
@@ -65,6 +67,7 @@ namespace Piccolo
     }
 
     template<typename T>
+    /// 返回当前对象。
     T LuaComponent::get(std::weak_ptr<GObject> game_object, const char* name)
     {
 
@@ -82,6 +85,7 @@ namespace Piccolo
         }
     }
 
+    /// 调用当前对象。
     void LuaComponent::invoke(std::weak_ptr<GObject> game_object, const char* name)
     {
         LOG_INFO(name);
@@ -145,6 +149,7 @@ namespace Piccolo
         delete[] methods;
     }
 
+    /// 执行 postLoadResource 对应的处理流程。
     void LuaComponent::postLoadResource(std::weak_ptr<GObject> parent_object)
     {
         m_parent_object = parent_object;
@@ -155,6 +160,7 @@ namespace Piccolo
         m_lua_state["GameObject"] = m_parent_object;
     }
 
+    /// 更新当前对象。
     void LuaComponent::tick(float delta_time)
     {
         // LOG_INFO(m_lua_script);

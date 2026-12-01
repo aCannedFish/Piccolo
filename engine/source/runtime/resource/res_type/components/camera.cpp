@@ -4,6 +4,7 @@
 
 namespace Piccolo
 {
+    /// 构造 CameraComponentRes 实例所需的状态。
     CameraComponentRes::CameraComponentRes(const CameraComponentRes& res)
     {
         const std::string& camera_type_name = res.m_parameter.getTypeName();
@@ -28,5 +29,6 @@ namespace Piccolo
         }
     }
 
+    /// 释放 CameraComponentRes 实例所需的状态。
     CameraComponentRes::~CameraComponentRes() { PICCOLO_REFLECTION_DELETE(m_parameter); }
 } // namespace Piccolo

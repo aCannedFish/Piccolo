@@ -16,6 +16,7 @@ namespace Piccolo
     {
 
         // Serial
+        /// 创建bone 数据。
         std::shared_ptr<RawBone> createBone(SkeletonData* skeleton_data, int parent_index)
         {
             RawBone raw_bone;
@@ -27,6 +28,7 @@ namespace Piccolo
             return bone_ptr;
         }
 
+        /// 构建映射表。
         AnimSkelMap buildAnimSkelMap(const AnimNodeMap& anim, const SkeletonData& skeleton)
         {
             AnimSkelMap anim_skel_map;
@@ -37,6 +39,7 @@ namespace Piccolo
             return anim_skel_map;
         }
 
+        /// 添加bone_bind 数据。
         void addBoneBind(MeshData& mesh_bind, size_t bone_index, size_t vertex_index, float weight)
         {
             bone_index++;
@@ -71,6 +74,7 @@ namespace Piccolo
         }
     } // namespace
 
+    /// 加载动画片段。
     std::shared_ptr<Piccolo::AnimationClip> AnimationLoader::loadAnimationClipData(std::string animation_clip_url)
     {
         AnimationAsset animation_clip;
@@ -78,6 +82,7 @@ namespace Piccolo
         return std::make_shared<Piccolo::AnimationClip>(animation_clip.clip_data);
     }
 
+    /// 加载骨架。
     std::shared_ptr<Piccolo::SkeletonData> AnimationLoader::loadSkeletonData(std::string skeleton_data_url)
     {
         SkeletonData data;
@@ -85,6 +90,7 @@ namespace Piccolo
         return std::make_shared<Piccolo::SkeletonData>(data);
     }
 
+    /// 加载映射表。
     std::shared_ptr<Piccolo::AnimSkelMap> AnimationLoader::loadAnimSkelMap(std::string anim_skel_map_url)
     {
         AnimSkelMap data;
@@ -92,6 +98,7 @@ namespace Piccolo
         return std::make_shared<Piccolo::AnimSkelMap>(data);
     }
 
+    /// 加载骨架。
     std::shared_ptr<Piccolo::BoneBlendMask> AnimationLoader::loadSkeletonMask(std::string skeleton_mask_file_url)
     {
         BoneBlendMask data;

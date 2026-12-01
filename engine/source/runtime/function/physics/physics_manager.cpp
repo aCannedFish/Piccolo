@@ -19,6 +19,7 @@
 
 namespace Piccolo
 {
+    /// 初始化当前对象。
     void PhysicsManager::initialize()
     {
 #ifdef ENABLE_PHYSICS_DEBUG_RENDERER
@@ -37,6 +38,7 @@ namespace Piccolo
 #endif
     }
 
+    /// 清理当前对象。
     void PhysicsManager::clear()
     {
         m_scenes.clear();
@@ -48,6 +50,7 @@ namespace Piccolo
 #endif
     }
 
+    /// 创建物理场景。
     std::weak_ptr<PhysicsScene> PhysicsManager::createPhysicsScene(const Vector3& gravity)
     {
         std::shared_ptr<PhysicsScene> physics_scene = std::make_shared<PhysicsScene>(gravity);
@@ -57,6 +60,7 @@ namespace Piccolo
         return physics_scene;
     }
 
+    /// 删除物理场景。
     void PhysicsManager::deletePhysicsScene(std::weak_ptr<PhysicsScene> physics_scene)
     {
         std::shared_ptr<PhysicsScene> deleted_scene = physics_scene.lock();
@@ -69,6 +73,7 @@ namespace Piccolo
     }
 
 #ifdef ENABLE_PHYSICS_DEBUG_RENDERER
+    /// 执行 renderPhysicsWorld 对应的处理流程。
     void PhysicsManager::renderPhysicsWorld(float delta_time)
     {
         std::shared_ptr<PhysicsScene> physics_scene =

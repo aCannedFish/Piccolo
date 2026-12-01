@@ -16,6 +16,7 @@
 
 namespace Piccolo
 {
+    /// 执行 postLoadResource 对应的处理流程。
     void MotorComponent::postLoadResource(std::weak_ptr<GObject> parent_object)
     {
         m_parent_object = parent_object;
@@ -38,7 +39,9 @@ namespace Piccolo
         m_target_position = transform_component->getPosition();
     }
 
+    /// 返回off_stuck_dead 数据。
     void MotorComponent::getOffStuckDead() { LOG_INFO("Some get off stuck dead logic"); }
+    /// 释放 MotorComponent 实例所需的状态。
     MotorComponent::~MotorComponent()
     {
         if (m_controller_type == ControllerType::physics)
@@ -48,8 +51,10 @@ namespace Piccolo
         }
     }
 
+    /// 更新当前对象。
     void MotorComponent::tick(float delta_time) { tickPlayerMotor(delta_time); }
 
+    /// 更新player_motor 数据。
     void MotorComponent::tickPlayerMotor(float delta_time)
     {
         m_motion = {};
@@ -97,6 +102,7 @@ namespace Piccolo
         transform_component->setPosition(m_target_position);
     }
 
+    /// 执行 calculatedDesiredHorizontalMoveSpeed 对应的处理流程。
     void MotorComponent::calculatedDesiredHorizontalMoveSpeed(unsigned int command, float delta_time)
     {
         bool has_move_command = ((unsigned int)GameCommand::forward | (unsigned int)GameCommand::backward |
@@ -133,6 +139,7 @@ namespace Piccolo
         m_move_speed_ratio = std::clamp(m_move_speed_ratio, min_speed_ratio, max_speed_ratio);
     }
 
+    /// 计算jump_initial_speed 数据。
     float MotorComponent::calculateJumpInitialSpeed(const MotorComponentRes& resource, float gravity)
     {
         if (resource.m_use_jump_initial_speed)
@@ -142,6 +149,7 @@ namespace Piccolo
         return Math::sqrt(2.f * std::max(gravity, 0.f) * std::max(resource.m_jump_height, 0.f));
     }
 
+    /// 执行 calculatedDesiredVerticalMoveSpeed 对应的处理流程。
     void MotorComponent::calculatedDesiredVerticalMoveSpeed(unsigned int command, float delta_time)
     {
         std::shared_ptr<PhysicsScene> physics_scene =
@@ -175,6 +183,7 @@ namespace Piccolo
         }
     }
 
+    /// 执行 calculatedDesiredMoveDirection 对应的处理流程。
     void MotorComponent::calculatedDesiredMoveDirection(unsigned int command, const Quaternion& object_rotation)
     {
         if (m_jump_state == JumpState::idle)
@@ -211,6 +220,7 @@ namespace Piccolo
         }
     }
 
+    /// 计算desired_displacement 数据。
     void MotorComponent::calculateDesiredDisplacement(float delta_time)
     {
         float horizontal_speed_ratio =
@@ -220,6 +230,7 @@ namespace Piccolo
             Vector3::UNIT_Z * m_vertical_move_speed * delta_time;
     }
 
+    /// 计算位置。
     void MotorComponent::calculateTargetPosition(const Vector3&& current_position)
     {
         Vector3 final_position;

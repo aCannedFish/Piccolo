@@ -8,6 +8,7 @@
 
 namespace Piccolo
 {
+    /// 初始化当前对象。
     void ConfigManager::initialize(const std::filesystem::path& config_file_path)
     {
         // read configs
@@ -66,25 +67,35 @@ namespace Piccolo
         }
     }
 
+    /// 返回root_folder 数据。
     const std::filesystem::path& ConfigManager::getRootFolder() const { return m_root_folder; }
 
+    /// 返回资产。
     const std::filesystem::path& ConfigManager::getAssetFolder() const { return m_asset_folder; }
 
+    /// 返回schema_folder 数据。
     const std::filesystem::path& ConfigManager::getSchemaFolder() const { return m_schema_folder; }
 
+    /// 返回编辑器。
     const std::filesystem::path& ConfigManager::getEditorBigIconPath() const { return m_editor_big_icon_path; }
 
+    /// 返回编辑器。
     const std::filesystem::path& ConfigManager::getEditorSmallIconPath() const { return m_editor_small_icon_path; }
 
+    /// 返回编辑器。
     const std::filesystem::path& ConfigManager::getEditorFontPath() const { return m_editor_font_path; }
 
+    /// 返回世界。
     const std::string& ConfigManager::getDefaultWorldUrl() const { return m_default_world_url; }
 
+    /// 返回全局。
     const std::string& ConfigManager::getGlobalRenderingResUrl() const { return m_global_rendering_res_url; }
 
+    /// 返回全局粒子。
     const std::string& ConfigManager::getGlobalParticleResUrl() const { return m_global_particle_res_url; }
 
 #ifdef ENABLE_PHYSICS_DEBUG_RENDERER
+    /// 返回物理资产。
     const std::filesystem::path& ConfigManager::getJoltPhysicsAssetFolder() const { return m_jolt_physics_asset_folder; }
 #endif
 

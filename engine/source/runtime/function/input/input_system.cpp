@@ -14,6 +14,7 @@ namespace Piccolo
 {
     unsigned int k_complement_control_command = 0xFFFFFFFF;
 
+    /// 处理key 数据。
     void InputSystem::onKey(int key, int scancode, int action, int mods)
     {
         if (!g_is_editor_mode)
@@ -22,6 +23,7 @@ namespace Piccolo
         }
     }
 
+    /// 处理key_in_game_mode 数据。
     void InputSystem::onKeyInGameMode(int key, int scancode, int action, int mods)
     {
         m_game_command &= (k_complement_control_command ^ (unsigned int)GameCommand::jump);
@@ -101,6 +103,7 @@ namespace Piccolo
         }
     }
 
+    /// 处理cursor_pos 数据。
     void InputSystem::onCursorPos(double current_cursor_x, double current_cursor_y)
     {
         if (g_runtime_global_context.m_window_system->getFocusMode())
@@ -112,12 +115,14 @@ namespace Piccolo
         m_last_cursor_y = current_cursor_y;
     }
 
+    /// 清理当前对象。
     void InputSystem::clear()
     {
         m_cursor_delta_x = 0;
         m_cursor_delta_y = 0;
     }
 
+    /// 计算cursor_delta_angles 数据。
     void InputSystem::calculateCursorDeltaAngles()
     {
         std::array<int, 2> window_size = g_runtime_global_context.m_window_system->getWindowSize();
@@ -137,6 +142,7 @@ namespace Piccolo
         m_cursor_delta_pitch = -(cursor_delta_y / (float)window_size[1]) * fov.y;
     }
 
+    /// 初始化当前对象。
     void InputSystem::initialize()
     {
         std::shared_ptr<WindowSystem> window_system = g_runtime_global_context.m_window_system;
@@ -152,6 +158,7 @@ namespace Piccolo
             std::bind(&InputSystem::onCursorPos, this, std::placeholders::_1, std::placeholders::_2));
     }
 
+    /// 更新当前对象。
     void InputSystem::tick()
     {
         calculateCursorDeltaAngles();

@@ -2,6 +2,7 @@
 
 namespace Piccolo
 {
+    /// 更新当前对象。
     bool AnimationFSM::update(bool is_moving, bool is_jumping, bool clip_finished)
     {
         // Older preview callers provide flags only. Use clip completion for their landing transition.
@@ -12,6 +13,7 @@ namespace Piccolo
         return update(motion, clip_finished, 0.f);
     }
 
+    /// 更新当前对象。
     bool AnimationFSM::update(const LocomotionMotion& motion, bool clip_finished, float state_time)
     {
         const State previous = m_state;
@@ -109,6 +111,7 @@ namespace Piccolo
         return previous != m_state;
     }
 
+    /// 返回状态。
     const char* AnimationFSM::getStateName() const
     {
         switch (m_state)
@@ -131,6 +134,7 @@ namespace Piccolo
         return "idle";
     }
 
+    /// 检查looping 数据。
     bool AnimationFSM::isLooping() const
     {
         return m_state == State::idle || m_state == State::walk_run || m_state == State::jump_loop;

@@ -4,6 +4,7 @@
 
 namespace Piccolo
 {
+    /// 查找索引。
     Bone* find_by_index(Bone* bones, int key, int size, bool is_flat)
     {
         if (key == std::numeric_limits<int>::max())
@@ -26,6 +27,7 @@ namespace Piccolo
         return nullptr;
     }
 
+    /// 查找索引。
     std::shared_ptr<RawBone> find_by_index(std::vector<std::shared_ptr<RawBone>>& bones, int key, bool is_flat)
     {
         if (key == std::numeric_limits<int>::max())
@@ -43,6 +45,7 @@ namespace Piccolo
         return nullptr;
     }
 
+    /// 查找索引。
     int find_index_by_name(const SkeletonData& skeleton, const std::string& name)
     {
         const auto it = std::find_if(

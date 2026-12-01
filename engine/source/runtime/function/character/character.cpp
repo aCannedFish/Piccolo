@@ -8,8 +8,10 @@
 
 namespace Piccolo
 {
+    /// 构造 Character 实例所需的状态。
     Character::Character(std::shared_ptr<GObject> character_object) { setObject(character_object); }
 
+    /// 返回对象。
     GObjectID Character::getObjectID() const
     {
         if (m_character_object)
@@ -20,6 +22,7 @@ namespace Piccolo
         return k_invalid_gobject_id;
     }
 
+    /// 设置对象。
     void Character::setObject(std::shared_ptr<GObject> gobject)
     {
         m_character_object = gobject;
@@ -38,6 +41,7 @@ namespace Piccolo
         }
     }
 
+    /// 更新当前对象。
     void Character::tick(float delta_time)
     {
         if (m_character_object == nullptr)
@@ -86,6 +90,7 @@ namespace Piccolo
         //    (m_position * (s_camera_blend_time - frame_length) + new_position * frame_length) / s_camera_blend_time;
     }
 
+    /// 执行 toggleFreeCamera 对应的处理流程。
     void Character::toggleFreeCamera()
     {
         CameraComponent* camera_component = m_character_object->tryGetComponent(CameraComponent);

@@ -4,5 +4,6 @@
 
 namespace Piccolo
 {
+    /// 释放 MotorComponentRes 实例所需的状态。
     MotorComponentRes::~MotorComponentRes() {  }
 } // namespace Piccolo

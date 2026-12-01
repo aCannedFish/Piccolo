@@ -15,6 +15,7 @@
 
 namespace Piccolo
 {
+    /// 清理当前对象。
     void Level::clear()
     {
         m_current_active_character.reset();
@@ -24,6 +25,7 @@ namespace Piccolo
         g_runtime_global_context.m_physics_manager->deletePhysicsScene(m_physics_scene);
     }
 
+    /// 创建对象。
     GObjectID Level::createObject(const ObjectInstanceRes& object_instance_res)
     {
         GObjectID object_id = ObjectIDAllocator::alloc();
@@ -52,6 +54,7 @@ namespace Piccolo
         return object_id;
     }
 
+    /// 加载当前对象。
     bool Level::load(const std::string& level_res_url)
     {
         LOG_INFO("loading level: {}", level_res_url);
@@ -95,12 +98,14 @@ namespace Piccolo
         return true;
     }
 
+    /// 卸载当前对象。
     void Level::unload()
     {
         clear();
         LOG_INFO("unload level: {}", m_level_res_url);
     }
 
+    /// 保存当前对象。
     bool Level::save()
     {
         LOG_INFO("saving level: {}", m_level_res_url);
@@ -135,6 +140,7 @@ namespace Piccolo
         return is_save_success;
     }
 
+    /// 更新当前对象。
     void Level::tick(float delta_time)
     {
         if (!m_is_loaded)
@@ -162,6 +168,7 @@ namespace Piccolo
         }
     }
 
+    /// 返回gobject_by_id 数据。
     std::weak_ptr<GObject> Level::getGObjectByID(GObjectID go_id) const
     {
         auto iter = m_gobjects.find(go_id);
@@ -173,6 +180,7 @@ namespace Piccolo
         return std::weak_ptr<GObject>();
     }
 
+    /// 删除gobject_by_id 数据。
     void Level::deleteGObjectByID(GObjectID go_id)
     {
         auto iter = m_gobjects.find(go_id);

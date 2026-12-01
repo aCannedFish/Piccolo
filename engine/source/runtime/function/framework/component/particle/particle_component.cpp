@@ -11,6 +11,7 @@
 
 namespace Piccolo
 {
+    /// 执行 postLoadResource 对应的处理流程。
     void ParticleComponent::postLoadResource(std::weak_ptr<GObject> parent_object)
     {
         m_parent_object = parent_object;
@@ -25,6 +26,7 @@ namespace Piccolo
         particle_manager->createParticleEmitter(m_particle_res, m_transform_desc);
     }
 
+    /// 执行 computeGlobalTransform 对应的处理流程。
     void ParticleComponent::computeGlobalTransform()
     {
         TransformComponent* transform_component =
@@ -41,6 +43,7 @@ namespace Piccolo
         rotation.toRotationMatrix(m_transform_desc.m_rotation);
     }
 
+    /// 更新当前对象。
     void ParticleComponent::tick(float delta_time)
     {
         RenderSwapContext& swap_context = g_runtime_global_context.m_render_system->getSwapContext();
