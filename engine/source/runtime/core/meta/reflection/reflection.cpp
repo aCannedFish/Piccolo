@@ -14,14 +14,17 @@ namespace Piccolo
         static std::multimap<std::string, MethodFunctionTuple*> m_method_map;
         static std::map<std::string, ArrayFunctionTuple*>       m_array_map;
 
+        /// 注册字段映射表。
         void TypeMetaRegisterinterface::registerToFieldMap(const char* name, FieldFunctionTuple* value)
         {
             m_field_map.insert(std::make_pair(name, value));
         }
+        /// 注册方法映射表。
         void TypeMetaRegisterinterface::registerToMethodMap(const char* name, MethodFunctionTuple* value)
         {
             m_method_map.insert(std::make_pair(name, value));
         }
+        /// 注册数组映射表。
         void TypeMetaRegisterinterface::registerToArrayMap(const char* name, ArrayFunctionTuple* value)
         {
             if (m_array_map.find(name) == m_array_map.end())
@@ -34,6 +37,7 @@ namespace Piccolo
             }
         }
 
+        /// 注册映射表。
         void TypeMetaRegisterinterface::registerToClassMap(const char* name, ClassFunctionTuple* value)
         {
             if (m_class_map.find(name) == m_class_map.end())
@@ -46,6 +50,7 @@ namespace Piccolo
             }
         }
 
+        /// 删除注册表持有的函数元组，并清空全部反射索引。
         void TypeMetaRegisterinterface::unregisterAll()
         {
             for (const auto& itr : m_field_map)
@@ -65,6 +70,7 @@ namespace Piccolo
             m_array_map.clear();
         }
 
+        /// 构造 TypeMeta 实例所需的状态。
         TypeMeta::TypeMeta(std::string type_name) : m_type_name(type_name)
         {
             m_is_valid = false;
@@ -92,14 +98,17 @@ namespace Piccolo
             }
         }
 
+        /// 构造 TypeMeta 实例所需的状态。
         TypeMeta::TypeMeta() : m_type_name(k_unknown_type), m_is_valid(false) { m_fields.clear(); m_methods.clear(); }
 
+        /// 创建元数据。
         TypeMeta TypeMeta::newMetaFromName(std::string type_name)
         {
             TypeMeta f_type(type_name);
             return f_type;
         }
 
+        /// 创建数组访问器。
         bool TypeMeta::newArrayAccessorFromName(std::string array_type_name, ArrayAccessor& accessor)
         {
             auto iter = m_array_map.find(array_type_name);
@@ -114,6 +123,7 @@ namespace Piccolo
             return false;
         }
 
+        /// 查找类型构造函数，用 JSON 创建并填充一个反射实例。
         ReflectionInstance TypeMeta::newFromNameAndJson(std::string type_name, const Json& json_context)
         {
             auto iter = m_class_map.find(type_name);
@@ -125,6 +135,7 @@ namespace Piccolo
             return ReflectionInstance();
         }
 
+        /// 查找类型的写入函数，把指定实例序列化为 JSON。
         Json TypeMeta::writeByName(std::string type_name, void* instance)
         {
             auto iter = m_class_map.find(type_name);
@@ -136,8 +147,10 @@ namespace Piccolo
             return Json();
         }
 
+        /// 返回类型。
         std::string TypeMeta::getTypeName() { return m_type_name; }
 
+        /// 返回列表。
         int TypeMeta::getFieldsList(FieldAccessor*& out_list)
         {
             int count = m_fields.size();
@@ -149,6 +162,7 @@ namespace Piccolo
             return count;
         }
 
+        /// 返回列表。
         int TypeMeta::getMethodsList(MethodAccessor*& out_list)
         {
             int count = m_methods.size();
@@ -160,6 +174,7 @@ namespace Piccolo
             return count;
         }
 
+        /// 返回实例列表。
         int TypeMeta::getBaseClassReflectionInstanceList(ReflectionInstance*& out_list, void* instance)
         {
             auto iter = m_class_map.find(m_type_name);
@@ -172,6 +187,7 @@ namespace Piccolo
             return 0;
         }
 
+        /// 返回字段。
         FieldAccessor TypeMeta::getFieldByName(const char* name)
         {
             const auto it = std::find_if(m_fields.begin(), m_fields.end(), [&](const auto& i) {
@@ -182,6 +198,7 @@ namespace Piccolo
             return FieldAccessor(nullptr);
         }
 
+        /// 返回方法。
         MethodAccessor TypeMeta::getMethodByName(const char* name)
         {
             const auto it = std::find_if(m_methods.begin(), m_methods.end(), [&](const auto& i) {
@@ -192,6 +209,7 @@ namespace Piccolo
             return MethodAccessor(nullptr);
         }
 
+        /// 执行该类型定义的运算，并返回运算结果。
         TypeMeta& TypeMeta::operator=(const TypeMeta& dest)
         {
             if (this == &dest)
@@ -210,6 +228,7 @@ namespace Piccolo
 
             return *this;
         }
+        /// 构造 FieldAccessor 实例所需的状态。
         FieldAccessor::FieldAccessor()
         {
             m_field_type_name = k_unknown_type;
@@ -217,6 +236,7 @@ namespace Piccolo
             m_functions       = nullptr;
         }
 
+        /// 构造 FieldAccessor 实例所需的状态。
         FieldAccessor::FieldAccessor(FieldFunctionTuple* functions) : m_functions(functions)
         {
             m_field_type_name = k_unknown_type;
@@ -230,18 +250,21 @@ namespace Piccolo
             m_field_name      = (std::get<3>(*m_functions))();
         }
 
+        /// 返回当前对象。
         void* FieldAccessor::get(void* instance)
         {
             // todo: should check validation
             return static_cast<void*>((std::get<1>(*m_functions))(instance));
         }
 
+        /// 设置当前对象。
         void FieldAccessor::set(void* instance, void* value)
         {
             // todo: should check validation
             (std::get<0>(*m_functions))(instance, value);
         }
 
+        /// 返回所属类型类型元数据。
         TypeMeta FieldAccessor::getOwnerTypeMeta()
         {
             // todo: should check validation
@@ -249,6 +272,7 @@ namespace Piccolo
             return f_type;
         }
 
+        /// 返回类型元数据。
         bool FieldAccessor::getTypeMeta(TypeMeta& field_type)
         {
             TypeMeta f_type(m_field_type_name);
@@ -256,15 +280,19 @@ namespace Piccolo
             return f_type.m_is_valid;
         }
 
+        /// 返回字段。
         const char* FieldAccessor::getFieldName() const { return m_field_name; }
+        /// 返回字段类型。
         const char* FieldAccessor::getFieldTypeName() { return m_field_type_name; }
 
+        /// 检查数组类型。
         bool FieldAccessor::isArrayType()
         {
             // todo: should check validation
             return (std::get<5>(*m_functions))();
         }
 
+        /// 执行该类型定义的运算，并返回运算结果。
         FieldAccessor& FieldAccessor::operator=(const FieldAccessor& dest)
         {
             if (this == &dest)
@@ -277,12 +305,14 @@ namespace Piccolo
             return *this;
         }
 
+        /// 构造 MethodAccessor 实例所需的状态。
         MethodAccessor::MethodAccessor()
         {
             m_method_name = k_unknown;
             m_functions   = nullptr;
         }
 
+        /// 构造 MethodAccessor 实例所需的状态。
         MethodAccessor::MethodAccessor(MethodFunctionTuple* functions) : m_functions(functions)
         {
             m_method_name      = k_unknown;
@@ -293,9 +323,11 @@ namespace Piccolo
 
             m_method_name      = (std::get<0>(*m_functions))();
         }
+        /// 返回方法。
         const char* MethodAccessor::getMethodName() const{
             return (std::get<0>(*m_functions))();
         }
+        /// 执行该类型定义的运算，并返回运算结果。
         MethodAccessor& MethodAccessor::operator=(const MethodAccessor& dest)
         {
             if (this == &dest)
@@ -306,11 +338,14 @@ namespace Piccolo
             m_method_name      = dest.m_method_name;
             return *this;
         }
+        /// 调用当前对象。
         void MethodAccessor::invoke(void* instance) { (std::get<1>(*m_functions))(instance); }
+        /// 构造 ArrayAccessor 实例所需的状态。
         ArrayAccessor::ArrayAccessor() :
             m_func(nullptr), m_array_type_name("UnKnownType"), m_element_type_name("UnKnownType")
         {}
 
+        /// 构造 ArrayAccessor 实例所需的状态。
         ArrayAccessor::ArrayAccessor(ArrayFunctionTuple* array_func) : m_func(array_func)
         {
             m_array_type_name   = k_unknown_type;
@@ -323,8 +358,11 @@ namespace Piccolo
             m_array_type_name   = std::get<3>(*m_func)();
             m_element_type_name = std::get<4>(*m_func)();
         }
+        /// 返回数组类型。
         const char* ArrayAccessor::getArrayTypeName() { return m_array_type_name; }
+        /// 返回类型。
         const char* ArrayAccessor::getElementTypeName() { return m_element_type_name; }
+        /// 设置当前对象。
         void        ArrayAccessor::set(int index, void* instance, void* element_value)
         {
             // todo: should check validation
@@ -333,6 +371,7 @@ namespace Piccolo
             std::get<0> (*m_func)(index, instance, element_value);
         }
 
+        /// 返回当前对象。
         void* ArrayAccessor::get(int index, void* instance)
         {
             // todo: should check validation
@@ -341,12 +380,14 @@ namespace Piccolo
             return std::get<1>(*m_func)(index, instance);
         }
 
+        /// 调用生成的长度函数，返回数组实例当前的元素数量。
         int ArrayAccessor::getSize(void* instance)
         {
             // todo: should check validation
             return std::get<2>(*m_func)(instance);
         }
 
+        /// 执行该类型定义的运算，并返回运算结果。
         ArrayAccessor& ArrayAccessor::operator=(ArrayAccessor& dest)
         {
             if (this == &dest)
@@ -359,6 +400,7 @@ namespace Piccolo
             return *this;
         }
 
+        /// 执行该类型定义的运算，并返回运算结果。
         ReflectionInstance& ReflectionInstance::operator=(ReflectionInstance& dest)
         {
             if (this == &dest)
@@ -371,6 +413,7 @@ namespace Piccolo
             return *this;
         }
 
+        /// 执行该类型定义的运算，并返回运算结果。
         ReflectionInstance& ReflectionInstance::operator=(ReflectionInstance&& dest)
         {
             if (this == &dest)

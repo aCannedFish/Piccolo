@@ -4,13 +4,17 @@
 namespace Piccolo
 {
 
+    /// 定义 ZERO 静态常量。
     const Matrix4x4 Matrix4x4::ZERO(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 
+    /// 定义 ZEROAFFINE 静态常量。
     const Matrix4x4 Matrix4x4::ZEROAFFINE(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1);
 
+    /// 定义 IDENTITY 静态常量。
     const Matrix4x4 Matrix4x4::IDENTITY(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
 
     //-----------------------------------------------------------------------
+    /// 计算并返回当前矩阵的伴随矩阵。
     Matrix4x4 Matrix4x4::adjoint() const
     {
         return Matrix4x4(getMinor(1, 2, 3, 1, 2, 3),
@@ -35,6 +39,7 @@ namespace Piccolo
     }
 
     //-----------------------------------------------------------------------
+    /// 计算并返回仿射矩阵的逆矩阵。
     Matrix4x4 Matrix4x4::inverseAffine(void) const
     {
         assert(isAffine());
@@ -79,6 +84,7 @@ namespace Piccolo
         return Matrix4x4(r00, r01, r02, r03, r10, r11, r12, r13, r20, r21, r22, r23, 0, 0, 0, 1);
     }
     //-----------------------------------------------------------------------
+    /// 生成变换。
     void Matrix4x4::makeTransform(const Vector3& position, const Vector3& scale, const Quaternion& orientation)
     {
         // Ordering:
@@ -111,6 +117,7 @@ namespace Piccolo
     }
 
     //-----------------------------------------------------------------------
+    /// 生成变换。
     void Matrix4x4::makeInverseTransform(const Vector3& position, const Vector3& scale, const Quaternion& orientation)
     {
         // Invert the parameters
@@ -148,6 +155,7 @@ namespace Piccolo
         m_mat[3][3] = 1;
     }
     //-----------------------------------------------------------------------
+    /// 把矩阵分解为平移、缩放和旋转。
     void Matrix4x4::decomposition(Vector3& position, Vector3& scale, Quaternion& orientation) const
     {
         // ASSERT(isAffine());
@@ -164,6 +172,7 @@ namespace Piccolo
     }
 
     //-----------------------------------------------------------------------
+    /// 把矩阵分解为平移和旋转，并忽略缩放。
     void Matrix4x4::decompositionWithoutScale(class Vector3& position, class Quaternion& rotation) const
     {
         // ASSERT(isAffine());
@@ -180,6 +189,7 @@ namespace Piccolo
         position = Vector3(m_mat[0][3], m_mat[1][3], m_mat[2][3]);
     }
 
+    /// 执行该类型定义的运算，并返回运算结果。
     Vector4 operator*(const Vector4& v, const Matrix4x4& mat)
     {
         return Vector4(v.x * mat[0][0] + v.y * mat[1][0] + v.z * mat[2][0] + v.w * mat[3][0],

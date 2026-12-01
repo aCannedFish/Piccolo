@@ -12,6 +12,7 @@ namespace Piccolo
 {
     namespace Reflection
     {
+        /// 清空运行时反射注册表。
         void TypeMetaRegister::metaUnregister() { TypeMetaRegisterinterface::unregisterAll(); }
     } // namespace Reflection
 } // namespace Piccolo

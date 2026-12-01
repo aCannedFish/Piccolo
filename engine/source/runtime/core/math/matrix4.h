@@ -41,29 +41,48 @@ namespace Piccolo
     </pre>
     */
     REFLECTION_TYPE(Matrix4x4_)
+    /// 封装 Matrix4x4_ 类型相关的数据和操作。
     CLASS(Matrix4x4_, Fields)
     {
         REFLECTION_BODY(Matrix4x4_);
 
     public:
+        /// 构造 Matrix4x4_ 实例所需的状态。
         Matrix4x4_() {}
+        /// 保存当前对象使用的v0 数据。
         float v0 {1.f};
+        /// 保存当前对象使用的v1 数据。
         float v1 {0};
+        /// 保存当前对象使用的v2 数据。
         float v2 {0};
+        /// 保存当前对象使用的v3 数据。
         float v3 {0};
+        /// 保存当前对象使用的v4 数据。
         float v4 {0};
+        /// 保存当前对象使用的v5 数据。
         float v5 {1.f};
+        /// 保存当前对象使用的v6 数据。
         float v6 {0};
+        /// 保存当前对象使用的v7 数据。
         float v7 {0};
+        /// 保存当前对象使用的v8 数据。
         float v8 {0};
+        /// 保存当前对象使用的v9 数据。
         float v9 {0};
+        /// 保存当前对象使用的v10 数据。
         float v10 {1.f};
+        /// 保存当前对象使用的v11 数据。
         float v11 {0};
+        /// 保存当前对象使用的v12 数据。
         float v12 {0};
+        /// 保存当前对象使用的v13 数据。
         float v13 {0};
+        /// 保存当前对象使用的v14 数据。
         float v14 {0};
+        /// 保存当前对象使用的v15 数据。
         float v15 {1.f};
     };
+    /// 表示四阶矩阵，用于组合三维平移、旋转、缩放和投影。
     class Matrix4x4
     {
     public:
@@ -75,6 +94,7 @@ namespace Piccolo
         @note
         It does <b>NOT</b> initialize the matrix for efficiency.
         */
+        /// 构造 Matrix4x4 实例所需的状态。
         Matrix4x4(const Matrix4x4_& mat)
         {
             m_mat[0][0] = mat.v0;
@@ -95,6 +115,7 @@ namespace Piccolo
             m_mat[3][3] = mat.v15;
         }
 
+        /// 转换matrix4x4 数据。
         Matrix4x4_ toMatrix4x4_()
         {
             Matrix4x4_ res;
@@ -118,8 +139,10 @@ namespace Piccolo
             return res;
         }
 
+        /// 构造 Matrix4x4 实例所需的状态。
         Matrix4x4() { operator=(IDENTITY); }
 
+        /// 构造 Matrix4x4 实例所需的状态。
         Matrix4x4(const float (&float_array)[16])
         {
             m_mat[0][0] = float_array[0];
@@ -140,6 +163,7 @@ namespace Piccolo
             m_mat[3][3] = float_array[15];
         }
 
+        /// 构造 Matrix4x4 实例所需的状态。
         Matrix4x4(float m00,
                   float m01,
                   float m02,
@@ -175,6 +199,7 @@ namespace Piccolo
             m_mat[3][3] = m33;
         }
 
+        /// 构造 Matrix4x4 实例所需的状态。
         Matrix4x4(const Vector4& row0, const Vector4& row1, const Vector4& row2, const Vector4& row3)
         {
             m_mat[0][0] = row0.x;
@@ -195,11 +220,13 @@ namespace Piccolo
             m_mat[3][3] = row3.w;
         }
 
+        /// 构造 Matrix4x4 实例所需的状态。
         Matrix4x4(const Vector3& position, const Vector3& scale, const Quaternion& rotation)
         {
             makeTransform(position, scale, rotation);
         }
 
+        /// 根据输入设置data 数据。
         void fromData(const float (&float_array)[16])
         {
             m_mat[0][0] = float_array[0];
@@ -220,6 +247,7 @@ namespace Piccolo
             m_mat[3][3] = float_array[15];
         }
 
+        /// 转换data 数据。
         void toData(float (&float_array)[16]) const
         {
             float_array[0]  = m_mat[0][0];
@@ -243,6 +271,7 @@ namespace Piccolo
         /** Creates a standard 4x4 transformation matrix with a zero translation part from a rotation/scaling 3x3
          * matrix.
          */
+        /// 设置matrix3x3 数据。
         void setMatrix3x3(const Matrix3x3& mat3)
         {
             m_mat[0][0] = mat3.m_mat[0][0];
@@ -266,6 +295,7 @@ namespace Piccolo
         /** Creates a standard 4x4 transformation matrix with a zero translation part from a rotation/scaling
          * Quaternion.
          */
+        /// 构造 Matrix4x4 实例所需的状态。
         Matrix4x4(const Quaternion& rot)
         {
             Matrix3x3 m3x3;
@@ -274,18 +304,21 @@ namespace Piccolo
             setMatrix3x3(m3x3);
         }
 
+        /// 执行该类型定义的运算，并返回运算结果。
         float* operator[](size_t row_index)
         {
             assert(row_index < 4);
             return m_mat[row_index];
         }
 
+        /// 执行该类型定义的运算，并返回运算结果。
         const float* operator[](size_t row_index) const
         {
             assert(row_index < 4);
             return m_mat[row_index];
         }
 
+        /// 拼接当前对象。
         Matrix4x4 concatenate(const Matrix4x4& m2) const
         {
             Matrix4x4 r;
@@ -330,6 +363,7 @@ namespace Piccolo
 
         /** Matrix concatenation using '*'.
          */
+        /// 执行该类型定义的运算，并返回运算结果。
         Matrix4x4 operator*(const Matrix4x4& m2) const { return concatenate(m2); }
 
         /** Vector transformation using '*'.
@@ -341,6 +375,7 @@ namespace Piccolo
         and then all the three elements of the resulting 3-D vector are
         divided by the resulting <i>w</i>.
         */
+        /// 执行该类型定义的运算，并返回运算结果。
         Vector3 operator*(const Vector3& v) const
         {
             Vector3 r;
@@ -354,6 +389,7 @@ namespace Piccolo
             return r;
         }
 
+        /// 执行该类型定义的运算，并返回运算结果。
         Vector4 operator*(const Vector4& v) const
         {
             return Vector4(m_mat[0][0] * v.x + m_mat[0][1] * v.y + m_mat[0][2] * v.z + m_mat[0][3] * v.w,
@@ -364,6 +400,7 @@ namespace Piccolo
 
         /** Matrix addition.
          */
+        /// 执行该类型定义的运算，并返回运算结果。
         Matrix4x4 operator+(const Matrix4x4& m2) const
         {
             Matrix4x4 r;
@@ -393,6 +430,7 @@ namespace Piccolo
 
         /** Matrix subtraction.
          */
+        /// 执行该类型定义的运算，并返回运算结果。
         Matrix4x4 operator-(const Matrix4x4& m2) const
         {
             Matrix4x4 r;
@@ -419,6 +457,7 @@ namespace Piccolo
             return r;
         }
 
+        /// 执行该类型定义的运算，并返回运算结果。
         Matrix4x4 operator*(float scalar) const
         {
             return Matrix4x4(scalar * m_mat[0][0],
@@ -441,6 +480,7 @@ namespace Piccolo
 
         /** Tests 2 matrices for equality.
          */
+        /// 执行该类型定义的运算，并返回运算结果。
         bool operator==(const Matrix4x4& m2) const
         {
             return !(m_mat[0][0] != m2.m_mat[0][0] || m_mat[0][1] != m2.m_mat[0][1] || m_mat[0][2] != m2.m_mat[0][2] ||
@@ -453,6 +493,7 @@ namespace Piccolo
 
         /** Tests 2 matrices for inequality.
          */
+        /// 执行该类型定义的运算，并返回运算结果。
         bool operator!=(const Matrix4x4& m2) const
         {
             return m_mat[0][0] != m2.m_mat[0][0] || m_mat[0][1] != m2.m_mat[0][1] || m_mat[0][2] != m2.m_mat[0][2] ||
@@ -463,6 +504,7 @@ namespace Piccolo
                 m_mat[3][3] != m2.m_mat[3][3];
         }
 
+        /// 计算并返回当前矩阵的转置矩阵。
         Matrix4x4 transpose() const
         {
             return Matrix4x4(m_mat[0][0],
@@ -484,6 +526,7 @@ namespace Piccolo
         }
 
         //-----------------------------------------------------------------------
+        /// 返回删除指定行列后得到的三阶子矩阵。
         float getMinor(size_t r0, size_t r1, size_t r2, size_t c0, size_t c1, size_t c2) const
         {
             return m_mat[r0][c0] * (m_mat[r1][c1] * m_mat[r2][c2] - m_mat[r2][c1] * m_mat[r1][c2]) -
@@ -498,6 +541,7 @@ namespace Piccolo
         */
         /** Sets the translation transformation part of the matrix.
          */
+        /// 设置trans 数据。
         void setTrans(const Vector3& v)
         {
             m_mat[0][3] = v.x;
@@ -507,8 +551,10 @@ namespace Piccolo
 
         /** Extracts the translation transformation part of the matrix.
          */
+        /// 返回矩阵中的平移分量。
         Vector3 getTrans() const { return Vector3(m_mat[0][3], m_mat[1][3], m_mat[2][3]); }
 
+        /// 构建viewport_matrix 数据。
         Matrix4x4 buildViewportMatrix(uint32_t width, uint32_t height)
         {
             return Matrix4x4(0.5f * (float)width,
@@ -529,6 +575,7 @@ namespace Piccolo
                              1.0f);
         }
 
+        /// 构造并返回关于给定平面的镜像矩阵。
         static Matrix4x4 mirrorMatrix(Vector4 mirror_plane)
         {
             Matrix4x4 result;
@@ -555,6 +602,7 @@ namespace Piccolo
             return result;
         }
 
+        /// 构造并返回绕给定轴旋转的矩阵。
         static Matrix4x4 rotationMatrix(Vector3 normal)
         {
             Vector3 up = Vector3(0, 0, 1);
@@ -577,6 +625,7 @@ namespace Piccolo
 
         /** Builds a translation matrix
          */
+        /// 生成trans 数据。
         void makeTrans(const Vector3& v)
         {
             m_mat[0][0] = 1.0;
@@ -597,6 +646,7 @@ namespace Piccolo
             m_mat[3][3] = 1.0;
         }
 
+        /// 生成trans 数据。
         void makeTrans(float tx, float ty, float tz)
         {
             m_mat[0][0] = 1.0;
@@ -619,6 +669,7 @@ namespace Piccolo
 
         /** Gets a translation matrix.
          */
+        /// 返回矩阵中的平移分量。
         static Matrix4x4 getTrans(const Vector3& v)
         {
             Matrix4x4 r;
@@ -645,6 +696,7 @@ namespace Piccolo
 
         /** Gets a translation matrix - variation for not using a vector.
          */
+        /// 返回矩阵中的平移分量。
         static Matrix4x4 getTrans(float t_x, float t_y, float t_z)
         {
             Matrix4x4 r;
@@ -676,6 +728,7 @@ namespace Piccolo
         */
         /** Sets the scale part of the matrix.
          */
+        /// 设置scale 数据。
         void setScale(const Vector3& v)
         {
             m_mat[0][0] = v.x;
@@ -685,6 +738,7 @@ namespace Piccolo
 
         /** Gets a scale matrix.
          */
+        /// 返回矩阵中的三轴缩放分量。
         static Matrix4x4 getScale(const Vector3& v)
         {
             Matrix4x4 r;
@@ -710,6 +764,7 @@ namespace Piccolo
 
         /** Gets a scale matrix - variation for not using a vector.
          */
+        /// 构建scale_matrix 数据。
         static Matrix4x4 buildScaleMatrix(float s_x, float s_y, float s_z)
         {
             Matrix4x4 r;
@@ -736,6 +791,7 @@ namespace Piccolo
         /** Extracts the rotation / scaling part of the Matrix as a 3x3 matrix.
         @param m3x3 Destination Matrix3
         */
+        /// 执行 extract3x3Matrix 对应的处理流程。
         void extract3x3Matrix(Matrix3x3& m3x3) const
         {
             m3x3.m_mat[0][0] = m_mat[0][0];
@@ -749,6 +805,7 @@ namespace Piccolo
             m3x3.m_mat[2][2] = m_mat[2][2];
         }
 
+        /// 提取axes 数据。
         void extractAxes(Vector3& out_x, Vector3& out_y, Vector3& out_z) const
         {
             out_x = Vector3(m_mat[0][0], m_mat[1][0], m_mat[2][0]);
@@ -760,6 +817,7 @@ namespace Piccolo
         }
 
         /** Determines if this matrix involves a scaling. */
+        /// 检查是否存在scale 数据。
         bool hasScale() const
         {
             // check magnitude of column vectors (==local axes)
@@ -774,10 +832,12 @@ namespace Piccolo
         }
 
         /** Determines if this matrix involves a negative scaling. */
+        /// 检查是否存在negative_scale 数据。
         bool hasNegativeScale() const { return determinant() < 0; }
 
         /** Extracts the rotation / scaling part as a quaternion from the Matrix.
          */
+        /// 提取quaternion 数据。
         Quaternion extractQuaternion() const
         {
             Matrix3x3 m3x3;
@@ -785,8 +845,10 @@ namespace Piccolo
             return Quaternion(m3x3);
         }
 
+        /// 计算并返回当前矩阵的伴随矩阵。
         Matrix4x4 adjoint() const;
 
+        /// 计算并返回当前矩阵的行列式。
         float determinant() const
         {
             return m_mat[0][0] * getMinor(1, 2, 3, 1, 2, 3) - m_mat[0][1] * getMinor(1, 2, 3, 0, 2, 3) +
@@ -799,6 +861,7 @@ namespace Piccolo
         of orientation axes, scale does not affect size of translation, rotation and scaling are always
         centered on the origin.
         */
+        /// 生成变换。
         void makeTransform(const Vector3& position, const Vector3& scale, const Quaternion& orientation);
 
         /** Building an inverse Matrix4 from orientation / scale / position.
@@ -806,12 +869,15 @@ namespace Piccolo
         As makeTransform except it build the inverse given the same data as makeTransform, so
         performing -translation, -rotate, 1/scale in that order.
         */
+        /// 生成变换。
         void makeInverseTransform(const Vector3& position, const Vector3& scale, const Quaternion& orientation);
 
         /** Decompose a Matrix4 to orientation / scale / position.
          */
+        /// 把矩阵分解为平移、缩放和旋转。
         void decomposition(Vector3& position, Vector3& scale, Quaternion& orientation) const;
 
+        /// 把矩阵分解为平移和旋转，并忽略缩放。
         void decompositionWithoutScale(Vector3& position, Quaternion& rotation) const;
 
         /** Check whether or not the matrix is affine matrix.
@@ -819,6 +885,7 @@ namespace Piccolo
         An affine matrix is a 4x4 matrix with row 3 equal to (0, 0, 0, 1),
         e.g. no projective coefficients.
         */
+        /// 检查仿射变换。
         bool isAffine(void) const
         {
             return m_mat[3][0] == 0 && m_mat[3][1] == 0 && m_mat[3][2] == 0 && m_mat[3][3] == 1;
@@ -828,12 +895,14 @@ namespace Piccolo
         @note
         The matrix must be an affine matrix. @see Matrix4::isAffine.
         */
+        /// 计算并返回仿射矩阵的逆矩阵。
         Matrix4x4 inverseAffine() const;
 
         /** Concatenate two affine matrices.
         @note
         The matrices must be affine matrix. @see Matrix4::isAffine.
         */
+        /// 拼接仿射变换。
         Matrix4x4 concatenateAffine(const Matrix4x4& m2) const
         {
             assert(isAffine() && m2.isAffine());
@@ -868,6 +937,7 @@ namespace Piccolo
         @note
         The matrix must be an affine matrix. @see Matrix4::isAffine.
         */
+        /// 使用当前仿射矩阵变换输入向量。
         Vector3 transformAffine(const Vector3& v) const
         {
             assert(isAffine());
@@ -881,6 +951,7 @@ namespace Piccolo
         @note
         The matrix must be an affine matrix. @see Matrix4::isAffine.
         */
+        /// 使用当前仿射矩阵变换输入向量。
         Vector4 transformAffine(const Vector4& v) const
         {
             assert(isAffine());
@@ -891,6 +962,7 @@ namespace Piccolo
                            v.w);
         }
 
+        /// 计算并返回当前变换或数值的逆。
         Matrix4x4 inverse() const
         {
             float m00 = m_mat[0][0], m01 = m_mat[0][1], m02 = m_mat[0][2], m03 = m_mat[0][3];
@@ -949,6 +1021,7 @@ namespace Piccolo
             return Matrix4x4(d00, d01, d02, d03, d10, d11, d12, d13, d20, d21, d22, d23, d30, d31, d32, d33);
         }
 
+        /// 使用当前矩阵变换坐标，并完成齐次除法。
         Vector3 transformCoord(const Vector3& v)
         {
             Vector4 temp(v, 1.0f);
@@ -966,10 +1039,14 @@ namespace Piccolo
             return Vector3::ZERO;
         }
 
+        /// 定义所有分量为零的常量。
         static const Matrix4x4 ZERO;
+        /// 定义零仿射矩阵常量。
         static const Matrix4x4 ZEROAFFINE;
+        /// 定义单位值常量。
         static const Matrix4x4 IDENTITY;
     };
 
+    /// 执行该类型定义的运算，并返回运算结果。
     Vector4 operator*(const Vector4& v, const Matrix4x4& mat);
 } // namespace Piccolo

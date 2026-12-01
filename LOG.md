@@ -548,3 +548,13 @@ Motor 现在把碰撞后的水平位移向量传给动画。AnimationComponent �
 - 玩法测试中的急停用例改在默认关卡的空走廊内开始，以便区分按键制动和撞墙停止。它仍检查跑跳落地、减速收步以及最后进入 idle。
 
 macOS Debug 和 Release 编辑器均已重新构建。两个配置的 4 个 CTest 目标、上述默认关卡玩法测试均通过，玩法日志中均未出现 Vulkan validation error。
+
+## 22 核心层注释
+
+2026-12-01。开始为第一方 C++ 源码补充中文注释。范围排除 `3rdparty`、`3rd_party` 和 `_generated`，保留外部库及生成文件的原文。本步骤覆盖 `runtime/core` 与 `runtime/platform` 共 38 个文件。
+
+新增 `scripts/add_cpp_comments.py`，用于识别命名空间或类作用域中的类型、直接成员和函数接口，并检查中文注释覆盖。脚本跳过函数体局部变量、预处理宏、行注释和块注释，避免把调用表达式识别成接口。自动生成结果只作为覆盖基线，反射、序列化、日志、路径和数学类型的职责说明经过人工补充，说明了所有权、注册表、JSON 构造、角度单位、矩阵分解及随机分布等实际语义。
+
+阅读核心层时，可先从 `math/transform.h`、`matrix4.h` 和 `quaternion.h` 理解变换约定，再读 `meta/reflection/reflection.h` 与 `meta/serializer/serializer.h`。反射访问器依赖 MetaParser 生成的函数元组，Serializer 通过运行时类型名称选择构造和写入函数。平台层的 `Path` 和 `FileSystem` 为资产管理器提供路径处理和目录枚举。
+
+覆盖检查未发现脚本可识别的未注释类型、直接成员或函数。macOS Debug 编辑器构建成功，4 个 CTest 目标通过。注释修改没有改变运行逻辑。

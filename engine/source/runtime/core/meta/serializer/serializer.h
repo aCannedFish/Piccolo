@@ -10,10 +10,12 @@ namespace Piccolo
     inline constexpr bool always_false = false;
 
     // Converts reflected resources to JSON. Optional pointers use JSON null when empty.
+    /// 在 JSON 与 C++ 对象之间执行序列化和反序列化。
     class Serializer
     {
     public:
         template<typename T>
+        /// 把普通指针写为带类型标记的 JSON；空指针写为 JSON null。
         static Json writePointer(T* instance)
         {
             if (instance == nullptr)
@@ -24,6 +26,7 @@ namespace Piccolo
         }
 
         template<typename T>
+        /// 根据 JSON 类型标记分配普通对象或反射对象，并返回指针引用。
         static T*& readPointer(const Json& json_context, T*& instance)
         {
             assert(instance == nullptr);
@@ -47,6 +50,7 @@ namespace Piccolo
         }
 
         template<typename T>
+        /// 使用 ReflectionPtr 保存的运行时类型名称序列化派生对象。
         static Json write(const Reflection::ReflectionPtr<T>& instance)
         {
             T*          instance_ptr = static_cast<T*>(instance.operator->());
@@ -60,6 +64,7 @@ namespace Piccolo
         }
 
         template<typename T>
+        /// 读取运行时类型名称，并把构造出的派生对象写入 ReflectionPtr。
         static T*& read(const Json& json_context, Reflection::ReflectionPtr<T>& instance)
         {
             std::string type_name = json_context["$typeName"].string_value();
@@ -68,6 +73,7 @@ namespace Piccolo
         }
 
         template<typename T>
+        /// 为普通类型选择特化的写入函数；未提供特化时在编译期报错。
         static Json write(const T& instance)
         {
 
@@ -83,6 +89,7 @@ namespace Piccolo
         }
 
         template<typename T>
+        /// 为普通类型选择特化的读取函数；未提供特化时在编译期报错。
         static T& read(const Json& json_context, T& instance)
         {
             if constexpr (std::is_pointer<T>::value)
@@ -99,38 +106,52 @@ namespace Piccolo
 
     // implementation of base types
     template<>
+    /// 写入当前对象。
     Json Serializer::write(const char& instance);
     template<>
+    /// 读取当前对象。
     char& Serializer::read(const Json& json_context, char& instance);
 
     template<>
+    /// 写入当前对象。
     Json Serializer::write(const int& instance);
     template<>
+    /// 读取当前对象。
     int& Serializer::read(const Json& json_context, int& instance);
 
     template<>
+    /// 写入当前对象。
     Json Serializer::write(const unsigned int& instance);
     template<>
+    /// 读取当前对象。
     unsigned int& Serializer::read(const Json& json_context, unsigned int& instance);
 
     template<>
+    /// 写入当前对象。
     Json Serializer::write(const float& instance);
     template<>
+    /// 读取当前对象。
     float& Serializer::read(const Json& json_context, float& instance);
 
     template<>
+    /// 写入当前对象。
     Json Serializer::write(const double& instance);
     template<>
+    /// 读取当前对象。
     double& Serializer::read(const Json& json_context, double& instance);
 
     template<>
+    /// 写入当前对象。
     Json Serializer::write(const bool& instance);
     template<>
+    /// 读取当前对象。
     bool& Serializer::read(const Json& json_context, bool& instance);
 
     template<>
+    /// 写入当前对象。
     Json Serializer::write(const std::string& instance);
     template<>
+    /// 读取当前对象。
     std::string& Serializer::read(const Json& json_context, std::string& instance);
 
     // template<>

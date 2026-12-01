@@ -5,17 +5,22 @@ namespace Piccolo
 {
     Math::AngleUnit Math::k_AngleUnit;
 
+    /// 构造 Math 实例所需的状态。
     Math::Math() { k_AngleUnit = AngleUnit::AU_DEGREE; }
 
+    /// 按给定容差比较两个浮点数是否近似相等。
     bool Math::realEqual(float a, float b, float tolerance /* = std::numeric_limits<float>::epsilon() */)
     {
         return std::fabs(b - a) <= tolerance;
     }
 
+    /// 把角度制数值转换为弧度。
     float Math::degreesToRadians(float degrees) { return degrees * Math_fDeg2Rad; }
 
+    /// 把弧度数值转换为角度制。
     float Math::radiansToDegrees(float radians) { return radians * Math_fRad2Deg; }
 
+    /// 把当前角度单位转换为弧度。
     float Math::angleUnitsToRadians(float angleunits)
     {
         if (k_AngleUnit == AngleUnit::AU_DEGREE)
@@ -24,6 +29,7 @@ namespace Piccolo
         return angleunits;
     }
 
+    /// 把弧度转换为当前角度单位。
     float Math::radiansToAngleUnits(float radians)
     {
         if (k_AngleUnit == AngleUnit::AU_DEGREE)
@@ -32,6 +38,7 @@ namespace Piccolo
         return radians;
     }
 
+    /// 把当前角度单位转换为角度制。
     float Math::angleUnitsToDegrees(float angleunits)
     {
         if (k_AngleUnit == AngleUnit::AU_RADIAN)
@@ -40,6 +47,7 @@ namespace Piccolo
         return angleunits;
     }
 
+    /// 把角度制转换为当前角度单位。
     float Math::degreesToAngleUnits(float degrees)
     {
         if (k_AngleUnit == AngleUnit::AU_RADIAN)
@@ -48,6 +56,7 @@ namespace Piccolo
         return degrees;
     }
 
+    /// 计算并返回反余弦角度，并限制输入避免浮点越界。
     Radian Math::acos(float value)
     {
         if (-1.0 < value)
@@ -61,6 +70,7 @@ namespace Piccolo
         return Radian(Math_PI);
     }
     //-----------------------------------------------------------------------
+    /// 计算并返回反正弦角度，并限制输入避免浮点越界。
     Radian Math::asin(float value)
     {
         if (-1.0 < value)
@@ -75,6 +85,7 @@ namespace Piccolo
     }
 
     Matrix4x4
+    /// 生成view_matrix 数据。
     Math::makeViewMatrix(const Vector3& position, const Quaternion& orientation, const Matrix4x4* reflect_matrix)
     {
         Matrix4x4 viewMatrix;
@@ -112,6 +123,7 @@ namespace Piccolo
         return viewMatrix;
     }
 
+    /// 生成look_at_matrix 数据。
     Matrix4x4 Math::makeLookAtMatrix(const Vector3& eye_position, const Vector3& target_position, const Vector3& up_dir)
     {
         const Vector3& up = up_dir.normalisedCopy();
@@ -137,6 +149,7 @@ namespace Piccolo
         return view_mat;
     }
 
+    /// 生成perspective_matrix 数据。
     Matrix4x4 Math::makePerspectiveMatrix(Radian fovy, float aspect, float znear, float zfar)
     {
         float tan_half_fovy = Math::tan(fovy / 2.f);
@@ -152,6 +165,7 @@ namespace Piccolo
     }
 
     Matrix4x4
+    /// 生成投影。
     Math::makeOrthographicProjectionMatrix(float left, float right, float bottom, float top, float znear, float zfar)
     {
         float inv_width    = 1.0f / (right - left);
@@ -193,6 +207,7 @@ namespace Piccolo
     }
 
     Matrix4x4
+    /// 生成投影。
     Math::makeOrthographicProjectionMatrix01(float left, float right, float bottom, float top, float znear, float zfar)
     {
         float inv_width    = 1.0f / (right - left);

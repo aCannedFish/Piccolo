@@ -33,6 +33,7 @@ namespace Piccolo
     @par
     The coordinate system is assumed to be <b>right-handed</b>.
     */
+    /// 表示三阶矩阵，主要用于三维旋转与线性变换。
     class Matrix3x3
     {
     public:
@@ -43,8 +44,10 @@ namespace Piccolo
         @note
         It does <b>NOT</b> initialize the matrix for efficiency.
         */
+        /// 构造 Matrix3x3 实例所需的状态。
         Matrix3x3() { operator=(IDENTITY); }
 
+        /// 构造 Matrix3x3 实例所需的状态。
         explicit Matrix3x3(float arr[3][3])
         {
             memcpy(m_mat[0], arr[0], 3 * sizeof(float));
@@ -52,6 +55,7 @@ namespace Piccolo
             memcpy(m_mat[2], arr[2], 3 * sizeof(float));
         }
 
+        /// 构造 Matrix3x3 实例所需的状态。
         Matrix3x3(float (&float_array)[9])
         {
             m_mat[0][0] = float_array[0];
@@ -65,6 +69,7 @@ namespace Piccolo
             m_mat[2][2] = float_array[8];
         }
 
+        /// 构造 Matrix3x3 实例所需的状态。
         Matrix3x3(float entry00,
                   float entry01,
                   float entry02,
@@ -86,6 +91,7 @@ namespace Piccolo
             m_mat[2][2] = entry22;
         }
 
+        /// 构造 Matrix3x3 实例所需的状态。
         Matrix3x3(const Vector3& row0, const Vector3& row1, const Vector3& row2)
         {
             m_mat[0][0] = row0.x;
@@ -99,6 +105,7 @@ namespace Piccolo
             m_mat[2][2] = row2.z;
         }
 
+        /// 构造 Matrix3x3 实例所需的状态。
         Matrix3x3(const Quaternion& q)
         {
             float yy = q.y * q.y;
@@ -124,6 +131,7 @@ namespace Piccolo
             m_mat[2][2] = 1 - 2 * xx - 2 * yy;
         }
 
+        /// 根据输入设置data 数据。
         void fromData(float (&float_array)[9])
         {
             m_mat[0][0] = float_array[0];
@@ -137,6 +145,7 @@ namespace Piccolo
             m_mat[2][2] = float_array[8];
         }
 
+        /// 转换data 数据。
         void toData(float (&float_array)[9]) const
         {
             float_array[0] = m_mat[0][0];
@@ -151,18 +160,23 @@ namespace Piccolo
         }
 
         // member access, allows use of construct mat[r][c]
+        /// 执行该类型定义的运算，并返回运算结果。
         float* operator[](size_t row_index) const { return (float*)m_mat[row_index]; }
 
+        /// 返回矩阵指定列组成的向量。
         Vector3 getColumn(size_t col_index) const
         {
             assert(0 <= col_index && col_index < 3);
             return Vector3(m_mat[0][col_index], m_mat[1][col_index], m_mat[2][col_index]);
         }
 
+        /// 设置column 数据。
         void setColumn(size_t iCol, const Vector3& vec);
+        /// 根据输入设置axes 数据。
         void fromAxes(const Vector3& x_axis, const Vector3& y_axis, const Vector3& z_axis);
 
         // assignment and comparison
+        /// 执行该类型定义的运算，并返回运算结果。
         bool operator==(const Matrix3x3& rhs) const
         {
             for (size_t row_index = 0; row_index < 3; row_index++)
@@ -177,9 +191,11 @@ namespace Piccolo
             return true;
         }
 
+        /// 执行该类型定义的运算，并返回运算结果。
         bool operator!=(const Matrix3x3& rhs) const { return !operator==(rhs); }
 
         // arithmetic operations
+        /// 执行该类型定义的运算，并返回运算结果。
         Matrix3x3 operator+(const Matrix3x3& rhs) const
         {
             Matrix3x3 sum;
@@ -193,6 +209,7 @@ namespace Piccolo
             return sum;
         }
 
+        /// 执行该类型定义的运算，并返回运算结果。
         Matrix3x3 operator-(const Matrix3x3& rhs) const
         {
             Matrix3x3 diff;
@@ -206,6 +223,7 @@ namespace Piccolo
             return diff;
         }
 
+        /// 执行该类型定义的运算，并返回运算结果。
         Matrix3x3 operator*(const Matrix3x3& rhs) const
         {
             Matrix3x3 prod;
@@ -222,6 +240,7 @@ namespace Piccolo
         }
 
         // matrix * vector [3x3 * 3x1 = 3x1]
+        /// 执行该类型定义的运算，并返回运算结果。
         Vector3 operator*(const Vector3& rhs) const
         {
             Vector3 prod;
@@ -234,6 +253,7 @@ namespace Piccolo
         }
 
         // vector * matrix [1x3 * 3x3 = 1x3]
+        /// 执行该类型定义的运算，并返回运算结果。
         friend Vector3 operator*(const Vector3& point, const Matrix3x3& rhs)
         {
             Vector3 prod;
@@ -245,6 +265,7 @@ namespace Piccolo
             return prod;
         }
 
+        /// 执行该类型定义的运算，并返回运算结果。
         Matrix3x3 operator-() const
         {
             Matrix3x3 neg;
@@ -257,6 +278,7 @@ namespace Piccolo
         }
 
         // matrix * scalar
+        /// 执行该类型定义的运算，并返回运算结果。
         Matrix3x3 operator*(float scalar) const
         {
             Matrix3x3 prod;
@@ -269,6 +291,7 @@ namespace Piccolo
         }
 
         // scalar * matrix
+        /// 执行该类型定义的运算，并返回运算结果。
         friend Matrix3x3 operator*(float scalar, const Matrix3x3& rhs)
         {
             Matrix3x3 prod;
@@ -281,6 +304,7 @@ namespace Piccolo
         }
 
         // utilities
+        /// 计算并返回当前矩阵的转置矩阵。
         Matrix3x3 transpose() const
         {
             Matrix3x3 transpose_v;
@@ -292,6 +316,7 @@ namespace Piccolo
             return transpose_v;
         }
 
+        /// 计算并返回当前变换或数值的逆。
         bool inverse(Matrix3x3& inv_mat, float fTolerance = 1e-06) const
         {
             // Invert a 3x3 using cofactors.  This is about 8 times faster than
@@ -321,6 +346,7 @@ namespace Piccolo
             return true;
         }
 
+        /// 计算并返回当前变换或数值的逆。
         Matrix3x3 inverse(float tolerance = 1e-06) const
         {
             Matrix3x3 inv = ZERO;
@@ -328,6 +354,7 @@ namespace Piccolo
             return inv;
         }
 
+        /// 计算并返回当前矩阵的行列式。
         float determinant() const
         {
             float cofactor00 = m_mat[1][1] * m_mat[2][2] - m_mat[1][2] * m_mat[2][1];
@@ -339,18 +366,23 @@ namespace Piccolo
             return det;
         }
 
+        /// 计算qdudecomposition 数据。
         void calculateQDUDecomposition(Matrix3x3& out_Q, Vector3& out_D, Vector3& out_U) const;
 
         // matrix must be orthonormal
+        /// 转换角度。
         void toAngleAxis(Vector3& axis, Radian& angle) const;
+        /// 转换角度。
         void toAngleAxis(Vector3& axis, Degree& angle) const
         {
             Radian r;
             toAngleAxis(axis, r);
             angle = r;
         }
+        /// 根据输入设置角度。
         void fromAngleAxis(const Vector3& axis, const Radian& radian);
 
+        /// 把矩阵各轴按输入比例缩放。
         static Matrix3x3 scale(const Vector3& scale)
         {
             Matrix3x3 mat = ZERO;
@@ -362,7 +394,9 @@ namespace Piccolo
             return mat;
         }
 
+        /// 定义所有分量为零的常量。
         static const Matrix3x3 ZERO;
+        /// 定义单位值常量。
         static const Matrix3x3 IDENTITY;
     };
 } // namespace Piccolo

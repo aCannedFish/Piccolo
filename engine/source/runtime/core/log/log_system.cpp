@@ -7,6 +7,7 @@
 
 namespace Piccolo
 {
+    /// 构造 LogSystem 实例所需的状态。
     LogSystem::LogSystem()
     {
         auto console_sink = std::make_shared<spdlog::sinks::stdout_color_sink_mt>();
@@ -27,6 +28,7 @@ namespace Piccolo
         spdlog::register_logger(m_logger);
     }
 
+    /// 释放 LogSystem 实例所需的状态。
     LogSystem::~LogSystem()
     {
         m_logger->flush();

@@ -5,11 +5,14 @@
 
 namespace Piccolo
 {
+    /// 定义 ZERO 静态常量。
     const Quaternion Quaternion::ZERO(0, 0, 0, 0);
+    /// 定义 IDENTITY 静态常量。
     const Quaternion Quaternion::IDENTITY(1, 0, 0, 0);
 
     const float Quaternion::k_epsilon = 1e-03;
 
+    /// 执行该类型定义的运算，并返回运算结果。
     Quaternion Quaternion::operator*(const Quaternion& rhs) const
     {
         return Quaternion(w * rhs.w - x * rhs.x - y * rhs.y - z * rhs.z,
@@ -19,6 +22,7 @@ namespace Piccolo
     }
 
     //-----------------------------------------------------------------------
+    /// 根据输入设置旋转。
     void Quaternion::fromRotationMatrix(const Matrix3x3& rotation)
     {
         // Algorithm in Ken Shoemake's article in 1987 SIGGRAPH course notes
@@ -59,6 +63,7 @@ namespace Piccolo
         }
     }
     //-----------------------------------------------------------------------
+    /// 转换旋转。
     void Quaternion::toRotationMatrix(Matrix3x3& kRot) const
     {
         float fTx  = x + x;   // 2x
@@ -85,6 +90,7 @@ namespace Piccolo
         kRot[2][2] = 1.0f - (fTxx + fTyy); // 1 - 2x^2 - 2y^2
     }
 
+    /// 转换旋转。
     void Quaternion::toRotationMatrix(Matrix4x4& kRot) const
     {
         float fTx  = x + x;   // 2x
@@ -118,6 +124,7 @@ namespace Piccolo
         kRot[3][3] = 1;
     }
 
+    /// 根据输入设置角度。
     void Quaternion::fromAngleAxis(const Radian& angle, const Vector3& axis)
     {
         // ASSERT:  axis[] is unit length
@@ -132,6 +139,7 @@ namespace Piccolo
         z            = sin_v * axis.z;
     }
 
+    /// 返回角度。
     Quaternion Quaternion::getQuaternionFromAngleAxis(const Radian& angle, const Vector3& axis)
     {
         Quaternion q;
@@ -139,6 +147,7 @@ namespace Piccolo
         return q;
     }
 
+    /// 根据输入设置方向。
     void Quaternion::fromDirection(const Vector3& direction, const Vector3& up_direction)
     {
         Vector3 forward_direction = direction;
@@ -151,6 +160,7 @@ namespace Piccolo
         normalise();
     }
 
+    /// 返回方向。
     Quaternion Quaternion::getQuaternionFromDirection(const Vector3& direction, const Vector3& up_direction)
     {
         Quaternion object_orientation;
@@ -158,6 +168,7 @@ namespace Piccolo
         return object_orientation;
     }
 
+    /// 转换角度。
     void Quaternion::toAngleAxis(Radian& angle, Vector3& axis) const
     {
         // The quaternion representing the rotation is
@@ -183,6 +194,7 @@ namespace Piccolo
     }
 
     //-----------------------------------------------------------------------
+    /// 根据输入设置axes 数据。
     void Quaternion::fromAxes(const Vector3& xaxis, const Vector3& yaxis, const Vector3& zaxis)
     {
         Matrix3x3 rot;
@@ -202,6 +214,7 @@ namespace Piccolo
         fromRotationMatrix(rot);
     }
     //-----------------------------------------------------------------------
+    /// 计算并返回旋转后的局部 X 轴方向。
     Vector3 Quaternion::xAxis() const
     {
         // float tx  = 2.0*x;
@@ -217,6 +230,7 @@ namespace Piccolo
         return Vector3(1.0f - (tyy + tzz), txy + twz, txz - twy);
     }
     //-----------------------------------------------------------------------
+    /// 计算并返回旋转后的局部 Y 轴方向。
     Vector3 Quaternion::yAxis() const
     {
         float tx  = 2.0f * x;
@@ -232,6 +246,7 @@ namespace Piccolo
         return Vector3(txy - twz, 1.0f - (txx + tzz), tyz + twx);
     }
     //-----------------------------------------------------------------------
+    /// 计算并返回旋转后的局部 Z 轴方向。
     Vector3 Quaternion::zAxis() const
     {
         float tx  = 2.0f * x;
@@ -247,6 +262,7 @@ namespace Piccolo
         return Vector3(txz + twy, tyz - twx, 1.0f - (txx + tyy));
     }
     //-----------------------------------------------------------------------
+    /// 转换axes 数据。
     void Quaternion::toAxes(Vector3& xaxis, Vector3& yaxis, Vector3& zaxis) const
     {
         Matrix3x3 rot;
@@ -266,6 +282,7 @@ namespace Piccolo
         zaxis.z = rot[2][2];
     }
 
+    /// 执行该类型定义的运算，并返回运算结果。
     Vector3 Quaternion::operator*(const Vector3& v) const
     {
         // nVidia SDK implementation
@@ -279,6 +296,7 @@ namespace Piccolo
         return v + uv + uuv;
     }
 
+    /// 计算并返回当前旋转的偏航角。
     Radian Quaternion::getYaw(bool reproject_axis) const
     {
         if (reproject_axis)
@@ -301,6 +319,7 @@ namespace Piccolo
         }
     }
     //-----------------------------------------------------------------------
+    /// 计算并返回当前旋转的俯仰角。
     Radian Quaternion::getPitch(bool reproject_axis) const
     {
         if (reproject_axis)
@@ -324,6 +343,7 @@ namespace Piccolo
         }
     }
     //-----------------------------------------------------------------------
+    /// 计算并返回当前旋转的滚转角。
     Radian Quaternion::getRoll(bool reproject_axis) const
     {
         if (reproject_axis)
@@ -347,6 +367,7 @@ namespace Piccolo
         }
     }
 
+    /// 沿四元数球面按给定比例插值，并可选择最短旋转路径。
     Quaternion Quaternion::sLerp(float t, const Quaternion& kp, const Quaternion& kq, bool shortest_path)
     {
         float      cos_v = kp.dot(kq);
@@ -388,6 +409,7 @@ namespace Piccolo
         }
     }
 
+    /// 对四元数做归一化线性插值，并可选择最短旋转路径。
     Quaternion Quaternion::nLerp(float t, const Quaternion& kp, const Quaternion& kq, bool shortest_path)
     {
         Quaternion result;

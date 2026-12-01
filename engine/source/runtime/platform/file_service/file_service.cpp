@@ -4,6 +4,7 @@ using namespace std;
 
 namespace Piccolo
 {
+    /// 递归枚举指定目录中的普通文件，并返回路径列表。
     vector<filesystem::path> FileSystem::getFiles(const filesystem::path& directory)
     {
         vector<filesystem::path> files;

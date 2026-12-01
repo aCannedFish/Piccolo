@@ -4,11 +4,13 @@ namespace Piccolo
 {
 
     template<>
+    /// 写入当前对象。
     Json Serializer::write(const char& instance)
     {
         return Json(instance);
     }
     template<>
+    /// 读取当前对象。
     char& Serializer::read(const Json& json_context, char& instance)
     {
         assert(json_context.is_number());
@@ -16,11 +18,13 @@ namespace Piccolo
     }
 
     template<>
+    /// 写入当前对象。
     Json Serializer::write(const int& instance)
     {
         return Json(instance);
     }
     template<>
+    /// 读取当前对象。
     int& Serializer::read(const Json& json_context, int& instance)
     {
         assert(json_context.is_number());
@@ -28,11 +32,13 @@ namespace Piccolo
     }
 
     template<>
+    /// 写入当前对象。
     Json Serializer::write(const unsigned int& instance)
     {
         return Json(static_cast<int>(instance));
     }
     template<>
+    /// 读取当前对象。
     unsigned int& Serializer::read(const Json& json_context, unsigned int& instance)
     {
         assert(json_context.is_number());
@@ -40,11 +46,13 @@ namespace Piccolo
     }
 
     template<>
+    /// 写入当前对象。
     Json Serializer::write(const float& instance)
     {
         return Json(instance);
     }
     template<>
+    /// 读取当前对象。
     float& Serializer::read(const Json& json_context, float& instance)
     {
         assert(json_context.is_number());
@@ -52,11 +60,13 @@ namespace Piccolo
     }
 
     template<>
+    /// 写入当前对象。
     Json Serializer::write(const double& instance)
     {
         return Json(instance);
     }
     template<>
+    /// 读取当前对象。
     double& Serializer::read(const Json& json_context, double& instance)
     {
         assert(json_context.is_number());
@@ -64,11 +74,13 @@ namespace Piccolo
     }
 
     template<>
+    /// 写入当前对象。
     Json Serializer::write(const bool& instance)
     {
         return Json(instance);
     }
     template<>
+    /// 读取当前对象。
     bool& Serializer::read(const Json& json_context, bool& instance)
     {
         assert(json_context.is_bool());
@@ -76,11 +88,13 @@ namespace Piccolo
     }
 
     template<>
+    /// 写入当前对象。
     Json Serializer::write(const std::string& instance)
     {
         return Json(instance);
     }
     template<>
+    /// 读取当前对象。
     std::string& Serializer::read(const Json& json_context, std::string& instance)
     {
         assert(json_context.is_string());

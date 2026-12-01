@@ -8,6 +8,7 @@
 #include <iostream>
 namespace Piccolo
 {
+    /// 演示反射字段、方法和数组访问器的基本用法。
     void metaExample()
     {
         Test1 test1_in;

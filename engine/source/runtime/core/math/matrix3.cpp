@@ -2,10 +2,13 @@
 
 namespace Piccolo
 {
+    /// 定义 ZERO 静态常量。
     const Matrix3x3 Matrix3x3::ZERO(0, 0, 0, 0, 0, 0, 0, 0, 0);
+    /// 定义 IDENTITY 静态常量。
     const Matrix3x3 Matrix3x3::IDENTITY(1, 0, 0, 0, 1, 0, 0, 0, 1);
 
     //-----------------------------------------------------------------------
+    /// 设置column 数据。
     void Matrix3x3::setColumn(size_t col_index, const Vector3& vec)
     {
         m_mat[0][col_index] = vec.x;
@@ -13,6 +16,7 @@ namespace Piccolo
         m_mat[2][col_index] = vec.z;
     }
     //-----------------------------------------------------------------------
+    /// 根据输入设置axes 数据。
     void Matrix3x3::fromAxes(const Vector3& x_axis, const Vector3& y_axis, const Vector3& z_axis)
     {
         setColumn(0, x_axis);
@@ -20,6 +24,7 @@ namespace Piccolo
         setColumn(2, z_axis);
     }
 
+    /// 计算qdudecomposition 数据。
     void Matrix3x3::calculateQDUDecomposition(Matrix3x3& out_Q, Vector3& out_D, Vector3& out_U) const
     {
         // Factor M = QR = QDU where Q is orthogonal, D is diagonal,
@@ -119,6 +124,7 @@ namespace Piccolo
         out_U[2]     = R[1][2] / out_D[1];
     }
 
+    /// 转换角度。
     void Matrix3x3::toAngleAxis(Vector3& axis, Radian& radian) const
     {
         // Let (x,y,z) be the unit-length axis and let A be an angle of rotation.
@@ -212,6 +218,7 @@ namespace Piccolo
         }
     }
     //-----------------------------------------------------------------------
+    /// 根据输入设置角度。
     void Matrix3x3::fromAngleAxis(const Vector3& axis, const Radian& radian)
     {
         float cos_v         = Math::cos(radian);

@@ -9,99 +9,127 @@
 namespace Piccolo
 {
     REFLECTION_TYPE(Vector3)
+    /// 表示三维向量，并提供长度、方向和几何运算。
     CLASS(Vector3, Fields)
     {
         REFLECTION_BODY(Vector3);
 
     public:
+        /// 保存X 轴分量。
         float x {0.f};
+        /// 保存Y 轴分量。
         float y {0.f};
+        /// 保存Z 轴分量。
         float z {0.f};
 
     public:
+        /// 构造 Vector3 实例所需的状态。
         Vector3() = default;
+        /// 构造 Vector3 实例所需的状态。
         Vector3(float x_, float y_, float z_) : x {x_}, y {y_}, z {z_} {}
 
+        /// 构造 Vector3 实例所需的状态。
         explicit Vector3(const float coords[3]) : x {coords[0]}, y {coords[1]}, z {coords[2]} {}
 
+        /// 执行该类型定义的运算，并返回运算结果。
         float operator[](size_t i) const
         {
             assert(i < 3);
             return *(&x + i);
         }
 
+        /// 执行该类型定义的运算，并返回运算结果。
         float& operator[](size_t i)
         {
             assert(i < 3);
             return *(&x + i);
         }
         /// Pointer accessor for direct copying
+        /// 返回底层连续数据的首地址，供数学运算或图形接口直接访问。
         float* ptr() { return &x; }
         /// Pointer accessor for direct copying
+        /// 返回底层连续数据的首地址，供数学运算或图形接口直接访问。
         const float* ptr() const { return &x; }
 
+        /// 执行该类型定义的运算，并返回运算结果。
         bool operator==(const Vector3& rhs) const { return (x == rhs.x && y == rhs.y && z == rhs.z); }
 
+        /// 执行该类型定义的运算，并返回运算结果。
         bool operator!=(const Vector3& rhs) const { return x != rhs.x || y != rhs.y || z != rhs.z; }
 
         // arithmetic operations
+        /// 执行该类型定义的运算，并返回运算结果。
         Vector3 operator+(const Vector3& rhs) const { return Vector3(x + rhs.x, y + rhs.y, z + rhs.z); }
 
+        /// 执行该类型定义的运算，并返回运算结果。
         Vector3 operator-(const Vector3& rhs) const { return Vector3(x - rhs.x, y - rhs.y, z - rhs.z); }
 
+        /// 执行该类型定义的运算，并返回运算结果。
         Vector3 operator*(float scalar) const { return Vector3(x * scalar, y * scalar, z * scalar); }
 
+        /// 执行该类型定义的运算，并返回运算结果。
         Vector3 operator*(const Vector3& rhs) const { return Vector3(x * rhs.x, y * rhs.y, z * rhs.z); }
 
+        /// 执行该类型定义的运算，并返回运算结果。
         Vector3 operator/(float scalar) const
         {
             assert(scalar != 0.0);
             return Vector3(x / scalar, y / scalar, z / scalar);
         }
 
+        /// 执行该类型定义的运算，并返回运算结果。
         Vector3 operator/(const Vector3& rhs) const
         {
             assert((rhs.x != 0 && rhs.y != 0 && rhs.z != 0));
             return Vector3(x / rhs.x, y / rhs.y, z / rhs.z);
         }
 
+        /// 执行该类型定义的运算，并返回运算结果。
         const Vector3& operator+() const { return *this; }
 
+        /// 执行该类型定义的运算，并返回运算结果。
         Vector3 operator-() const { return Vector3(-x, -y, -z); }
 
         // overloaded operators to help Vector3
+        /// 执行该类型定义的运算，并返回运算结果。
         friend Vector3 operator*(float scalar, const Vector3& rhs)
         {
             return Vector3(scalar * rhs.x, scalar * rhs.y, scalar * rhs.z);
         }
 
+        /// 执行该类型定义的运算，并返回运算结果。
         friend Vector3 operator/(float scalar, const Vector3& rhs)
         {
             assert(rhs.x != 0 && rhs.y != 0 && rhs.z != 0);
             return Vector3(scalar / rhs.x, scalar / rhs.y, scalar / rhs.z);
         }
 
+        /// 执行该类型定义的运算，并返回运算结果。
         friend Vector3 operator+(const Vector3& lhs, float rhs)
         {
             return Vector3(lhs.x + rhs, lhs.y + rhs, lhs.z + rhs);
         }
 
+        /// 执行该类型定义的运算，并返回运算结果。
         friend Vector3 operator+(float lhs, const Vector3& rhs)
         {
             return Vector3(lhs + rhs.x, lhs + rhs.y, lhs + rhs.z);
         }
 
+        /// 执行该类型定义的运算，并返回运算结果。
         friend Vector3 operator-(const Vector3& lhs, float rhs)
         {
             return Vector3(lhs.x - rhs, lhs.y - rhs, lhs.z - rhs);
         }
 
+        /// 执行该类型定义的运算，并返回运算结果。
         friend Vector3 operator-(float lhs, const Vector3& rhs)
         {
             return Vector3(lhs - rhs.x, lhs - rhs.y, lhs - rhs.z);
         }
 
         // arithmetic updates
+        /// 执行该类型定义的运算，并返回运算结果。
         Vector3& operator+=(const Vector3& rhs)
         {
             x += rhs.x;
@@ -110,6 +138,7 @@ namespace Piccolo
             return *this;
         }
 
+        /// 执行该类型定义的运算，并返回运算结果。
         Vector3& operator+=(float scalar)
         {
             x += scalar;
@@ -118,6 +147,7 @@ namespace Piccolo
             return *this;
         }
 
+        /// 执行该类型定义的运算，并返回运算结果。
         Vector3& operator-=(const Vector3& rhs)
         {
             x -= rhs.x;
@@ -126,6 +156,7 @@ namespace Piccolo
             return *this;
         }
 
+        /// 执行该类型定义的运算，并返回运算结果。
         Vector3& operator-=(float scalar)
         {
             x -= scalar;
@@ -134,6 +165,7 @@ namespace Piccolo
             return *this;
         }
 
+        /// 执行该类型定义的运算，并返回运算结果。
         Vector3& operator*=(float scalar)
         {
             x *= scalar;
@@ -142,6 +174,7 @@ namespace Piccolo
             return *this;
         }
 
+        /// 执行该类型定义的运算，并返回运算结果。
         Vector3& operator*=(const Vector3& rhs)
         {
             x *= rhs.x;
@@ -150,6 +183,7 @@ namespace Piccolo
             return *this;
         }
 
+        /// 执行该类型定义的运算，并返回运算结果。
         Vector3& operator/=(float scalar)
         {
             assert(scalar != 0.0);
@@ -159,6 +193,7 @@ namespace Piccolo
             return *this;
         }
 
+        /// 执行该类型定义的运算，并返回运算结果。
         Vector3& operator/=(const Vector3& rhs)
         {
             assert(rhs.x != 0 && rhs.y != 0 && rhs.z != 0);
@@ -176,6 +211,7 @@ namespace Piccolo
         instead.
         */
 
+        /// 计算并返回向量或四元数的长度。
         float length() const { return std::hypot(x, y, z); }
 
         /** Returns the square of the length(magnitude) of the vector.
@@ -188,6 +224,7 @@ namespace Piccolo
         want to find the longest / shortest vector without incurring
         the square root.
         */
+        /// 计算并返回长度平方，避免不必要的开方运算。
         float squaredLength() const { return x * x + y * y + z * z; }
 
         /** Returns the distance to another vector.
@@ -198,6 +235,7 @@ namespace Piccolo
         instead.
         */
 
+        /// 计算并返回两点之间的距离。
         float distance(const Vector3& rhs) const { return (*this - rhs).length(); }
 
         /** Returns the square of the distance to another vector.
@@ -211,6 +249,7 @@ namespace Piccolo
         without incurring the square root.
         */
 
+        /// 计算并返回两点距离的平方。
         float squaredDistance(const Vector3& rhs) const { return (*this - rhs).squaredLength(); }
 
         /** Calculates the dot (scalar) product of this vector with another.
@@ -228,6 +267,7 @@ namespace Piccolo
         A float representing the dot product value.
         */
 
+        /// 计算并返回两个向量的点积。
         float dotProduct(const Vector3& vec) const { return x * vec.x + y * vec.y + z * vec.z; }
 
         /** Normalizes the vector.
@@ -240,6 +280,7 @@ namespace Piccolo
         @returns The previous length of the vector.
         */
 
+        /// 将当前值归一化为单位长度。
         void normalise()
         {
             float length = std::hypot(x, y, z);
@@ -281,6 +322,7 @@ namespace Piccolo
         (assuming you're using a CRT monitor, of course).
         */
 
+        /// 计算并返回两个向量的叉积。
         Vector3 crossProduct(const Vector3& rhs) const
         {
             return Vector3(y * rhs.z - z * rhs.y, z * rhs.x - x * rhs.z, x * rhs.y - y * rhs.x);
@@ -293,6 +335,7 @@ namespace Piccolo
         value of x, y and z from both vectors. Lowest is taken just
         numerically, not magnitude, so -1 < 0.
         */
+        /// 生成floor 数据。
         void makeFloor(const Vector3& cmp)
         {
             if (cmp.x < x)
@@ -310,6 +353,7 @@ namespace Piccolo
         value of x, y and z from both vectors. Highest is taken just
         numerically, not magnitude, so 1 > -3.
         */
+        /// 生成ceil 数据。
         void makeCeil(const Vector3& cmp)
         {
             if (cmp.x > x)
@@ -325,6 +369,7 @@ namespace Piccolo
         Vectors do not have to be unit-length but must represent directions.
         */
 
+        /// 计算并返回两个向量之间的夹角。
         Radian angleBetween(const Vector3& dest) const
         {
             float len_product = length() * dest.length();
@@ -347,6 +392,7 @@ namespace Piccolo
         ANY axis of rotation is valid.
         */
 
+        /// 返回旋转。
         Quaternion getRotationTo(const Vector3& dest, const Vector3& fallback_axis = Vector3::ZERO) const
         {
             // Based on Stan Melax's article in Game Programming Gems
@@ -397,17 +443,20 @@ namespace Piccolo
         }
 
         /** Returns true if this vector is zero length. */
+        /// 检查向量长度是否接近零。
         bool isZeroLength(void) const
         {
             float sqlen = (x * x) + (y * y) + (z * z);
             return (sqlen < (1e-06 * 1e-06));
         }
 
+        /// 检查zero 数据。
         bool isZero() const { return x == 0.f && y == 0.f && z == 0.f; }
 
         /** As normalise, except that this vector is unaffected and the
         normalised vector is returned as a copy. */
 
+        /// 返回当前值的归一化副本，并保持原值不变。
         Vector3 normalisedCopy(void) const
         {
             Vector3 ret = *this;
@@ -418,6 +467,7 @@ namespace Piccolo
         /** Calculates a reflection vector to the plane with the given normal .
         @remarks NB assumes 'this' is pointing AWAY FROM the plane, invert if it is not.
         */
+        /// 计算向量关于给定法线的反射方向。
         Vector3 reflect(const Vector3& normal) const
         {
             return Vector3(*this - (2 * this->dotProduct(normal) * normal));
@@ -426,28 +476,42 @@ namespace Piccolo
         /** Calculates projection to a plane with the given normal
         @param normal The normal of given plane
         */
+        /// 计算向量在给定方向上的投影。
         Vector3 project(const Vector3& normal) const { return Vector3(*this - (this->dotProduct(normal) * normal)); }
 
+        /// 返回各分量绝对值组成的新向量。
         Vector3 absoluteCopy() const { return Vector3(fabsf(x), fabsf(y), fabsf(z)); }
 
+        /// 按给定比例在线性空间内插值。
         static Vector3 lerp(const Vector3& lhs, const Vector3& rhs, float alpha) { return lhs + alpha * (rhs - lhs); }
 
+        /// 把输入值限制在给定的最小值和最大值之间。
         static Vector3 clamp(const Vector3& v, const Vector3& min, const Vector3& max)
         {
             return Vector3(
                 Math::clamp(v.x, min.x, max.x), Math::clamp(v.y, min.y, max.y), Math::clamp(v.z, min.z, max.z));
         }
 
+        /// 返回各分量中的最大值。
         static float getMaxElement(const Vector3& v) { return Math::getMaxElement(v.x, v.y, v.z); }
+        /// 检查各分量是否包含非数值结果。
         bool         isNaN() const { return Math::isNan(x) || Math::isNan(y) || Math::isNan(z); }
         // special points
+        /// 定义所有分量为零的常量。
         static const Vector3 ZERO;
+        /// 保存当前对象使用的单位值。
         static const Vector3 UNIT_X;
+        /// 保存当前对象使用的单位值。
         static const Vector3 UNIT_Y;
+        /// 保存当前对象使用的单位值。
         static const Vector3 UNIT_Z;
+        /// 保存当前对象使用的单位值。
         static const Vector3 NEGATIVE_UNIT_X;
+        /// 保存当前对象使用的单位值。
         static const Vector3 NEGATIVE_UNIT_Y;
+        /// 保存当前对象使用的单位值。
         static const Vector3 NEGATIVE_UNIT_Z;
+        /// 保存当前对象使用的单位值。
         static const Vector3 UNIT_SCALE;
     };
 } // namespace Piccolo
