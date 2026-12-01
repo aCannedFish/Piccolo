@@ -11,6 +11,7 @@ using namespace Piccolo;
 namespace
 {
     // Old rendering configurations must keep their original appearance.
+    /// 执行 testLegacySettings 对应的处理流程。
     void testLegacySettings()
     {
         GlobalRenderingRes resource;
@@ -19,6 +20,7 @@ namespace
     }
 
     // Settings can be edited freely, then sanitized before recording a draw.
+    /// 执行 testParameterBounds 对应的处理流程。
     void testParameterBounds()
     {
         VignetteSettings settings;
@@ -38,6 +40,7 @@ namespace
         require(settings.m_outer_radius > 2.f, "Reversed radii produce a valid transition");
     }
 
+    /// 执行 testSettingsRoundTrip 对应的处理流程。
     void testSettingsRoundTrip()
     {
         VignetteSettings settings;
@@ -55,6 +58,7 @@ namespace
     }
 } // namespace
 
+/// 执行 main 对应的处理流程。
 int main()
 {
     try

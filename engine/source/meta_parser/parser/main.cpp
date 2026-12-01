@@ -1,6 +1,7 @@
 #include "common/precompiled.h"
 #include "parser/parser.h"
 
+/// 解析当前对象。
 int parse(std::string project_file_name,
           std::string source_include_file_name,
           std::string include_path,
@@ -8,6 +9,7 @@ int parse(std::string project_file_name,
           std::string module_name,
           std::string show_errors);
 
+/// 执行 main 对应的处理流程。
 int main(int argc, char* argv[])
 {
     auto start_time = std::chrono::system_clock::now();
@@ -39,6 +41,7 @@ int main(int argc, char* argv[])
     return 0;
 }
 
+/// 解析当前对象。
 int parse(std::string project_input_file_name,
           std::string source_include_file_name,
           std::string include_path,

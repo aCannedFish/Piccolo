@@ -11,13 +11,17 @@ using namespace Piccolo;
 namespace
 {
     // Register the generated metadata used by the editor's recursive property controls.
+    /// 封装 TestReflection 类型相关的数据和操作。
     struct TestReflection
     {
+        /// 构造 TestReflection 实例所需的状态。
         TestReflection() { Reflection::TypeMetaRegister::metaRegister(); }
 
+        /// 释放 TestReflection 实例所需的状态。
         ~TestReflection() { Reflection::TypeMetaRegister::metaUnregister(); }
     };
 
+    /// 执行 testJumpModes 对应的处理流程。
     void testJumpModes()
     {
         MotorComponentRes resource;
@@ -36,6 +40,7 @@ namespace
         requireNear(MotorComponent::calculateJumpInitialSpeed(resource, 9.8f), 0.f, "Negative height disables takeoff");
     }
 
+    /// 执行 testReflectionAndSerialization 对应的处理流程。
     void testReflectionAndSerialization()
     {
         MotorComponentRes resource;
@@ -63,6 +68,7 @@ namespace
         PICCOLO_REFLECTION_DELETE(resource.m_controller_config);
     }
 
+    /// 执行 testLegacyResource 对应的处理流程。
     void testLegacyResource()
     {
         MotorComponentRes resource;
@@ -73,6 +79,7 @@ namespace
                     std::sqrt(29.4f),
                     "Old jump height is preserved");
     }
+    /// 执行 testEmptyControllerRoundTrip 对应的处理流程。
     void testEmptyControllerRoundTrip()
     {
         MotorComponentRes resource;
@@ -91,6 +98,7 @@ namespace
     }
 } // namespace
 
+/// 执行 main 对应的处理流程。
 int main()
 {
     try

@@ -13,6 +13,7 @@ using namespace Piccolo;
 namespace
 {
     // Run both main-camera paths through effect changes and actual swapchain recreation.
+    /// 执行 runScenarios 对应的处理流程。
     void runScenarios(PiccoloEngine& engine)
     {
         auto&                                     context = g_runtime_global_context;
@@ -52,6 +53,7 @@ namespace
     }
 } // namespace
 
+/// 执行 main 对应的处理流程。
 int main(int argc, char** argv)
 {
     if (argc != 2)

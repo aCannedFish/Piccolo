@@ -16,10 +16,13 @@
 
 namespace Piccolo
 {
+    /// 初始化当前对象。
     void EditorInputManager::initialize() { registerInput(); }
 
+    /// 更新当前对象。
     void EditorInputManager::tick(float delta_time) { processEditorCommand(); }
 
+    /// 注册输入。
     void EditorInputManager::registerInput()
     {
         g_editor_global_context.m_window_system->registerOnResetFunc(std::bind(&EditorInputManager::onReset, this));
@@ -41,6 +44,7 @@ namespace Piccolo
                                                                              std::placeholders::_4));
     }
 
+    /// 更新cursor_on_axis 数据。
     void EditorInputManager::updateCursorOnAxis(Vector2 cursor_uv)
     {
         if (g_editor_global_context.m_scene_manager->getEditorCamera())
@@ -50,6 +54,7 @@ namespace Piccolo
         }
     }
 
+    /// 处理编辑器命令。
     void EditorInputManager::processEditorCommand()
     {
         float           camera_speed  = m_camera_speed;
@@ -89,6 +94,7 @@ namespace Piccolo
         editor_camera->move(camera_relative_pos);
     }
 
+    /// 处理编辑器。
     void EditorInputManager::onKeyInEditorMode(int key, int scancode, int action, int mods)
     {
         if (action == GLFW_PRESS)
@@ -172,6 +178,7 @@ namespace Piccolo
         }
     }
 
+    /// 处理key 数据。
     void EditorInputManager::onKey(int key, int scancode, int action, int mods)
     {
         if (g_is_editor_mode)
@@ -180,11 +187,13 @@ namespace Piccolo
         }
     }
 
+    /// 处理reset 数据。
     void EditorInputManager::onReset()
     {
         // to do
     }
 
+    /// 处理cursor_pos 数据。
     void EditorInputManager::onCursorPos(double xpos, double ypos)
     {
         if (!g_is_editor_mode)
@@ -230,6 +239,7 @@ namespace Piccolo
         m_mouse_y = ypos;
     }
 
+    /// 处理cursor_enter 数据。
     void EditorInputManager::onCursorEnter(int entered)
     {
         if (!entered) // lost focus
@@ -238,6 +248,7 @@ namespace Piccolo
         }
     }
 
+    /// 处理scroll 数据。
     void EditorInputManager::onScroll(double xoffset, double yoffset)
     {
         if (!g_is_editor_mode)
@@ -282,6 +293,7 @@ namespace Piccolo
         }
     }
 
+    /// 处理mouse_button_clicked 数据。
     void EditorInputManager::onMouseButtonClicked(int key, int action)
     {
         if (!g_is_editor_mode)
@@ -307,8 +319,10 @@ namespace Piccolo
         }
     }
 
+    /// 处理窗口。
     void EditorInputManager::onWindowClosed() { g_editor_global_context.m_engine_runtime->shutdownEngine(); }
 
+    /// 检查cursor_in_rect 数据。
     bool EditorInputManager::isCursorInRect(Vector2 pos, Vector2 size) const
     {
         return pos.x <= m_mouse_x && m_mouse_x <= pos.x + size.x && pos.y <= m_mouse_y && m_mouse_y <= pos.y + size.y;

@@ -12,19 +12,23 @@
 
 namespace Piccolo
 {
+    /// 注册组件。
     void registerEdtorTickComponent(std::string component_type_name)
     {
         g_editor_tick_component_types.insert(component_type_name);
     }
 
+    /// 构造 PiccoloEditor 实例所需的状态。
     PiccoloEditor::PiccoloEditor()
     {
         registerEdtorTickComponent("TransformComponent");
         registerEdtorTickComponent("MeshComponent");
     }
 
+    /// 释放 PiccoloEditor 实例所需的状态。
     PiccoloEditor::~PiccoloEditor() {}
 
+    /// 初始化当前对象。
     void PiccoloEditor::initialize(PiccoloEngine* engine_runtime)
     {
         assert(engine_runtime);
@@ -46,8 +50,10 @@ namespace Piccolo
         m_editor_ui->initialize(ui_init_info);
     }
 
+    /// 清理当前对象。
     void PiccoloEditor::clear() { g_editor_global_context.clear(); }
 
+    /// 执行 run 对应的处理流程。
     void PiccoloEditor::run()
     {
         assert(m_engine_runtime);

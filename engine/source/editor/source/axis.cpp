@@ -2,6 +2,7 @@
 
 namespace Piccolo
 {
+    /// 构造 EditorTranslationAxis 实例所需的状态。
     EditorTranslationAxis::EditorTranslationAxis()
     {
         // create translation axis render mesh
@@ -150,6 +151,7 @@ namespace Piccolo
         }
     }
 
+    /// 构造 EditorRotationAxis 实例所需的状态。
     EditorRotationAxis::EditorRotationAxis()
     {
         // create rotation axis render mesh
@@ -299,6 +301,7 @@ namespace Piccolo
         }
     }
 
+    /// 构造 EditorScaleAxis 实例所需的状态。
     EditorScaleAxis::EditorScaleAxis()
     {
         const float radius = 0.031f;

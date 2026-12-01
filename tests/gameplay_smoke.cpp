@@ -25,6 +25,7 @@ namespace
     constexpr float kFrameTime = 1.f / 60.f;
 
     // Exercise production input, motor, collision, animation, and rendering in the default world.
+    /// 执行 runScenario 对应的处理流程。
     void runScenario(PiccoloEngine& engine)
     {
         auto& context = g_runtime_global_context;
@@ -211,6 +212,7 @@ namespace
     }
 } // namespace
 
+/// 执行 main 对应的处理流程。
 int main(int argc, char** argv)
 {
     if (argc != 2)

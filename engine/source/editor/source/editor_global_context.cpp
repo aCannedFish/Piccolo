@@ -10,6 +10,7 @@ namespace Piccolo
 {
     EditorGlobalContext g_editor_global_context;
 
+    /// 初始化当前对象。
     void EditorGlobalContext::initialize(const EditorGlobalContextInitInfo& init_info)
     {
         g_editor_global_context.m_window_system  = init_info.window_system;
@@ -22,6 +23,7 @@ namespace Piccolo
         m_input_manager->initialize();
     }
 
+    /// 清理当前对象。
     void EditorGlobalContext::clear()
     {
         delete (m_scene_manager);

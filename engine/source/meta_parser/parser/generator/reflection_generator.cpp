@@ -10,12 +10,14 @@
 
 namespace Generator
 {
+    /// 构造 ReflectionGenerator 实例所需的状态。
     ReflectionGenerator::ReflectionGenerator(std::string                             source_directory,
                                              std::function<std::string(std::string)> get_include_function) :
         GeneratorInterface(source_directory + "/_generated/reflection", source_directory, get_include_function)
     {
         prepareStatus(m_out_path);
     }
+    /// 准备status 数据。
     void ReflectionGenerator::prepareStatus(std::string path)
     {
         GeneratorInterface::prepareStatus(path);
@@ -24,12 +26,14 @@ namespace Generator
         return;
     }
 
+    /// 处理文件。
     std::string ReflectionGenerator::processFileName(std::string path)
     {
         auto relativeDir = fs::path(path).filename().replace_extension("reflection.gen.h").string();
         return m_out_path + "/" + relativeDir;
     }
 
+    /// 生成当前对象。
     int ReflectionGenerator::generate(std::string path, SchemaMoudle schema)
     {
         static const std::string vector_prefix = "std::vector<";
@@ -116,6 +120,7 @@ namespace Generator
         m_head_file_list.emplace_back(Utils::makeRelativePath(m_root_path, file_path).string());
         return 0;
     }
+    /// 执行 finish 对应的处理流程。
     void ReflectionGenerator::finish()
     {
         Mustache::data mustache_data;
@@ -137,5 +142,6 @@ namespace Generator
         Utils::saveFile(render_string, m_out_path + "/all_reflection.h");
     }
 
+    /// 释放 ReflectionGenerator 实例所需的状态。
     ReflectionGenerator::~ReflectionGenerator() {}
 } // namespace Generator

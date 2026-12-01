@@ -33,15 +33,18 @@ namespace Piccolo
 {
     std::vector<std::pair<std::string, bool>> g_editor_node_state_array;
     int                                       g_node_depth = -1;
+    /// 绘制vec_control 数据。
     void                                      DrawVecControl(const std::string& label,
                                                              Piccolo::Vector3&    values,
                                                              float              resetValue  = 0.0f,
                                                              float              columnWidth = 100.0f);
+    /// 绘制vec_control 数据。
     void                                      DrawVecControl(const std::string& label,
                                                              Piccolo::Quaternion& values,
                                                              float              resetValue  = 0.0f,
                                                              float              columnWidth = 100.0f);
 
+    /// 构造 EditorUI 实例所需的状态。
     EditorUI::EditorUI()
     {
         const auto& asset_folder            = g_runtime_global_context.m_config_manager->getAssetFolder();
@@ -254,6 +257,7 @@ namespace Piccolo
         };
     }
 
+    /// 返回leaf_uinode_parent_label 数据。
     std::string EditorUI::getLeafUINodeParentLabel()
     {
         std::string parent_label;
@@ -265,6 +269,7 @@ namespace Piccolo
         return parent_label;
     }
 
+    /// 执行 showEditorUI 对应的处理流程。
     void EditorUI::showEditorUI()
     {
         showEditorMenu(&m_editor_menu_window_open);
@@ -274,6 +279,7 @@ namespace Piccolo
         showEditorDetailWindow(&m_detail_window_open);
     }
 
+    /// 执行 showEditorMenu 对应的处理流程。
     void EditorUI::showEditorMenu(bool* p_open)
     {
         ImGuiDockNodeFlags dock_flags   = ImGuiDockNodeFlags_DockSpace;
@@ -390,6 +396,7 @@ namespace Piccolo
         ImGui::End();
     }
 
+    /// 执行 showEditorWorldObjectsWindow 对应的处理流程。
     void EditorUI::showEditorWorldObjectsWindow(bool* p_open)
     {
         ImGuiWindowFlags window_flags = ImGuiWindowFlags_None;
@@ -436,6 +443,7 @@ namespace Piccolo
         ImGui::End();
     }
 
+    /// 创建界面。
     void EditorUI::createClassUI(Reflection::ReflectionInstance& instance)
     {
         Reflection::ReflectionInstance* reflection_instance;
@@ -450,6 +458,7 @@ namespace Piccolo
             delete[] reflection_instance;
     }
 
+    /// 创建节点界面。
     void EditorUI::createLeafNodeUI(Reflection::ReflectionInstance& instance)
     {
         Reflection::FieldAccessor* fields;
@@ -526,6 +535,7 @@ namespace Piccolo
         delete[] fields;
     }
 
+    /// 执行 showEditorDetailWindow 对应的处理流程。
     void EditorUI::showEditorDetailWindow(bool* p_open)
     {
         ImGuiWindowFlags window_flags = ImGuiWindowFlags_None;
@@ -571,6 +581,7 @@ namespace Piccolo
         ImGui::End();
     }
 
+    /// 执行 showEditorFileContentWindow 对应的处理流程。
     void EditorUI::showEditorFileContentWindow(bool* p_open)
     {
         ImGuiWindowFlags window_flags = ImGuiWindowFlags_None;
@@ -614,6 +625,7 @@ namespace Piccolo
         ImGui::End();
     }
 
+    /// 执行 showEditorGameWindow 对应的处理流程。
     void EditorUI::showEditorGameWindow(bool* p_open)
     {
         ImGuiIO&         io           = ImGui::GetIO();
@@ -766,6 +778,7 @@ namespace Piccolo
         ImGui::End();
     }
 
+    /// 绘制axis_toggle_button 数据。
     void EditorUI::drawAxisToggleButton(const char* string_id, bool check_state, int axis_mode)
     {
         if (check_state)
@@ -791,6 +804,7 @@ namespace Piccolo
         }
     }
 
+    /// 构建编辑器文件。
     void EditorUI::buildEditorFileAssetsUITree(EditorFileNode* node)
     {
         ImGui::TableNextRow();
@@ -824,6 +838,7 @@ namespace Piccolo
         }
     }
 
+    /// 处理文件。
     void EditorUI::onFileContentItemClicked(EditorFileNode* node)
     {
         if (node->m_file_type != "object")
@@ -848,6 +863,7 @@ namespace Piccolo
         }
     }
 
+    /// 执行 windowContentScaleUpdate 对应的处理流程。
     inline void windowContentScaleUpdate(float scale)
     {
 #if defined(__GNUC__) && defined(__MACH__)
@@ -857,11 +873,13 @@ namespace Piccolo
         // TOOD: Reload fonts if DPI scale is larger than previous font loading DPI scale
     }
 
+    /// 执行 windowContentScaleCallback 对应的处理流程。
     inline void windowContentScaleCallback(GLFWwindow* window, float x_scale, float y_scale)
     {
         windowContentScaleUpdate(fmaxf(x_scale, y_scale));
     }
 
+    /// 初始化当前对象。
     void EditorUI::initialize(WindowUIInitInfo init_info)
     {
         std::shared_ptr<ConfigManager> config_manager = g_runtime_global_context.m_config_manager;
@@ -913,6 +931,7 @@ namespace Piccolo
         init_info.render_system->initializeUIRenderBackend(this);
     }
 
+    /// 设置uicolor_style 数据。
     void EditorUI::setUIColorStyle()
     {
         ImGuiStyle* style  = &ImGui::GetStyle();
@@ -975,8 +994,10 @@ namespace Piccolo
         colors[ImGuiCol_ModalWindowDimBg]      = ImVec4(0.80f, 0.80f, 0.80f, 0.35f);
     }
 
+    /// 执行 preRender 对应的处理流程。
     void EditorUI::preRender() { showEditorUI(); }
 
+    /// 绘制vec_control 数据。
     void DrawVecControl(const std::string& label, Piccolo::Vector3& values, float resetValue, float columnWidth)
     {
         ImGui::PushID(label.c_str());
@@ -1033,6 +1054,7 @@ namespace Piccolo
         ImGui::PopID();
     }
 
+    /// 绘制vec_control 数据。
     void DrawVecControl(const std::string& label, Piccolo::Quaternion& values, float resetValue, float columnWidth)
     {
         ImGui::PushID(label.c_str());

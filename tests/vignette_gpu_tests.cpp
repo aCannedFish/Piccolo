@@ -16,9 +16,11 @@ namespace
 {
     // Render the production pass against a known color, then read its GPU output.
     // The earlier subpasses preserve that color at the index used by MainCameraPass.
+    /// 封装 OffscreenVignette 类型相关的数据和操作。
     class OffscreenVignette
     {
     public:
+        /// 构造 OffscreenVignette 实例所需的状态。
         explicit OffscreenVignette(std::shared_ptr<VulkanRHI> rhi) : m_rhi(std::move(rhi))
         {
             createRenderPass();
@@ -33,6 +35,7 @@ namespace
             m_pass.initialize(&init);
         }
 
+        /// 释放 OffscreenVignette 实例所需的状态。
         ~OffscreenVignette()
         {
             m_rhi->queueWaitIdle(m_rhi->getGraphicsQueue());
@@ -53,6 +56,7 @@ namespace
             delete static_cast<VulkanRenderPass*>(m_render_pass);
         }
 
+        /// 重新创建当前对象。
         void recreate(uint32_t width, uint32_t height)
         {
             m_rhi->queueWaitIdle(m_rhi->getGraphicsQueue());
@@ -61,6 +65,7 @@ namespace
             m_pass.updateAfterFramebufferRecreate(m_views[0]);
         }
 
+        /// 执行 render 对应的处理流程。
         std::vector<uint8_t> render(const VignetteSettings& settings, const RHIViewport& viewport)
         {
             m_pass.setSettings(settings);
@@ -124,6 +129,7 @@ namespace
         }
 
     private:
+        /// 创建渲染渲染 Pass。
         void createRenderPass()
         {
             RHIAttachmentDescription attachments[2] {};
@@ -187,6 +193,7 @@ namespace
             require(m_rhi->createRenderPass(&info, m_render_pass), "Offscreen render pass is created");
         }
 
+        /// 创建images 数据。
         void createImages(uint32_t width, uint32_t height)
         {
             m_width  = width;
@@ -229,6 +236,7 @@ namespace
                                 m_readback_memory);
         }
 
+        /// 销毁images 数据。
         void destroyImages()
         {
             m_rhi->destroyFramebuffer(m_framebuffer);
@@ -245,19 +253,31 @@ namespace
             m_rhi->freeMemory(m_readback_memory);
         }
 
+        /// 引用当前流程使用的m_rhi 数据。
         std::shared_ptr<VulkanRHI>      m_rhi;
+        /// 保存当前对象使用的渲染 Pass。
         VignettePass                    m_pass;
+        /// 引用当前流程使用的渲染渲染 Pass。
         RHIRenderPass*                  m_render_pass {nullptr};
+        /// 引用当前流程使用的帧缓冲。
         RHIFramebuffer*                 m_framebuffer {nullptr};
+        /// 引用当前流程使用的m_images 数据。
         std::array<RHIImage*, 2>        m_images {};
+        /// 引用当前流程使用的m_views 数据。
         std::array<RHIImageView*, 2>    m_views {};
+        /// 引用当前流程使用的内存。
         std::array<RHIDeviceMemory*, 2> m_memory {};
+        /// 引用当前流程使用的m_readback 数据。
         RHIBuffer*                      m_readback {nullptr};
+        /// 引用当前流程使用的内存。
         RHIDeviceMemory*                m_readback_memory {nullptr};
+        /// 保存当前对象使用的m_width 数据。
         uint32_t                        m_width {0};
+        /// 保存当前对象使用的m_height 数据。
         uint32_t                        m_height {0};
     };
 
+    /// 执行 verifyViewport 对应的处理流程。
     void verifyViewport(OffscreenVignette& fixture, uint32_t image_width, const RHIViewport& viewport)
     {
         VignetteSettings settings;
@@ -297,6 +317,7 @@ namespace
     }
 } // namespace
 
+/// 执行 main 对应的处理流程。
 int main()
 {
     try

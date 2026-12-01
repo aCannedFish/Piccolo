@@ -4,6 +4,7 @@
 
 namespace Generator
 {
+    /// 构造 SerializerGenerator 实例所需的状态。
     SerializerGenerator::SerializerGenerator(std::string                             source_directory,
                                              std::function<std::string(std::string)> get_include_function) :
         GeneratorInterface(source_directory + "/_generated/serializer", source_directory, get_include_function)
@@ -11,6 +12,7 @@ namespace Generator
         prepareStatus(m_out_path);
     }
 
+    /// 准备status 数据。
     void SerializerGenerator::prepareStatus(std::string path)
     {
         GeneratorInterface::prepareStatus(path);
@@ -20,11 +22,13 @@ namespace Generator
         return;
     }
 
+    /// 处理文件。
     std::string SerializerGenerator::processFileName(std::string path)
     {
         auto relativeDir = fs::path(path).filename().replace_extension("serializer.gen.h").string();
         return m_out_path + "/" + relativeDir;
     }
+    /// 生成当前对象。
     int SerializerGenerator::generate(std::string path, SchemaMoudle schema)
     {
         std::string file_path = processFileName(path);
@@ -92,6 +96,7 @@ namespace Generator
         return 0;
     }
 
+    /// 执行 finish 对应的处理流程。
     void SerializerGenerator::finish()
     {
         Mustache::data mustache_data;
@@ -104,5 +109,6 @@ namespace Generator
         Utils::saveFile(render_string, m_out_path + "/all_serializer.ipp");
     }
 
+    /// 释放 SerializerGenerator 实例所需的状态。
     SerializerGenerator::~SerializerGenerator() {}
 } // namespace Generator

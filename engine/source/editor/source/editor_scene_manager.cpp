@@ -17,8 +17,10 @@
 
 namespace Piccolo
 {
+    /// 初始化当前对象。
     void EditorSceneManager::initialize() {}
 
+    /// 更新当前对象。
     void EditorSceneManager::tick(float delta_time)
     {
         std::shared_ptr<GObject> selected_gobject = getSelectedGObject().lock();
@@ -32,6 +34,7 @@ namespace Piccolo
         }
     }
 
+    /// 执行 intersectPlaneRay 对应的处理流程。
     float intersectPlaneRay(Vector3 normal, float d, Vector3 origin, Vector3 dir)
     {
         float deno = normal.dotProduct(dir);
@@ -43,6 +46,7 @@ namespace Piccolo
         return -(normal.dotProduct(origin) + d) / deno;
     }
 
+    /// 更新cursor_on_axis 数据。
     size_t EditorSceneManager::updateCursorOnAxis(Vector2 cursor_uv, Vector2 game_engine_window_size)
     {
 
@@ -186,6 +190,7 @@ namespace Piccolo
         return m_selected_axis;
     }
 
+    /// 返回网格类型。
     RenderEntity* EditorSceneManager::getAxisMeshByType(EditorAxisMode axis_mode)
     {
         RenderEntity* axis_mesh = nullptr;
@@ -206,6 +211,7 @@ namespace Piccolo
         return axis_mesh;
     }
 
+    /// 绘制渲染实体。
     void EditorSceneManager::drawSelectedEntityAxis()
     {
         std::shared_ptr<GObject> selected_object = getSelectedGObject().lock();
@@ -239,6 +245,7 @@ namespace Piccolo
         }
     }
 
+    /// 返回selected_gobject 数据。
     std::weak_ptr<GObject> EditorSceneManager::getSelectedGObject() const
     {
         std::weak_ptr<GObject> selected_object;
@@ -253,6 +260,7 @@ namespace Piccolo
         return selected_object;
     }
 
+    /// 处理gobject_selected 数据。
     void EditorSceneManager::onGObjectSelected(GObjectID selected_gobject_id)
     {
         if (selected_gobject_id == m_selected_gobject_id)
@@ -279,6 +287,7 @@ namespace Piccolo
         }
     }
 
+    /// 处理delete_selected_gobject 数据。
     void EditorSceneManager::onDeleteSelectedGObject()
     {
         // delete selected entity
@@ -298,6 +307,7 @@ namespace Piccolo
         onGObjectSelected(k_invalid_gobject_id);
     }
 
+    /// 移动渲染实体。
     void EditorSceneManager::moveEntity(float     new_mouse_pos_x,
                                         float     new_mouse_pos_y,
                                         float     last_mouse_pos_x,
@@ -536,6 +546,7 @@ namespace Piccolo
         setSelectedObjectMatrix(new_model_matrix);
     }
 
+    /// 上传资源。
     void EditorSceneManager::uploadAxisResource()
     {
         auto& instance_id_allocator   = g_editor_global_context.m_render_system->getGOInstanceIdAllocator();
@@ -571,6 +582,7 @@ namespace Piccolo
             {m_translation_axis.m_mesh_data, m_rotation_axis.m_mesh_data, m_scale_aixs.m_mesh_data});
     }
 
+    /// 返回网格。
     size_t EditorSceneManager::getGuidOfPickedMesh(const Vector2& picked_uv) const
     {
         return g_editor_global_context.m_render_system->getGuidOfPickedMesh(picked_uv);

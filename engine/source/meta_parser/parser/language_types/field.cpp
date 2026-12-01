@@ -3,6 +3,7 @@
 #include "class.h"
 #include "field.h"
 
+/// 构造 Field 实例所需的状态。
 Field::Field(const Cursor& cursor, const Namespace& current_namespace, Class* parent) :
     TypeInfo(cursor, current_namespace), m_is_const(cursor.getType().IsConst()), m_parent(parent),
     m_name(cursor.getSpelling()), m_display_name(Utils::getNameWithoutFirstM(m_name)),
@@ -15,8 +16,10 @@ Field::Field(const Cursor& cursor, const Namespace& current_namespace, Class* pa
     m_default       = ret_string;
 }
 
+/// 执行 shouldCompile 对应的处理流程。
 bool Field::shouldCompile(void) const { return isAccessible(); }
 
+/// 检查accessible 数据。
 bool Field::isAccessible(void) const
 {
     return ((m_parent->m_meta_data.getFlag(NativeProperty::Fields) ||

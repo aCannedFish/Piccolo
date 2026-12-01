@@ -6,6 +6,7 @@ static int parse_flag = 0;
 namespace Utils
 {
 
+    /// 转换字符串。
     void toString(const CXString& str, std::string& output)
     {
         auto cstr = clang_getCString(str);
@@ -15,14 +16,17 @@ namespace Utils
         clang_disposeString(str);
     }
 
+    /// 返回qualified_name 数据。
     std::string getQualifiedName(const CursorType& type) { return type.GetDisplayName(); }
 
+    /// 返回类型。
     std::string getTypeNameWithoutNamespace(const CursorType& type)
     {
         std::string&& type_name = type.GetDisplayName();
         return type_name;
     }
 
+    /// 返回qualified_name 数据。
     std::string getQualifiedName(const std::string& display_name, const Namespace& current_namespace)
     {
         std::string name = "";
@@ -36,11 +40,13 @@ namespace Utils
         return name;
     }
 
+    /// 返回qualified_name 数据。
     std::string getQualifiedName(const Cursor& cursor, const Namespace& current_namespace)
     {
         return getQualifiedName(cursor.getSpelling(), current_namespace);
     }
 
+    /// 执行 formatQualifiedName 对应的处理流程。
     std::string formatQualifiedName(std::string& source_string)
     {
         Utils::replace(source_string, '<', 'L');
@@ -56,6 +62,7 @@ namespace Utils
     /// <param name="from"></param>
     /// <param name="to"></param>
     /// <returns></returns>
+    /// 生成relative_path 数据。
     fs::path makeRelativePath(const fs::path& from, const fs::path& to)
     {
         // Start at the root path and while they are the same then do nothing then when they first
@@ -99,6 +106,7 @@ namespace Utils
         return final_path;
     }
 
+    /// 执行 fatalError 对应的处理流程。
     void fatalError(const std::string& error)
     {
         std::cerr << "Error: " << error << std::endl;
@@ -106,6 +114,7 @@ namespace Utils
         exit(EXIT_FAILURE);
     }
 
+    /// 执行 split 对应的处理流程。
     std::vector<std::string> split(std::string input, std::string pat)
     {
         std::vector<std::string> ret_list;
@@ -127,6 +136,7 @@ namespace Utils
         return ret_list;
     }
 
+    /// 返回文件。
     std::string getFileName(std::string path)
     {
         if (path.size() < 1)
@@ -141,6 +151,7 @@ namespace Utils
         return result[result.size() - 1];
     }
 
+    /// 返回name_without_first_m 数据。
     std::string getNameWithoutFirstM(std::string& name)
     {
         std::string result = name;
@@ -151,6 +162,7 @@ namespace Utils
         return result;
     }
 
+    /// 返回name_without_container 数据。
     std::string getNameWithoutContainer(std::string name)
     {
 
@@ -166,6 +178,7 @@ namespace Utils
         }
     }
 
+    /// 返回字符串。
     std::string getStringWithoutQuot(std::string input)
     {
         size_t left  = input.find_first_of('\"') + 1;
@@ -180,6 +193,7 @@ namespace Utils
         }
     }
 
+    /// 执行 trim 对应的处理流程。
     std::string trim(const std::string& context)
     {
 
@@ -191,6 +205,7 @@ namespace Utils
         return ret_string;
     }
 
+    /// 执行 replace 对应的处理流程。
     std::string replace(std::string& source_string, std::string sub_string, const std::string new_string)
     {
         std::string::size_type pos = 0;
@@ -201,18 +216,21 @@ namespace Utils
         return source_string;
     }
 
+    /// 执行 replace 对应的处理流程。
     std::string replace(std::string& source_string, char taget_char, const char new_char)
     {
         std::replace(source_string.begin(), source_string.end(), taget_char, new_char);
         return source_string;
     }
 
+    /// 转换upper 数据。
     std::string toUpper(std::string& source_string)
     {
         transform(source_string.begin(), source_string.end(), source_string.begin(), ::toupper);
         return source_string;
     }
 
+    /// 执行 join 对应的处理流程。
     std::string join(std::vector<std::string> context_list, std::string separator)
     {
         std::string ret_string;
@@ -229,6 +247,7 @@ namespace Utils
         return ret_string;
     }
 
+    /// 执行 trim 对应的处理流程。
     std::string trim(std::string& source_string, const std::string trim_chars)
     {
         size_t left_pos = source_string.find_first_not_of(trim_chars);
@@ -244,6 +263,7 @@ namespace Utils
         return source_string;
     }
 
+    /// 加载文件。
     std::string loadFile(std::string path)
     {
         std::ifstream      iFile(path);
@@ -263,6 +283,7 @@ namespace Utils
         return template_stream.str();
     }
 
+    /// 保存文件。
     void saveFile(const std::string& outpu_string, const std::string& output_file)
     {
         fs::path out_path(output_file);
@@ -279,6 +300,7 @@ namespace Utils
         return;
     }
 
+    /// 执行 replaceAll 对应的处理流程。
     void replaceAll(std::string& resource_str, std::string sub_str, std::string new_str)
     {
         std::string::size_type pos = 0;
@@ -289,6 +311,7 @@ namespace Utils
         return;
     }
 
+    /// 执行 formatPathString 对应的处理流程。
     unsigned long formatPathString(const std::string& path_string, std::string& out_string)
     {
         unsigned int ulRet             = 0;
@@ -322,6 +345,7 @@ namespace Utils
         out_string.append(out_sub_string[out_sub_string.size() - 1]);
         return 0;
     }
+    /// 执行 convertNameToUpperCamelCase 对应的处理流程。
     std::string convertNameToUpperCamelCase(const std::string& name, std::string pat)
     {
         std::string ret_string;

@@ -12,6 +12,7 @@ namespace Piccolo
 {
     /// helper function: split the input string with separator, and filter the substring
     std::vector<std::string>
+    /// 执行 splitString 对应的处理流程。
     splitString(std::string input_string, const std::string& separator, const std::string& filter_string = "")
     {
         std::vector<std::string> output_string;
@@ -43,6 +44,7 @@ namespace Piccolo
         return output_string;
     }
 
+    /// 构建随机数引擎文件。
     void EditorFileService::buildEngineFileTree()
     {
         std::string                              asset_folder = g_runtime_global_context.m_config_manager->getAssetFolder().generic_string();
@@ -112,6 +114,7 @@ namespace Piccolo
         }
     }
 
+    /// 检查文件数组。
     bool EditorFileService::checkFileArray(EditorFileNode* file_node)
     {
         int editor_node_count = m_file_node_array.size();
@@ -126,6 +129,7 @@ namespace Piccolo
         return false;
     }
 
+    /// 返回节点。
     EditorFileNode* EditorFileService::getParentNodePtr(EditorFileNode* file_node)
     {
         int editor_node_count = m_file_node_array.size();

@@ -574,3 +574,11 @@ macOS Debug 和 Release 编辑器均已重新构建。两个配置的 4 个 CTes
 渲染实现重点补充了 RenderSystem 的交换数据消费流程、RenderPipeline 的 Pass 连接顺序、MainCameraPass 的附件与 subpass 依赖，以及 VulkanRHI 的图像获取、命令提交和交换链重建。后处理 Pass 的注释说明输入附件、输出附件、描述符更新和 push constant 布局。阅读主渲染流程可从 `RenderSystem::tick()` 进入 `RenderPipeline::deferredRender()`，再按 `MainCameraPass::draw()` 的 subpass 顺序查看各 Pass。
 
 覆盖检查未发现脚本可识别的未注释类型、直接成员或函数。macOS Debug 编辑器构建成功，4 个 CTest 目标通过。注释修改没有改变 shader、管线配置或运行逻辑。
+
+## 25 编辑器与工具链注释
+
+本步骤覆盖 Editor、MetaParser 和根目录测试代码，共 54 个第一方 C++ 文件。编辑器注释说明 GLFW 输入如何进入相机、拾取和坐标轴操作，EditorUI 如何通过反射递归展开组件字段，以及文件树和停靠窗口的更新流程。
+
+MetaParser 注释说明 libclang 索引、翻译单元、Cursor 封装、类与字段元数据、Mustache 渲染数据和生成器输出路径。阅读代码生成流程可从 `MetaParser::parse()` 进入 `buildClassAST()`，再查看 ReflectionGenerator 与 SerializerGenerator 如何使用模板。测试代码的函数注释说明各用例覆盖的运行模块。
+
+覆盖检查未发现脚本可识别的未注释类型、直接成员或函数。PiccoloParser、macOS Debug 编辑器和 4 个 CTest 目标构建及运行通过。

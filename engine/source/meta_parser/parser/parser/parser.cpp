@@ -31,14 +31,17 @@
         } \
     }
 
+/// 准备当前对象。
 void MetaParser::prepare(void) {}
 
+/// 返回文件。
 std::string MetaParser::getIncludeFile(std::string name)
 {
     auto iter = m_type_table.find(name);
     return iter == m_type_table.end() ? std::string() : iter->second;
 }
 
+/// 构造 MetaParser 实例所需的状态。
 MetaParser::MetaParser(const std::string project_input_file,
                        const std::string include_file_path,
                        const std::string include_path,
@@ -57,6 +60,7 @@ MetaParser::MetaParser(const std::string project_input_file,
         m_work_paths[0], std::bind(&MetaParser::getIncludeFile, this, std::placeholders::_1)));
 }
 
+/// 释放 MetaParser 实例所需的状态。
 MetaParser::~MetaParser(void)
 {
     for (auto item : m_generators)
@@ -72,6 +76,7 @@ MetaParser::~MetaParser(void)
         clang_disposeIndex(m_index);
 }
 
+/// 执行 finish 对应的处理流程。
 void MetaParser::finish(void)
 {
     for (auto generator_iter : m_generators)
@@ -80,6 +85,7 @@ void MetaParser::finish(void)
     }
 }
 
+/// 解析project 数据。
 bool MetaParser::parseProject()
 {
     bool result = true;
@@ -138,6 +144,7 @@ bool MetaParser::parseProject()
     return result;
 }
 
+/// 解析当前对象。
 int MetaParser::parse(void)
 {
     bool parse_include_ = parseProject();
@@ -186,6 +193,7 @@ int MetaParser::parse(void)
     return 0;
 }
 
+/// 生成files 数据。
 void MetaParser::generateFiles(void)
 {
     std::cerr << "Start generate runtime schemas(" << m_schema_modules.size() << ")..." << std::endl;
@@ -200,6 +208,7 @@ void MetaParser::generateFiles(void)
     finish();
 }
 
+/// 构建class_ast 数据。
 void MetaParser::buildClassAST(const Cursor& cursor, Namespace& current_namespace)
 {
     for (auto& child : cursor.getChildren())

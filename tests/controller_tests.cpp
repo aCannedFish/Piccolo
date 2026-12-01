@@ -12,13 +12,16 @@ using namespace Piccolo;
 namespace
 {
     // Release the async logger before spdlog's process-wide thread pool is destroyed.
+    /// 封装 TestLog 类型相关的数据和操作。
     struct TestLog
     {
+        /// 构造 TestLog 实例所需的状态。
         TestLog()
         {
             g_runtime_global_context.m_logger_system = std::make_shared<LogSystem>();
         }
 
+        /// 释放 TestLog 实例所需的状态。
         ~TestLog()
         {
             g_runtime_global_context.m_logger_system.reset();
@@ -26,6 +29,7 @@ namespace
     };
 
     // Use real Jolt bodies to exercise query normals, distances, and contact response together.
+    /// 添加box 数据。
     void addBox(PhysicsScene& scene, const Vector3& position, const Vector3& half_extents)
     {
         RigidBodyComponentRes resource;
@@ -41,6 +45,7 @@ namespace
         require(body != s_invalid_rigidbody_id, "Fixture body was created");
     }
 
+    /// 执行 testPlatformLanding 对应的处理流程。
     void testPlatformLanding(PhysicsScene& scene)
     {
         CharacterController controller {Capsule()};
@@ -52,6 +57,7 @@ namespace
         require(!controller.isGrounded(), "Jump clears grounded state");
     }
 
+    /// 执行 testWallAndSliding 对应的处理流程。
     void testWallAndSliding(PhysicsScene& scene)
     {
         CharacterController controller {Capsule()};
@@ -62,6 +68,7 @@ namespace
         requireNear(slide.y, 2.f, "Slide retains tangential movement", 0.02f);
     }
 
+    /// 执行 testFallingAlongWall 对应的处理流程。
     void testFallingAlongWall(PhysicsScene& scene)
     {
         CharacterController controller {Capsule()};
@@ -70,6 +77,7 @@ namespace
         require(!controller.isGrounded(), "Wall cannot count as ground");
     }
 
+    /// 执行 testLeavingPlatform 对应的处理流程。
     void testLeavingPlatform(PhysicsScene& scene)
     {
         CharacterController controller {Capsule()};
@@ -78,6 +86,7 @@ namespace
         require(!controller.isGrounded(), "Ground probe uses the final horizontal position");
     }
 
+    /// 执行 testCeiling 对应的处理流程。
     void testCeiling(PhysicsScene& scene)
     {
         CharacterController controller {Capsule()};
@@ -88,6 +97,7 @@ namespace
     }
 
     // Same compound boxes, spacing and capsule as the default level's Stairs and Player.
+    /// 执行 testStaircase 对应的处理流程。
     void testStaircase(PhysicsScene& scene)
     {
         RigidBodyComponentRes stairs {};
@@ -138,6 +148,7 @@ namespace
         }
     }
 
+    /// 执行 testStepLimits 对应的处理流程。
     void testStepLimits(PhysicsScene& scene)
     {
         addBox(scene, Vector3(-7.f, -4.f, 0.25f), Vector3(0.6f, 0.6f, 0.25f));
@@ -162,6 +173,7 @@ namespace
         require(!controller.isGrounded() && ledge.z > 0.49f, "A large drop starts a real fall");
     }
 
+    /// 执行 testSweepContract 对应的处理流程。
     void testSweepContract(PhysicsScene& scene)
     {
         RigidBodyShape shape;
@@ -181,6 +193,7 @@ namespace
     }
 } // namespace
 
+/// 执行 main 对应的处理流程。
 int main()
 {
     try

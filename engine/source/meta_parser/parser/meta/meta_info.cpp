@@ -4,6 +4,7 @@
 
 #include "meta_info.h"
 
+/// 构造 MetaInfo 实例所需的状态。
 MetaInfo::MetaInfo(const Cursor& cursor)
 {
     for (auto& child : cursor.getChildren())
@@ -17,6 +18,7 @@ MetaInfo::MetaInfo(const Cursor& cursor)
     }
 }
 
+/// 返回property 数据。
 std::string MetaInfo::getProperty(const std::string& key) const
 {
     auto search = m_properties.find(key);
@@ -25,8 +27,10 @@ std::string MetaInfo::getProperty(const std::string& key) const
     return search == m_properties.end() ? "" : search->second;
 }
 
+/// 返回flag 数据。
 bool MetaInfo::getFlag(const std::string& key) const { return m_properties.find(key) != m_properties.end(); }
 
+/// 提取properties 数据。
 std::vector<MetaInfo::Property> MetaInfo::extractProperties(const Cursor& cursor) const
 {
     std::vector<Property> ret_list;

@@ -2,8 +2,10 @@
 
 #include "class.h"
 
+/// 构造 BaseClass 实例所需的状态。
 BaseClass::BaseClass(const Cursor& cursor) : name(Utils::getTypeNameWithoutNamespace(cursor.getType())) {}
 
+/// 构造 Class 实例所需的状态。
 Class::Class(const Cursor& cursor, const Namespace& current_namespace) :
     TypeInfo(cursor, current_namespace), m_name(cursor.getDisplayName()),
     m_qualified_name(Utils::getTypeNameWithoutNamespace(cursor.getType())),
@@ -35,20 +37,25 @@ Class::Class(const Cursor& cursor, const Namespace& current_namespace) :
     }
 }
 
+/// 执行 shouldCompile 对应的处理流程。
 bool Class::shouldCompile(void) const { return shouldCompileFields()|| shouldCompileMethods(); }
 
+/// 执行 shouldCompileFields 对应的处理流程。
 bool Class::shouldCompileFields(void) const
 {
     return m_meta_data.getFlag(NativeProperty::All) || m_meta_data.getFlag(NativeProperty::Fields) ||
            m_meta_data.getFlag(NativeProperty::WhiteListFields);
 }
 
+/// 执行 shouldCompileMethods 对应的处理流程。
 bool Class::shouldCompileMethods(void) const{
     
     return m_meta_data.getFlag(NativeProperty::All) || m_meta_data.getFlag(NativeProperty::Methods) ||
            m_meta_data.getFlag(NativeProperty::WhiteListMethods);
 }
 
+/// 返回class_name 数据。
 std::string Class::getClassName(void) { return m_name; }
 
+/// 检查accessible 数据。
 bool Class::isAccessible(void) const { return m_enabled; }
