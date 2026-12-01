@@ -5,27 +5,33 @@
 
 namespace Piccolo
 {
+    /// 初始化当前对象。
     void DebugDrawAllocator::initialize(DebugDrawFont* font)
     { 
         m_rhi = g_runtime_global_context.m_render_system->getRHI();
         m_font = font;
         setupDescriptorSet(); 
     }
+    /// 执行 destory 对应的处理流程。
     void DebugDrawAllocator::destory()
     {
         clear();
         unloadMeshBuffer();
     }
 
+    /// 更新当前对象。
     void DebugDrawAllocator::tick()
     {
         flushPendingDelete();
         m_current_frame = (m_current_frame + 1) % k_deferred_delete_resource_frame_count;
     }
 
+    /// 返回顶点缓冲区。
     RHIBuffer* DebugDrawAllocator::getVertexBuffer(){return m_vertex_resource.buffer;}
+    /// 返回描述符。
     RHIDescriptorSet* &DebugDrawAllocator::getDescriptorSet() { return m_descriptor.descriptor_set[m_rhi->getCurrentFrameIndex()]; }
 
+    /// 执行 cacheVertexs 对应的处理流程。
     size_t DebugDrawAllocator::cacheVertexs(const std::vector<DebugDrawVertex>& vertexs)
     {
         size_t offset = m_vertex_cache.size();
@@ -36,10 +42,12 @@ namespace Piccolo
         }
         return offset;
     }
+    /// 执行 cacheUniformObject 对应的处理流程。
     void DebugDrawAllocator::cacheUniformObject(Matrix4x4 proj_view_matrix)
     {
         m_uniform_buffer_object.proj_view_matrix = proj_view_matrix;
     }
+    /// 执行 cacheUniformDynamicObject 对应的处理流程。
     size_t DebugDrawAllocator::cacheUniformDynamicObject(const std::vector<std::pair<Matrix4x4, Vector4> >& model_colors)
     {
         size_t offset = m_uniform_buffer_dynamic_object_cache.size();
@@ -52,15 +60,18 @@ namespace Piccolo
         return offset;
     }
 
+    /// 返回顶点。
     size_t DebugDrawAllocator::getVertexCacheOffset() const
     {
         return m_vertex_cache.size();
     }
+    /// 返回uniform_dynamic_cache_offset 数据。
     size_t DebugDrawAllocator::getUniformDynamicCacheOffset() const
     {
         return m_uniform_buffer_dynamic_object_cache.size();
     }
 
+    /// 执行 allocator 对应的处理流程。
     void DebugDrawAllocator::allocator()
     {
 
@@ -116,6 +127,7 @@ namespace Piccolo
         updateDescriptorSet();
     }
 
+    /// 清理当前对象。
     void DebugDrawAllocator::clear()
     {
         clearBuffer();
@@ -124,6 +136,7 @@ namespace Piccolo
         m_uniform_buffer_dynamic_object_cache.clear();
     }
 
+    /// 清理缓冲区。
     void DebugDrawAllocator::clearBuffer()
     {
         if (m_vertex_resource.buffer)
@@ -146,6 +159,7 @@ namespace Piccolo
         }
     }
 
+    /// 执行 flushPendingDelete 对应的处理流程。
     void DebugDrawAllocator::flushPendingDelete()
     {
         uint32_t current_frame_to_delete = (m_current_frame + 1) % k_deferred_delete_resource_frame_count;
@@ -159,6 +173,7 @@ namespace Piccolo
         }
     }
 
+    /// 配置描述符。
     void DebugDrawAllocator::setupDescriptorSet()
     {
         RHIDescriptorSetLayoutBinding uboLayoutBinding[3];
@@ -210,6 +225,7 @@ namespace Piccolo
     }
 
     //prepare at the start tick
+    /// 准备描述符。
     void DebugDrawAllocator::prepareDescriptorSet()
     {
         RHIDescriptorImageInfo image_info[1];
@@ -236,6 +252,7 @@ namespace Piccolo
     }
 
     //update every tick
+    /// 更新描述符。
     void DebugDrawAllocator::updateDescriptorSet()
     {
         RHIDescriptorBufferInfo buffer_info[2];
@@ -273,6 +290,7 @@ namespace Piccolo
         m_rhi->updateDescriptorSets(2, descriptor_write, 0, nullptr);
     }
 
+    /// 卸载网格缓冲区。
     void DebugDrawAllocator::unloadMeshBuffer()
     {
         m_deffer_delete_queue[m_current_frame].push(m_sphere_resource);
@@ -286,6 +304,7 @@ namespace Piccolo
         m_capsule_resource.memory = nullptr;
     }
     
+    /// 加载网格缓冲区。
     void DebugDrawAllocator::loadSphereMeshBuffer()
     {
         int32_t param = m_circle_sample_count;
@@ -352,6 +371,7 @@ namespace Piccolo
         m_rhi->freeMemory(stagingBuffer.memory);
     }
 
+    /// 加载网格缓冲区。
     void DebugDrawAllocator::loadCylinderMeshBuffer()
     {
         int param = m_circle_sample_count;
@@ -420,6 +440,7 @@ namespace Piccolo
         m_rhi->freeMemory(stagingBuffer.memory);
     }
 
+    /// 加载网格缓冲区。
     void DebugDrawAllocator::loadCapsuleMeshBuffer()
     {
         int param = m_circle_sample_count;
@@ -512,6 +533,7 @@ namespace Piccolo
     }
 
     
+    /// 返回顶点缓冲区。
     RHIBuffer* DebugDrawAllocator::getSphereVertexBuffer()
     {
         if (m_sphere_resource.buffer == nullptr)
@@ -520,6 +542,7 @@ namespace Piccolo
         }
         return m_sphere_resource.buffer;
     }
+    /// 返回顶点缓冲区。
     RHIBuffer* DebugDrawAllocator::getCylinderVertexBuffer()
     {
         if (m_cylinder_resource.buffer == nullptr)
@@ -528,6 +551,7 @@ namespace Piccolo
         }
         return m_cylinder_resource.buffer;
     }
+    /// 返回顶点缓冲区。
     RHIBuffer* DebugDrawAllocator::getCapsuleVertexBuffer()
     {
         if (m_capsule_resource.buffer == nullptr)
@@ -537,31 +561,38 @@ namespace Piccolo
         return m_capsule_resource.buffer;
     }
 
+    /// 返回顶点缓冲区。
     const size_t DebugDrawAllocator::getSphereVertexBufferSize() const
     {
         return ((m_circle_sample_count * 2 + 2) * (m_circle_sample_count * 2) * 2 + (m_circle_sample_count * 2 + 1) * (m_circle_sample_count * 2) * 2);
     }
+    /// 返回顶点缓冲区。
     const size_t DebugDrawAllocator::getCylinderVertexBufferSize() const
     {
         return (m_circle_sample_count * 2) * 5 * 2;
     }
+    /// 返回顶点缓冲区。
     const size_t DebugDrawAllocator::getCapsuleVertexBufferSize() const
     {
         return (m_circle_sample_count * 2) * m_circle_sample_count * 4 + (2 * m_circle_sample_count) * 2 + (2 * m_circle_sample_count) * m_circle_sample_count * 4;
     }
+    /// 返回顶点缓冲区。
     const size_t DebugDrawAllocator::getCapsuleVertexBufferUpSize() const
     {
         return (m_circle_sample_count * 2) * m_circle_sample_count * 4;
     }
+    /// 返回顶点缓冲区。
     const size_t DebugDrawAllocator::getCapsuleVertexBufferMidSize() const
     {
         return 2 * m_circle_sample_count * 2;
     }
+    /// 返回顶点缓冲区。
     const size_t DebugDrawAllocator::getCapsuleVertexBufferDownSize() const
     {
         return 2 * m_circle_sample_count * m_circle_sample_count * 4;
     }
 
+    /// 返回缓冲区对象。
     const size_t DebugDrawAllocator::getSizeOfUniformBufferObject() const
     {
         return sizeof(UniformBufferDynamicObject);

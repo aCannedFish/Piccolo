@@ -18,6 +18,7 @@
 
 namespace Piccolo
 {
+    /// 执行 freeUpBatch 对应的处理流程。
     void ParticleEmitterBufferBatch::freeUpBatch(std::shared_ptr<RHI> rhi)
     {
         rhi->freeMemory(m_counter_host_memory);
@@ -43,6 +44,7 @@ namespace Piccolo
         rhi->destroyBuffer(m_particle_component_res_buffer);
     }
 
+    /// 复制法线图像。
     void ParticlePass::copyNormalAndDepthImage()
     {
         uint8_t index =
@@ -255,6 +257,7 @@ namespace Piccolo
         m_rhi->queueWaitIdle(m_rhi->getGraphicsQueue());
     }
 
+    /// 更新帧缓冲。
     void ParticlePass::updateAfterFramebufferRecreate()
     {
         m_rhi->destroyImage(m_dst_depth_image);
@@ -306,6 +309,7 @@ namespace Piccolo
         updateDescriptorSet();
     }
 
+    /// 绘制当前对象。
     void ParticlePass::draw()
     {
         for (int i = 0; i < m_emitter_count; ++i)
@@ -332,6 +336,7 @@ namespace Piccolo
         }
     }
 
+    /// 配置attachments 数据。
     void ParticlePass::setupAttachments()
     {
         // billboard texture
@@ -401,6 +406,7 @@ namespace Piccolo
                                m_src_normal_image_view);
     }
 
+    /// 配置粒子描述符。
     void ParticlePass::setupParticleDescriptorSet()
     {
         for (int eid = 0; eid < m_emitter_count; ++eid)
@@ -489,6 +495,7 @@ namespace Piccolo
         }
     }
 
+    /// 设置emitter_count 数据。
     void ParticlePass::setEmitterCount(int count)
     {
         for (int i = 0; i < m_emitter_buffer_batches.size(); ++i)
@@ -500,6 +507,7 @@ namespace Piccolo
         m_emitter_buffer_batches.resize(m_emitter_count);
     }
 
+    /// 创建emitter 数据。
     void ParticlePass::createEmitter(int id, const ParticleEmitterDesc& desc)
     {
         const VkDeviceSize counterBufferSize = sizeof(ParticleCounter);
@@ -521,6 +529,7 @@ namespace Piccolo
 
         {
             const VkDeviceSize      indirectArgumentSize = sizeof(IndirectArgumemt);
+            /// 封装 IndirectArgumemt 类型相关的数据和操作。
             struct IndirectArgumemt indirectargument     = {};
             indirectargument.alive_flap_bit              = 1;
             m_rhi->createBufferAndInitialize(RHI_BUFFER_USAGE_STORAGE_BUFFER_BIT | RHI_BUFFER_USAGE_INDIRECT_BUFFER_BIT,
@@ -767,6 +776,7 @@ namespace Piccolo
         }
     }
 
+    /// 初始化emitters 数据。
     void ParticlePass::initializeEmitters()
     {
         allocateDescriptorSet();
@@ -774,6 +784,7 @@ namespace Piccolo
         setupParticleDescriptorSet();
     }
 
+    /// 配置粒子渲染 Pass。
     void ParticlePass::setupParticlePass()
     {
         prepareUniformBuffer();
@@ -798,6 +809,7 @@ namespace Piccolo
             throw std::runtime_error("create fence");
     }
 
+    /// 初始化当前对象。
     void ParticlePass::initialize(const RenderPassInitInfo* init_info)
     {
         RenderPass::initialize(nullptr);
@@ -806,6 +818,7 @@ namespace Piccolo
         m_particle_manager                     = _init_info->m_particle_manager;
     }
 
+    /// 配置描述符布局。
     void ParticlePass::setupDescriptorSetLayout()
     {
         m_descriptor_infos.resize(3);
@@ -992,6 +1005,7 @@ namespace Piccolo
         }
     }
 
+    /// 配置pipelines 数据。
     void ParticlePass::setupPipelines()
     {
         m_render_pipelines.resize(2);
@@ -1020,6 +1034,7 @@ namespace Piccolo
             throw std::runtime_error("create particle cache");
         }*/
 
+        /// 保存SpecializationData 数据所需的配置与运行数据。
         struct SpecializationData
         {
             uint32_t BUFFER_ELEMENT_COUNT = 32;
@@ -1221,6 +1236,7 @@ namespace Piccolo
         }
     }
 
+    /// 分配描述符。
     void ParticlePass::allocateDescriptorSet()
     {
         RHIDescriptorSetAllocateInfo particle_descriptor_set_alloc_info;
@@ -1247,6 +1263,7 @@ namespace Piccolo
         }
     }
 
+    /// 更新描述符。
     void ParticlePass::updateDescriptorSet()
     {
         for (int eid = 0; eid < m_emitter_count; ++eid)
@@ -1492,6 +1509,7 @@ namespace Piccolo
         }
     }
 
+    /// 模拟当前对象。
     void ParticlePass::simulate()
     {
         for (auto i : m_emitter_tick_indices)
@@ -1824,6 +1842,7 @@ namespace Piccolo
         m_emitter_transform_indices.clear();
     }
 
+    /// 准备缓冲区。
     void ParticlePass::prepareUniformBuffer()
     {
         RHIDeviceMemory* d_mem;
@@ -1891,6 +1910,7 @@ namespace Piccolo
         }
     }
 
+    /// 更新变换。
     void ParticlePass::updateEmitterTransform()
     {
         for (ParticleEmitterTransformDesc& transform_desc : m_emitter_transform_indices)
@@ -1905,6 +1925,7 @@ namespace Piccolo
         }
     }
 
+    /// 更新缓冲区。
     void ParticlePass::updateUniformBuffer()
     {
         std::random_device r;
@@ -1927,6 +1948,7 @@ namespace Piccolo
         memcpy(m_particle_compute_buffer_mapped, &m_ubo, sizeof(m_ubo));
     }
 
+    /// 准备渲染 Pass。
     void ParticlePass::preparePassData(std::shared_ptr<RenderResourceBase> render_resource)
     {
         const RenderResource* vulkan_resource = static_cast<const RenderResource*>(render_resource.get());
@@ -1950,24 +1972,29 @@ namespace Piccolo
         }
     }
 
+    /// 设置法线图像。
     void ParticlePass::setDepthAndNormalImage(RHIImage* depth_image, RHIImage* normal_image)
     {
         m_src_depth_image  = depth_image;
         m_src_normal_image = normal_image;
     }
 
+    /// 设置渲染命令缓冲区。
     void ParticlePass::setRenderCommandBufferHandle(RHICommandBuffer* command_buffer)
     {
         m_render_command_buffer = command_buffer;
     }
 
+    /// 设置渲染渲染 Pass。
     void ParticlePass::setRenderPassHandle(RHIRenderPass* render_pass) { m_render_pass = render_pass; }
 
+    /// 设置tick_indices 数据。
     void ParticlePass::setTickIndices(const std::vector<ParticleEmitterID>& tick_indices)
     {
         m_emitter_tick_indices = tick_indices;
     }
 
+    /// 设置变换。
     void ParticlePass::setTransformIndices(const std::vector<ParticleEmitterTransformDesc>& transform_indices)
     {
         m_emitter_transform_indices = transform_indices;

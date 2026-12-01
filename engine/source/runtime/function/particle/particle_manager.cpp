@@ -10,6 +10,7 @@
 
 namespace Piccolo
 {
+    /// 初始化当前对象。
     void ParticleManager::initialize()
     {
         std::shared_ptr<ConfigManager> config_manager = g_runtime_global_context.m_config_manager;
@@ -51,6 +52,7 @@ namespace Piccolo
         m_global_particle_res = global_particle_res;
     }
 
+    /// 创建粒子。
     void ParticleManager::createParticleEmitter(const ParticleComponentRes&   particle_res,
                                                 ParticleEmitterTransformDesc& transform_desc)
     {
@@ -63,5 +65,6 @@ namespace Piccolo
         transform_desc.m_id = ParticleEmitterIDAllocator::alloc();
     }
 
+    /// 返回全局粒子。
     const GlobalParticleRes& ParticleManager::getGlobalParticleRes() { return m_global_particle_res; }
 } // namespace Piccolo

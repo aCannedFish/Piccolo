@@ -9,30 +9,41 @@
 
 namespace Piccolo
 {
+    /// 封装 MeshVertex 类型相关的数据和操作。
     struct MeshVertex
     {
+        /// 封装 VulkanMeshVertexPostition 类型相关的数据和操作。
         struct VulkanMeshVertexPostition
         {
+            /// 保存当前对象使用的位置。
             Vector3 position;
         };
 
+        /// 封装 VulkanMeshVertexVaryingEnableBlending 类型相关的数据和操作。
         struct VulkanMeshVertexVaryingEnableBlending
         {
+            /// 保存当前对象使用的法线。
             Vector3 normal;
+            /// 保存当前对象使用的tangent 数据。
             Vector3 tangent;
         };
 
+        /// 封装 VulkanMeshVertexVarying 类型相关的数据和操作。
         struct VulkanMeshVertexVarying
         {
+            /// 保存当前对象使用的texcoord 数据。
             Vector2 texcoord;
         };
 
+        /// 封装 VulkanMeshVertexJointBinding 类型相关的数据和操作。
         struct VulkanMeshVertexJointBinding
         {
             int indices[4];
+            /// 保存当前对象使用的weights 数据。
             Vector4  weights;
         };
 
+        /// 返回binding_descriptions 数据。
         static std::array<RHIVertexInputBindingDescription, 3> getBindingDescriptions()
         {
             std::array<RHIVertexInputBindingDescription, 3> binding_descriptions {};
@@ -52,6 +63,7 @@ namespace Piccolo
             return binding_descriptions;
         }
 
+        /// 返回attribute_descriptions 数据。
         static std::array<RHIVertexInputAttributeDescription, 4> getAttributeDescriptions()
         {
             std::array<RHIVertexInputAttributeDescription, 4> attribute_descriptions {};

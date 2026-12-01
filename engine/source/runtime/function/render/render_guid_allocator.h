@@ -7,11 +7,14 @@ namespace Piccolo
     static const size_t s_invalid_guid = 0;
 
     template<typename T>
+    /// 封装 GuidAllocator 类型相关的数据和操作。
     class GuidAllocator
     {
     public:
+        /// 检查valid_guid 数据。
         static bool isValidGuid(size_t guid) { return guid != s_invalid_guid; }
 
+        /// 执行 allocGuid 对应的处理流程。
         size_t allocGuid(const T& t)
         {
             auto find_it = m_elements_guid_map.find(t);
@@ -34,6 +37,7 @@ namespace Piccolo
             return s_invalid_guid;
         }
 
+        /// 返回guid_related_element 数据。
         bool getGuidRelatedElement(size_t guid, T& t)
         {
             auto find_it = m_guid_elements_map.find(guid);
@@ -45,6 +49,7 @@ namespace Piccolo
             return false;
         }
 
+        /// 返回element_guid 数据。
         bool getElementGuid(const T& t, size_t& guid)
         {
             auto find_it = m_elements_guid_map.find(t);
@@ -56,8 +61,10 @@ namespace Piccolo
             return false;
         }
 
+        /// 检查是否存在element 数据。
         bool hasElement(const T& t) { return m_elements_guid_map.find(t) != m_elements_guid_map.end(); }
 
+        /// 执行 freeGuid 对应的处理流程。
         void freeGuid(size_t guid)
         {
             auto find_it = m_guid_elements_map.find(guid);
@@ -69,6 +76,7 @@ namespace Piccolo
             }
         }
 
+        /// 执行 freeElement 对应的处理流程。
         void freeElement(const T& t)
         {
             auto find_it = m_elements_guid_map.find(t);
@@ -80,6 +88,7 @@ namespace Piccolo
             }
         }
 
+        /// 返回allocated_guids 数据。
         std::vector<size_t> getAllocatedGuids() const
         {
             std::vector<size_t> allocated_guids;
@@ -90,6 +99,7 @@ namespace Piccolo
             return allocated_guids;
         }
 
+        /// 清理当前对象。
         void clear()
         {
             m_elements_guid_map.clear();
@@ -97,7 +107,9 @@ namespace Piccolo
         }
 
     private:
+        /// 保存当前流程维护的映射表集合。
         std::unordered_map<T, size_t> m_elements_guid_map;
+        /// 保存当前流程维护的映射表集合。
         std::unordered_map<size_t, T> m_guid_elements_map;
     };
 

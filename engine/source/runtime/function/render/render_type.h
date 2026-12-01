@@ -26,6 +26,7 @@ namespace Piccolo
 #define RHI_TRUE                           true
 #define RHI_FALSE                           false
 
+    /// 列出类型可使用的离散取值。
     enum RHIStructureType : int
     {
         RHI_STRUCTURE_TYPE_APPLICATION_INFO = 0,
@@ -698,6 +699,7 @@ namespace Piccolo
         RHI_STRUCTURE_TYPE_MAX_ENUM = 0x7FFFFFFF
     };
 
+    /// 列出RHISharingMode 数据可使用的离散取值。
     enum RHISharingMode : int
     {
         RHI_SHARING_MODE_EXCLUSIVE = 0,
@@ -705,6 +707,7 @@ namespace Piccolo
         RHI_SHARING_MODE_MAX_ENUM = 0x7FFFFFFF
     };
 
+    /// 列出缓冲区关卡可使用的离散取值。
     enum RHICommandBufferLevel : int
     {
         RHI_COMMAND_BUFFER_LEVEL_PRIMARY = 0,
@@ -712,6 +715,7 @@ namespace Piccolo
         RHI_COMMAND_BUFFER_LEVEL_MAX_ENUM = 0x7FFFFFFF
     };
 
+    /// 列出类型可使用的离散取值。
     enum RHIImageType : int
     {
         RHI_IMAGE_TYPE_1D = 0,
@@ -720,6 +724,7 @@ namespace Piccolo
         RHI_IMAGE_TYPE_MAX_ENUM = 0x7FFFFFFF
     };
 
+    /// 列出RHIFormat 数据可使用的离散取值。
     enum RHIFormat : int
     {
         RHI_FORMAT_UNDEFINED = 0,
@@ -1006,6 +1011,7 @@ namespace Piccolo
         RHI_FORMAT_MAX_ENUM = 0x7FFFFFFF
     };
 
+    /// 列出RHISampleCountFlagBits 数据可使用的离散取值。
     enum RHISampleCountFlagBits : int
     {
         RHI_SAMPLE_COUNT_1_BIT = 0x00000001,
@@ -1018,6 +1024,7 @@ namespace Piccolo
         RHI_SAMPLE_COUNT_FLAG_BITS_MAX_ENUM = 0x7FFFFFFF
     };
 
+    /// 列出RHIImageTiling 数据可使用的离散取值。
     enum RHIImageTiling : int
     {
         RHI_IMAGE_TILING_OPTIMAL = 0,
@@ -1026,6 +1033,7 @@ namespace Piccolo
         RHI_IMAGE_TILING_MAX_ENUM = 0x7FFFFFFF
     };
 
+    /// 列出布局可使用的离散取值。
     enum RHIImageLayout : int
     {
         RHI_IMAGE_LAYOUT_UNDEFINED = 0,
@@ -1057,6 +1065,7 @@ namespace Piccolo
         RHI_IMAGE_LAYOUT_MAX_ENUM = 0x7FFFFFFF
     };
 
+    /// 列出类型可使用的离散取值。
     enum RHIImageViewType : int
     {
         RHI_IMAGE_VIEW_TYPE_1D = 0,
@@ -1069,6 +1078,7 @@ namespace Piccolo
         RHI_IMAGE_VIEW_TYPE_MAX_ENUM = 0x7FFFFFFF
     };
 
+    /// 列出RHIAttachmentLoadOp 数据可使用的离散取值。
     enum RHIAttachmentLoadOp : int
     {
         RHI_ATTACHMENT_LOAD_OP_LOAD = 0,
@@ -1078,6 +1088,7 @@ namespace Piccolo
         RHI_ATTACHMENT_LOAD_OP_MAX_ENUM = 0x7FFFFFFF
     };
 
+    /// 列出RHIAttachmentStoreOp 数据可使用的离散取值。
     enum RHIAttachmentStoreOp : int
     {
         RHI_ATTACHMENT_STORE_OP_STORE = 0,
@@ -1088,6 +1099,7 @@ namespace Piccolo
         RHI_ATTACHMENT_STORE_OP_MAX_ENUM = 0x7FFFFFFF
     };
 
+    /// 列出RHIBorderColor 数据可使用的离散取值。
     enum RHIBorderColor : int
     {
         RHI_BORDER_COLOR_FLOAT_TRANSPARENT_BLACK = 0,
@@ -1101,6 +1113,7 @@ namespace Piccolo
         RHI_BORDER_COLOR_MAX_ENUM = 0x7FFFFFFF
     };
 
+    /// 列出RHICompareOp 数据可使用的离散取值。
     enum RHICompareOp : int
     {
         RHI_COMPARE_OP_NEVER = 0,
@@ -1114,6 +1127,7 @@ namespace Piccolo
         RHI_COMPARE_OP_MAX_ENUM = 0x7FFFFFFF
     };
 
+    /// 列出类型可使用的离散取值。
     enum RHIDescriptorType : int
     {
         RHI_DESCRIPTOR_TYPE_SAMPLER = 0,
@@ -1134,6 +1148,7 @@ namespace Piccolo
         RHI_DESCRIPTOR_TYPE_MAX_ENUM = 0x7FFFFFFF
     };
 
+    /// 列出状态可使用的离散取值。
     enum RHIDynamicState : int
     {
         RHI_DYNAMIC_STATE_VIEWPORT = 0,
@@ -1176,6 +1191,7 @@ namespace Piccolo
         RHI_DYNAMIC_STATE_MAX_ENUM = 0x7FFFFFFF
     };
 
+    /// 列出RHIFilter 数据可使用的离散取值。
     enum RHIFilter : int
     {
         RHI_FILTER_NEAREST = 0,
@@ -1185,6 +1201,7 @@ namespace Piccolo
         RHI_FILTER_MAX_ENUM = 0x7FFFFFFF
     };
 
+    /// 列出RHIFrontFace 数据可使用的离散取值。
     enum RHIFrontFace : int
     {
         RHI_FRONT_FACE_COUNTER_CLOCKWISE = 0,
@@ -1192,6 +1209,7 @@ namespace Piccolo
         RHI_FRONT_FACE_MAX_ENUM = 0x7FFFFFFF
     };
 
+    /// 列出RHILogicOp 数据可使用的离散取值。
     enum RHILogicOp : int
     {
         RHI_LOGIC_OP_CLEAR = 0,
@@ -1213,6 +1231,7 @@ namespace Piccolo
         RHI_LOGIC_OP_MAX_ENUM = 0x7FFFFFFF
     };
 
+    /// 列出设备类型可使用的离散取值。
     enum RHIPhysicalDeviceType : int
     {
         RHI_PHYSICAL_DEVICE_TYPE_OTHER = 0,
@@ -1223,6 +1242,7 @@ namespace Piccolo
         RHI_PHYSICAL_DEVICE_TYPE_MAX_ENUM = 0x7FFFFFFF
     };
 
+    /// 列出RHIPipelineBindPoint 数据可使用的离散取值。
     enum RHIPipelineBindPoint : int
     {
         RHI_PIPELINE_BIND_POINT_GRAPHICS = 0,
@@ -1233,6 +1253,7 @@ namespace Piccolo
         RHI_PIPELINE_BIND_POINT_MAX_ENUM = 0x7FFFFFFF
     };
 
+    /// 列出RHIPolygonMode 数据可使用的离散取值。
     enum RHIPolygonMode : int
     {
         RHI_POLYGON_MODE_FILL = 0,
@@ -1242,6 +1263,7 @@ namespace Piccolo
         RHI_POLYGON_MODE_MAX_ENUM = 0x7FFFFFFF
     };
 
+    /// 列出RHIPrimitiveTopology 数据可使用的离散取值。
     enum RHIPrimitiveTopology : int
     {
         RHI_PRIMITIVE_TOPOLOGY_POINT_LIST = 0,
@@ -1258,6 +1280,7 @@ namespace Piccolo
         RHI_PRIMITIVE_TOPOLOGY_MAX_ENUM = 0x7FFFFFFF
     };
 
+    /// 列出RHISamplerAddressMode 数据可使用的离散取值。
     enum RHISamplerAddressMode : int
     {
         RHI_SAMPLER_ADDRESS_MODE_REPEAT = 0,
@@ -1269,6 +1292,7 @@ namespace Piccolo
         RHI_SAMPLER_ADDRESS_MODE_MAX_ENUM = 0x7FFFFFFF
     };
 
+    /// 列出RHISamplerMipmapMode 数据可使用的离散取值。
     enum RHISamplerMipmapMode : int
     {
         RHI_SAMPLER_MIPMAP_MODE_NEAREST = 0,
@@ -1276,6 +1300,7 @@ namespace Piccolo
         RHI_SAMPLER_MIPMAP_MODE_MAX_ENUM = 0x7FFFFFFF
     };
 
+    /// 列出RHIShaderStageFlagBits 数据可使用的离散取值。
     enum RHIShaderStageFlagBits : int
     {
         RHI_SHADER_STAGE_VERTEX_BIT = 0x00000001,
@@ -1304,6 +1329,7 @@ namespace Piccolo
         RHI_SHADER_STAGE_FLAG_BITS_MAX_ENUM = 0x7FFFFFFF
     };
 
+    /// 列出RHIComponentSwizzle 数据可使用的离散取值。
     enum RHIComponentSwizzle : int {
         RHI_COMPONENT_SWIZZLE_IDENTITY = 0,
         RHI_COMPONENT_SWIZZLE_ZERO = 1,
@@ -1315,6 +1341,7 @@ namespace Piccolo
         RHI_COMPONENT_SWIZZLE_MAX_ENUM = 0x7FFFFFFF
     };
 
+    /// 列出RHIBlendOp 数据可使用的离散取值。
     enum RHIBlendOp : int {
         RHI_BLEND_OP_ADD = 0,
         RHI_BLEND_OP_SUBTRACT = 1,
@@ -1370,6 +1397,7 @@ namespace Piccolo
         RHI_BLEND_OP_MAX_ENUM = 0x7FFFFFFF
     };
 
+    /// 列出RHIStencilOp 数据可使用的离散取值。
     enum RHIStencilOp : int {
         RHI_STENCIL_OP_KEEP = 0,
         RHI_STENCIL_OP_ZERO = 1,
@@ -1382,12 +1410,14 @@ namespace Piccolo
         RHI_STENCIL_OP_MAX_ENUM = 0x7FFFFFFF
     };
 
+    /// 列出输入可使用的离散取值。
     enum RHIVertexInputRate : int {
         RHI_VERTEX_INPUT_RATE_VERTEX = 0,
         RHI_VERTEX_INPUT_RATE_INSTANCE = 1,
         RHI_VERTEX_INPUT_RATE_MAX_ENUM = 0x7FFFFFFF
     };
 
+    /// 列出RHIBlendFactor 数据可使用的离散取值。
     enum RHIBlendFactor {
         RHI_BLEND_FACTOR_ZERO = 0,
         RHI_BLEND_FACTOR_ONE = 1,
@@ -1411,6 +1441,7 @@ namespace Piccolo
         RHI_BLEND_FACTOR_MAX_ENUM = 0x7FFFFFFF
     };
 
+    /// 列出RHIImageAspectFlagBits 数据可使用的离散取值。
     enum RHIImageAspectFlagBits {
         RHI_IMAGE_ASPECT_COLOR_BIT = 0x00000001,
         RHI_IMAGE_ASPECT_DEPTH_BIT = 0x00000002,
@@ -1429,6 +1460,7 @@ namespace Piccolo
         RHI_IMAGE_ASPECT_FLAG_BITS_MAX_ENUM = 0x7FFFFFFF
     };
 
+    /// 列出RHIBufferUsageFlagBits 数据可使用的离散取值。
     enum RHIBufferUsageFlagBits {
         RHI_BUFFER_USAGE_TRANSFER_SRC_BIT = 0x00000001,
         RHI_BUFFER_USAGE_TRANSFER_DST_BIT = 0x00000002,
@@ -1452,6 +1484,7 @@ namespace Piccolo
         RHI_BUFFER_USAGE_FLAG_BITS_MAX_ENUM = 0x7FFFFFFF
     };
 
+    /// 列出RHIMemoryPropertyFlagBits 数据可使用的离散取值。
     enum RHIMemoryPropertyFlagBits {
         RHI_MEMORY_PROPERTY_DEVICE_LOCAL_BIT = 0x00000001,
         RHI_MEMORY_PROPERTY_HOST_VISIBLE_BIT = 0x00000002,
@@ -1465,6 +1498,7 @@ namespace Piccolo
         RHI_MEMORY_PROPERTY_FLAG_BITS_MAX_ENUM = 0x7FFFFFFF
     };
 
+    /// 列出RHIPipelineStageFlagBits 数据可使用的离散取值。
     enum RHIPipelineStageFlagBits {
         RHI_PIPELINE_STAGE_TOP_OF_PIPE_BIT = 0x00000001,
         RHI_PIPELINE_STAGE_DRAW_INDIRECT_BIT = 0x00000002,
@@ -1499,6 +1533,7 @@ namespace Piccolo
         RHI_PIPELINE_STAGE_FLAG_BITS_MAX_ENUM = 0x7FFFFFFF
     };
 
+    /// 列出RHIAccessFlagBits 数据可使用的离散取值。
     enum RHIAccessFlagBits {
         RHI_ACCESS_INDIRECT_COMMAND_READ_BIT = 0x00000001,
         RHI_ACCESS_INDEX_READ_BIT = 0x00000002,
@@ -1535,6 +1570,7 @@ namespace Piccolo
         RHI_ACCESS_FLAG_BITS_MAX_ENUM = 0x7FFFFFFF
     };
 
+    /// 列出RHICullModeFlagBits 数据可使用的离散取值。
     enum RHICullModeFlagBits {
         RHI_CULL_MODE_NONE = 0,
         RHI_CULL_MODE_FRONT_BIT = 0x00000001,
@@ -1543,6 +1579,7 @@ namespace Piccolo
         RHI_CULL_MODE_FLAG_BITS_MAX_ENUM = 0x7FFFFFFF
     };
 
+    /// 列出组件可使用的离散取值。
     enum RHIColorComponentFlagBits {
         RHI_COLOR_COMPONENT_R_BIT = 0x00000001,
         RHI_COLOR_COMPONENT_G_BIT = 0x00000002,
@@ -1551,6 +1588,7 @@ namespace Piccolo
         RHI_COLOR_COMPONENT_FLAG_BITS_MAX_ENUM = 0x7FFFFFFF
     };
 
+    /// 列出RHICommandPoolCreateFlagBits 数据可使用的离散取值。
     enum RHICommandPoolCreateFlagBits {
         RHI_COMMAND_POOL_CREATE_TRANSIENT_BIT = 0x00000001,
         RHI_COMMAND_POOL_CREATE_RESET_COMMAND_BUFFER_BIT = 0x00000002,
@@ -1558,6 +1596,7 @@ namespace Piccolo
         RHI_COMMAND_POOL_CREATE_FLAG_BITS_MAX_ENUM = 0x7FFFFFFF
     };
 
+    /// 列出RHIImageUsageFlagBits 数据可使用的离散取值。
     enum RHIImageUsageFlagBits {
         RHI_IMAGE_USAGE_TRANSFER_SRC_BIT = 0x00000001,
         RHI_IMAGE_USAGE_TRANSFER_DST_BIT = 0x00000002,
@@ -1574,6 +1613,7 @@ namespace Piccolo
         RHI_IMAGE_USAGE_FLAG_BITS_MAX_ENUM = 0x7FFFFFFF
     };
 
+    /// 列出类型可使用的离散取值。
     enum RHIIndexType {
         RHI_INDEX_TYPE_UINT16 = 0,
         RHI_INDEX_TYPE_UINT32 = 1,
@@ -1583,17 +1623,20 @@ namespace Piccolo
         RHI_INDEX_TYPE_MAX_ENUM = 0x7FFFFFFF
     };
 
+    /// 列出RHISubpassContents 数据可使用的离散取值。
     enum RHISubpassContents {
         RHI_SUBPASS_CONTENTS_INLINE = 0,
         RHI_SUBPASS_CONTENTS_SECONDARY_COMMAND_BUFFERS = 1,
         RHI_SUBPASS_CONTENTS_MAX_ENUM = 0x7FFFFFFF
     };
 
+    /// 列出RHIFenceCreateFlagBits 数据可使用的离散取值。
     enum RHIFenceCreateFlagBits {
         RHI_FENCE_CREATE_SIGNALED_BIT = 0x00000001,
         RHI_FENCE_CREATE_FLAG_BITS_MAX_ENUM = 0x7FFFFFFF
     };
 
+    /// 列出缓冲区可使用的离散取值。
     enum RHICommandBufferUsageFlagBits {
         RHI_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT = 0x00000001,
         RHI_COMMAND_BUFFER_USAGE_RENDER_PASS_CONTINUE_BIT = 0x00000002,
@@ -1601,12 +1644,14 @@ namespace Piccolo
         RHI_COMMAND_BUFFER_USAGE_FLAG_BITS_MAX_ENUM = 0x7FFFFFFF
     };
 
+    /// 列出类型可使用的离散取值。
     enum RHIDefaultSamplerType
     {
         Default_Sampler_Linear,
         Default_Sampler_Nearest
     };
 
+    /// 列出RHIDependencyFlagBits 数据可使用的离散取值。
     enum RHIDependencyFlagBits {
         RHI_DEPENDENCY_BY_REGION_BIT = 0x00000001,
         RHI_DEPENDENCY_DEVICE_GROUP_BIT = 0x00000004,
@@ -1683,12 +1728,14 @@ namespace Piccolo
 
 namespace Piccolo
 {
+    /// 列出图像类型可使用的离散取值。
     enum class PICCOLO_IMAGE_TYPE : uint8_t
     {
         PICCOLO_IMAGE_TYPE_UNKNOWM = 0,
         PICCOLO_IMAGE_TYPE_2D
     };
 
+    /// 列出渲染管线类型可使用的离散取值。
     enum class RENDER_PIPELINE_TYPE : uint8_t
     {
         FORWARD_PIPELINE = 0,
@@ -1696,18 +1743,24 @@ namespace Piccolo
         PIPELINE_TYPE_COUNT
     };
 
+    /// 保存缓冲区所需的配置与运行数据。
     class BufferData
     {
     public:
+        /// 保存当前对象使用的m_size 数据。
         size_t m_size {0};
+        /// 引用当前流程使用的m_data 数据。
         void*  m_data {nullptr};
 
+        /// 构造 BufferData 实例所需的状态。
         BufferData() = delete;
+        /// 构造 BufferData 实例所需的状态。
         BufferData(size_t size)
         {
             m_size = size;
             m_data = malloc(size);
         }
+        /// 释放 BufferData 实例所需的状态。
         ~BufferData()
         {
             if (m_data)
@@ -1715,23 +1768,35 @@ namespace Piccolo
                 free(m_data);
             }
         }
+        /// 检查valid 数据。
         bool isValid() const { return m_data != nullptr; }
     };
 
+    /// 保存纹理所需的配置与运行数据。
     class TextureData
     {
     public:
+        /// 保存当前对象使用的m_width 数据。
         uint32_t m_width {0};
+        /// 保存当前对象使用的m_height 数据。
         uint32_t m_height {0};
+        /// 保存当前对象使用的m_depth 数据。
         uint32_t m_depth {0};
+        /// 保存当前对象使用的m_mip_levels 数据。
         uint32_t m_mip_levels {0};
+        /// 保存当前对象使用的数组。
         uint32_t m_array_layers {0};
+        /// 引用当前流程使用的m_pixels 数据。
         void*    m_pixels {nullptr};
 
+        /// 保存当前对象使用的RHI_FORMAT_MAX_ENUM 数据。
         RHIFormat m_format = RHI_FORMAT_MAX_ENUM;
+        /// 保存当前对象使用的类型。
         PICCOLO_IMAGE_TYPE   m_type { PICCOLO_IMAGE_TYPE::PICCOLO_IMAGE_TYPE_UNKNOWM};
 
+        /// 构造 TextureData 实例所需的状态。
         TextureData() = default;
+        /// 释放 TextureData 实例所需的状态。
         ~TextureData()
         {
             if (m_pixels)
@@ -1739,9 +1804,11 @@ namespace Piccolo
                 free(m_pixels);
             }
         }
+        /// 检查valid 数据。
         bool isValid() const { return m_pixels != nullptr; }
     };
 
+    /// 封装 MeshVertexDataDefinition 类型相关的数据和操作。
     struct MeshVertexDataDefinition
     {
         float x, y, z;    // position
@@ -1750,35 +1817,55 @@ namespace Piccolo
         float u, v;       // UV coordinates
     };
 
+    /// 封装 MeshVertexBindingDataDefinition 类型相关的数据和操作。
     struct MeshVertexBindingDataDefinition
     {
+        /// 保存当前对象使用的m_index0 数据。
         int m_index0 {0};
+        /// 保存当前对象使用的m_index1 数据。
         int m_index1 {0};
+        /// 保存当前对象使用的m_index2 数据。
         int m_index2 {0};
+        /// 保存当前对象使用的m_index3 数据。
         int m_index3 {0};
 
+        /// 保存当前对象使用的m_weight0 数据。
         float m_weight0 {0.f};
+        /// 保存当前对象使用的m_weight1 数据。
         float m_weight1 {0.f};
+        /// 保存当前对象使用的m_weight2 数据。
         float m_weight2 {0.f};
+        /// 保存当前对象使用的m_weight3 数据。
         float m_weight3 {0.f};
     };
 
+    /// 保存网格所需的配置与运行数据。
     struct MeshSourceDesc
     {
+        /// 保存当前对象使用的网格文件。
         std::string m_mesh_file;
 
+        /// 执行该类型定义的运算，并返回运算结果。
         bool   operator==(const MeshSourceDesc& rhs) const { return m_mesh_file == rhs.m_mesh_file; }
+        /// 返回数值。
         size_t getHashValue() const { return std::hash<std::string> {}(m_mesh_file); }
     };
 
+    /// 保存材质所需的配置与运行数据。
     struct MaterialSourceDesc
     {
+        /// 保存当前对象使用的文件。
         std::string m_base_color_file;
+        /// 保存当前对象使用的文件。
         std::string m_metallic_roughness_file;
+        /// 保存当前对象使用的法线文件。
         std::string m_normal_file;
+        /// 保存当前对象使用的文件。
         std::string m_occlusion_file;
+        /// 保存当前对象使用的文件。
         std::string m_emissive_file;
 
+        /// 执行该类型定义的运算，并返回运算结果。
         bool operator==(const MaterialSourceDesc& rhs) const
         {
             return m_base_color_file == rhs.m_base_color_file &&
@@ -1788,6 +1875,7 @@ namespace Piccolo
                    m_emissive_file == rhs.m_emissive_file;
         }
 
+        /// 返回数值。
         size_t getHashValue() const
         {
             size_t hash = 0;
@@ -1801,35 +1889,51 @@ namespace Piccolo
         }
     };
 
+    /// 保存网格所需的配置与运行数据。
     struct StaticMeshData
     {
+        /// 引用当前流程使用的顶点缓冲区。
         std::shared_ptr<BufferData> m_vertex_buffer;
+        /// 引用当前流程使用的索引缓冲区。
         std::shared_ptr<BufferData> m_index_buffer;
     };
 
+    /// 保存渲染网格所需的配置与运行数据。
     struct RenderMeshData
     {
+        /// 保存当前对象使用的网格。
         StaticMeshData              m_static_mesh_data;
+        /// 引用当前流程使用的骨架缓冲区。
         std::shared_ptr<BufferData> m_skeleton_binding_buffer;
     };
 
+    /// 保存渲染材质所需的配置与运行数据。
     struct RenderMaterialData
     {
+        /// 引用当前流程使用的纹理。
         std::shared_ptr<TextureData> m_base_color_texture;
+        /// 引用当前流程使用的纹理。
         std::shared_ptr<TextureData> m_metallic_roughness_texture;
+        /// 引用当前流程使用的法线纹理。
         std::shared_ptr<TextureData> m_normal_texture;
+        /// 引用当前流程使用的纹理。
         std::shared_ptr<TextureData> m_occlusion_texture;
+        /// 引用当前流程使用的纹理。
         std::shared_ptr<TextureData> m_emissive_texture;
     };
 } // namespace Piccolo
 
 template<>
+/// 封装 std 类型相关的数据和操作。
 struct std::hash<Piccolo::MeshSourceDesc>
 {
+    /// 执行该类型定义的运算，并返回运算结果。
     size_t operator()(const Piccolo::MeshSourceDesc& rhs) const noexcept { return rhs.getHashValue(); }
 };
 template<>
+/// 封装 std 类型相关的数据和操作。
 struct std::hash<Piccolo::MaterialSourceDesc>
 {
+    /// 执行该类型定义的运算，并返回运算结果。
     size_t operator()(const Piccolo::MaterialSourceDesc& rhs) const noexcept { return rhs.getHashValue(); }
 };

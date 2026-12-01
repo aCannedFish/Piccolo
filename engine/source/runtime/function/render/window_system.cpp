@@ -4,12 +4,14 @@
 
 namespace Piccolo
 {
+    /// 释放 WindowSystem 实例所需的状态。
     WindowSystem::~WindowSystem()
     {
         glfwDestroyWindow(m_window);
         glfwTerminate();
     }
 
+    /// 初始化当前对象。
     void WindowSystem::initialize(WindowCreateInfo create_info)
     {
         if (!glfwInit())
@@ -46,16 +48,22 @@ namespace Piccolo
         glfwSetInputMode(m_window, GLFW_RAW_MOUSE_MOTION, GLFW_FALSE);
     }
 
+    /// 执行 pollEvents 对应的处理流程。
     void WindowSystem::pollEvents() const { glfwPollEvents(); }
 
+    /// 执行 shouldClose 对应的处理流程。
     bool WindowSystem::shouldClose() const { return glfwWindowShouldClose(m_window); }
 
+    /// 设置title 数据。
     void WindowSystem::setTitle(const char* title) { glfwSetWindowTitle(m_window, title); }
 
+    /// 返回窗口。
     GLFWwindow* WindowSystem::getWindow() const { return m_window; }
 
+    /// 返回窗口。
     std::array<int, 2> WindowSystem::getWindowSize() const { return std::array<int, 2>({m_width, m_height}); }
 
+    /// 设置focus_mode 数据。
     void WindowSystem::setFocusMode(bool mode)
     {
         m_is_focus_mode = mode;

@@ -2,12 +2,14 @@
 
 namespace Piccolo
 {
+    /// 设置相机类型。
     void RenderCamera::setCurrentCameraType(RenderCameraType type)
     {
         std::lock_guard<std::mutex> lock_guard(m_view_matrix_mutex);
         m_current_camera_type = type;
     }
 
+    /// 设置main_view_matrix 数据。
     void RenderCamera::setMainViewMatrix(const Matrix4x4& view_matrix, RenderCameraType type)
     {
         std::lock_guard<std::mutex> lock_guard(m_view_matrix_mutex);
@@ -20,8 +22,10 @@ namespace Piccolo
         m_position = s * (-view_matrix[0][3]) + u * (-view_matrix[1][3]) + f * view_matrix[2][3];
     }
 
+    /// 移动当前对象。
     void RenderCamera::move(Vector3 delta) { m_position += delta; }
 
+    /// 旋转当前对象。
     void RenderCamera::rotate(Vector2 delta)
     {
         // rotation around x, y axis
@@ -45,12 +49,14 @@ namespace Piccolo
         m_invRotation = m_rotation.conjugate();
     }
 
+    /// 执行 zoom 对应的处理流程。
     void RenderCamera::zoom(float offset)
     {
         // > 0 = zoom in (decrease FOV by <offset> angles)
         m_fovx = Math::clamp(m_fovx - offset, MIN_FOV, MAX_FOV);
     }
 
+    /// 执行 lookAt 对应的处理流程。
     void RenderCamera::lookAt(const Vector3& position, const Vector3& target, const Vector3& up)
     {
         m_position = position;
@@ -74,6 +80,7 @@ namespace Piccolo
         m_invRotation = m_rotation.conjugate();
     }
 
+    /// 返回view_matrix 数据。
     Matrix4x4 RenderCamera::getViewMatrix()
     {
         std::lock_guard<std::mutex> lock_guard(m_view_matrix_mutex);
@@ -92,6 +99,7 @@ namespace Piccolo
         return view_matrix;
     }
 
+    /// 返回pers_proj_matrix 数据。
     Matrix4x4 RenderCamera::getPersProjMatrix() const
     {
         Matrix4x4 fix_mat(1, 0, 0, 0, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1);
@@ -100,6 +108,7 @@ namespace Piccolo
         return proj_mat;
     }
 
+    /// 设置aspect 数据。
     void RenderCamera::setAspect(float aspect)
     {
         m_aspect = aspect;

@@ -5,12 +5,14 @@
 
 namespace Piccolo
 {
+    /// 初始化当前对象。
     void DebugDrawManager::initialize()
     {
         m_rhi = g_runtime_global_context.m_render_system->getRHI();
         setupPipelines();
     }
 
+    /// 配置pipelines 数据。
     void DebugDrawManager::setupPipelines()
     {
         //setup pipelines
@@ -25,6 +27,7 @@ namespace Piccolo
         m_buffer_allocator->initialize(m_font);
     }
 
+    /// 执行 destory 对应的处理流程。
     void DebugDrawManager::destory()
     {
         for (uint8_t i = 0; i < DebugDrawPipelineType::_debug_draw_pipeline_type_count; i++)
@@ -39,12 +42,14 @@ namespace Piccolo
         //m_font->destroy();
         delete m_font;
     }
+    /// 清理当前对象。
     void DebugDrawManager::clear()
     {
         std::lock_guard<std::mutex> guard(m_mutex);
         m_debug_draw_context.clear();
     }
 
+    /// 更新当前对象。
     void DebugDrawManager::tick(float delta_time)
     {
         std::lock_guard<std::mutex> guard(m_mutex);
@@ -52,6 +57,7 @@ namespace Piccolo
         m_debug_draw_context.tick(delta_time);
     }
     
+    /// 更新交换链。
     void DebugDrawManager::updateAfterRecreateSwapchain()
     {
         for (uint8_t i = 0; i < DebugDrawPipelineType::_debug_draw_pipeline_type_count; i++)
@@ -60,6 +66,7 @@ namespace Piccolo
         }
     }
 
+    /// 准备渲染 Pass。
     void DebugDrawManager::preparePassData(std::shared_ptr<RenderResourceBase> render_resource)
     {
         const RenderResource* resource = static_cast<const RenderResource*>(render_resource.get());
@@ -67,6 +74,7 @@ namespace Piccolo
 
     }
 
+    /// 执行 swapDataToRender 对应的处理流程。
     void DebugDrawManager::swapDataToRender()
     {
         std::lock_guard<std::mutex> guard(m_mutex);
@@ -81,6 +89,7 @@ namespace Piccolo
         }
     }
 
+    /// 绘制当前对象。
     void DebugDrawManager::draw(uint32_t current_swapchain_image_index)
     {
 
@@ -98,6 +107,7 @@ namespace Piccolo
         m_rhi->popEvent(m_rhi->getCurrentCommandBuffer());
     }
 
+    /// 准备缓冲区。
     void DebugDrawManager::prepareDrawBuffer()
     {
         m_buffer_allocator->clear();
@@ -143,6 +153,7 @@ namespace Piccolo
         m_buffer_allocator->allocator();
     }
 
+    /// 绘制point_line_triangle_box 数据。
     void DebugDrawManager::drawPointLineTriangleBox(uint32_t current_swapchain_image_index)
     {
         // draw point, line ,triangle , triangle_without_depth_test
@@ -211,6 +222,7 @@ namespace Piccolo
             m_rhi->cmdEndRenderPassPFN(m_rhi->getCurrentCommandBuffer());
         }
     }
+    /// 绘制帧对象。
     void DebugDrawManager::drawWireFrameObject(uint32_t current_swapchain_image_index)
     {
         //draw wire frame object : sphere, cylinder, capsule
@@ -336,6 +348,7 @@ namespace Piccolo
         }
     }
 
+    /// 绘制对象。
     void DebugDrawManager::drawDebugObject(uint32_t current_swapchain_image_index)
     {
         prepareDrawBuffer();
@@ -343,6 +356,7 @@ namespace Piccolo
         drawWireFrameObject(current_swapchain_image_index);
     }
 
+    /// 尝试处理get_or_create_debug_draw_group 数据。
     DebugDrawGroup* DebugDrawManager::tryGetOrCreateDebugDrawGroup(const std::string& name)
     {
         std::lock_guard<std::mutex> guard(m_mutex);

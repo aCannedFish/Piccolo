@@ -6,6 +6,7 @@ namespace Piccolo
 {
     std::atomic<ParticleEmitterID> ParticleEmitterIDAllocator::m_next_id {0};
 
+    /// 执行 alloc 对应的处理流程。
     ParticleEmitterID ParticleEmitterIDAllocator::alloc()
     {
         std::atomic<ParticleEmitterID> new_emitter_ret = m_next_id.load();
@@ -18,6 +19,7 @@ namespace Piccolo
         return new_emitter_ret;
     }
 
+    /// 重置当前对象。
     void ParticleEmitterIDAllocator::reset()
     {
         m_next_id.store(0);

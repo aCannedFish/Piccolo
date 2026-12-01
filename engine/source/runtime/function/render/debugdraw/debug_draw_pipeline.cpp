@@ -6,6 +6,7 @@
 #include "runtime/function/render/render_system.h"
 namespace Piccolo
 {
+    /// 初始化当前对象。
     void DebugDrawPipeline::initialize()
     {
         m_rhi = g_runtime_global_context.m_render_system->getRHI();
@@ -16,6 +17,7 @@ namespace Piccolo
         setupPipelines();
     }
     
+    /// 重新创建交换链。
     void DebugDrawPipeline::recreateAfterSwapchain()
     {
         for (auto framebuffer : m_framebuffer.framebuffers)
@@ -26,10 +28,12 @@ namespace Piccolo
         setupFramebuffer();
     }
 
+    /// 配置attachments 数据。
     void DebugDrawPipeline::setupAttachments()
     {
 
     }
+    /// 配置渲染渲染 Pass。
     void DebugDrawPipeline::setupRenderPass()
     {
         RHIAttachmentDescription color_attachment_description{};
@@ -92,6 +96,7 @@ namespace Piccolo
             throw std::runtime_error("create inefficient pick render pass");
         }
     }
+    /// 配置帧缓冲。
     void DebugDrawPipeline::setupFramebuffer()
     {
         const std::vector<RHIImageView*>&& imageViews = m_rhi->getSwapchainInfo().imageViews;
@@ -116,6 +121,7 @@ namespace Piccolo
         }
     }
 
+    /// 配置描述符布局。
     void DebugDrawPipeline::setupDescriptorLayout()
     {
         RHIDescriptorSetLayoutBinding uboLayoutBinding[3];
@@ -148,6 +154,7 @@ namespace Piccolo
         }
     }
 
+    /// 配置pipelines 数据。
     void DebugDrawPipeline::setupPipelines()
     {
         m_render_pipelines.resize(1);
@@ -312,14 +319,17 @@ namespace Piccolo
         m_rhi->destroyShaderModule(frag_shader_module);
     }
 
+    /// 执行 destory 对应的处理流程。
     void DebugDrawPipeline::destory()
     {
         
     }
+    /// 返回管线。
     const DebugDrawPipelineBase &DebugDrawPipeline::getPipeline() const
     {
         return m_render_pipelines[0];
     }
+    /// 返回帧缓冲。
     const DebugDrawFramebuffer &DebugDrawPipeline::getFramebuffer() const
     {
         return m_framebuffer;

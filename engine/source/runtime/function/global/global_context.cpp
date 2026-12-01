@@ -23,6 +23,7 @@ namespace Piccolo
 {
     RuntimeGlobalContext g_runtime_global_context;
 
+    /// 启动systems 数据。
     void RuntimeGlobalContext::startSystems(const std::string& config_file_path)
     {
         m_config_manager = std::make_shared<ConfigManager>();
@@ -61,6 +62,7 @@ namespace Piccolo
         m_render_debug_config = std::make_shared<RenderDebugConfig>();
     }
 
+    /// 关闭systems 数据。
     void RuntimeGlobalContext::shutdownSystems()
     {
         m_render_debug_config.reset();

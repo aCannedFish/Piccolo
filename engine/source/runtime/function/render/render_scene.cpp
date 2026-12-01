@@ -5,10 +5,12 @@
 
 namespace Piccolo
 {
+    /// 清理当前对象。
     void RenderScene::clear()
     {
     }
 
+    /// 更新visible_objects 数据。
     void RenderScene::updateVisibleObjects(std::shared_ptr<RenderResource> render_resource,
                                            std::shared_ptr<RenderCamera>   camera)
     {
@@ -19,6 +21,7 @@ namespace Piccolo
         updateVisibleObjectsParticle(render_resource);
     }
 
+    /// 设置visible_nodes_reference 数据。
     void RenderScene::setVisibleNodesReference()
     {
         RenderPass::m_visiable_nodes.p_directional_light_visible_mesh_nodes = &m_directional_light_visible_mesh_nodes;
@@ -27,20 +30,25 @@ namespace Piccolo
         RenderPass::m_visiable_nodes.p_axis_node                            = &m_axis_node;
     }
 
+    /// 返回实例。
     GuidAllocator<GameObjectPartId>& RenderScene::getInstanceIdAllocator() { return m_instance_id_allocator; }
 
+    /// 返回网格资产。
     GuidAllocator<MeshSourceDesc>& RenderScene::getMeshAssetIdAllocator() { return m_mesh_asset_id_allocator; }
 
+    /// 返回材质。
     GuidAllocator<MaterialSourceDesc>& RenderScene::getMaterialAssetdAllocator()
     {
         return m_material_asset_id_allocator;
     }
 
+    /// 添加实例映射表。
     void RenderScene::addInstanceIdToMap(uint32_t instance_id, GObjectID go_id)
     {
         m_mesh_object_id_map[instance_id] = go_id;
     }
 
+    /// 返回网格。
     GObjectID RenderScene::getGObjectIDByMeshID(uint32_t mesh_id) const
     {
         auto find_it = m_mesh_object_id_map.find(mesh_id);
@@ -51,6 +59,7 @@ namespace Piccolo
         return GObjectID();
     }
 
+    /// 删除渲染实体。
     void RenderScene::deleteEntityByGObjectID(GObjectID go_id)
     {
         for (auto it = m_mesh_object_id_map.begin(); it != m_mesh_object_id_map.end(); it++)
@@ -77,6 +86,7 @@ namespace Piccolo
         }
     }
 
+    /// 清理关卡。
     void RenderScene::clearForLevelReloading()
     {
         m_instance_id_allocator.clear();
@@ -84,6 +94,7 @@ namespace Piccolo
         m_render_entities.clear();
     }
 
+    /// 更新光源。
     void RenderScene::updateVisibleObjectsDirectionalLight(std::shared_ptr<RenderResource> render_resource,
                                                            std::shared_ptr<RenderCamera>   camera)
     {
@@ -129,6 +140,7 @@ namespace Piccolo
         }
     }
 
+    /// 更新光源。
     void RenderScene::updateVisibleObjectsPointLight(std::shared_ptr<RenderResource> render_resource)
     {
         m_point_lights_visible_mesh_nodes.clear();
@@ -183,6 +195,7 @@ namespace Piccolo
         }
     }
 
+    /// 更新相机。
     void RenderScene::updateVisibleObjectsMainCamera(std::shared_ptr<RenderResource> render_resource,
                                                      std::shared_ptr<RenderCamera>   camera)
     {
@@ -223,6 +236,7 @@ namespace Piccolo
         }
     }
 
+    /// 更新visible_objects_axis 数据。
     void RenderScene::updateVisibleObjectsAxis(std::shared_ptr<RenderResource> render_resource)
     {
         if (m_render_axis.has_value())
@@ -238,6 +252,7 @@ namespace Piccolo
         }
     }
 
+    /// 更新粒子。
     void RenderScene::updateVisibleObjectsParticle(std::shared_ptr<RenderResource> render_resource)
     {
         // TODO

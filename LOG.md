@@ -566,3 +566,11 @@ macOS Debug 和 Release 编辑器均已重新构建。两个配置的 4 个 CTes
 玩法代码重点补充了动画状态机、步态缓存、姿态过渡、足部 IK、Motor 运动数据、胶囊控制器和 Jolt 场景查询。复杂函数内部使用中文说明采样顺序、相位换算、支撑迟滞、世界与模型空间转换、跨台阶三段扫描、墙面滑动和地面吸附。阅读角色运动可按 `InputSystem → MotorComponent → CharacterController → AnimationComponent → Skeleton → MeshComponent` 的顺序进行。
 
 覆盖检查未发现脚本可识别的未注释类型、直接成员或函数。macOS Debug 编辑器构建成功，4 个 CTest 目标通过。注释修改没有改变资源格式或运行逻辑。
+
+## 24 渲染层注释
+
+本步骤覆盖 Engine 入口、GlobalContext、粒子、UI 与 `runtime/function/render`，共 88 个第一方 C++ 文件。RHI 数据结构的注释说明其与底层图形 API 对象、创建参数和同步范围的关系。RHI 接口说明资源创建、命令记录、映射内存、交换链和同步对象的职责。
+
+渲染实现重点补充了 RenderSystem 的交换数据消费流程、RenderPipeline 的 Pass 连接顺序、MainCameraPass 的附件与 subpass 依赖，以及 VulkanRHI 的图像获取、命令提交和交换链重建。后处理 Pass 的注释说明输入附件、输出附件、描述符更新和 push constant 布局。阅读主渲染流程可从 `RenderSystem::tick()` 进入 `RenderPipeline::deferredRender()`，再按 `MainCameraPass::draw()` 的 subpass 顺序查看各 Pass。
+
+覆盖检查未发现脚本可识别的未注释类型、直接成员或函数。macOS Debug 编辑器构建成功，4 个 CTest 目标通过。注释修改没有改变 shader、管线配置或运行逻辑。

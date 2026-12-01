@@ -15,6 +15,7 @@
 
 namespace Piccolo
 {
+    /// 初始化当前对象。
     void FXAAPass::initialize(const RenderPassInitInfo* init_info)
     {
         RenderPass::initialize(nullptr);
@@ -34,6 +35,7 @@ namespace Piccolo
         updateAfterFramebufferRecreate(_init_info->input_attachment);
     }
 
+    /// 配置描述符布局。
     void FXAAPass::setupDescriptorSetLayout()
     {
         m_descriptor_infos.resize(1);
@@ -60,6 +62,7 @@ namespace Piccolo
         }
     }
 
+    /// 配置pipelines 数据。
     void FXAAPass::setupPipelines()
     {
         m_render_pipelines.resize(1);
@@ -193,6 +196,7 @@ namespace Piccolo
         m_rhi->destroyShaderModule(frag_shader_module);
     }
 
+    /// 配置描述符。
     void FXAAPass::setupDescriptorSet()
     {
         RHIDescriptorSetAllocateInfo post_process_global_descriptor_set_alloc_info;
@@ -208,6 +212,7 @@ namespace Piccolo
         }
     }
 
+    /// 更新帧缓冲。
     void FXAAPass::updateAfterFramebufferRecreate(RHIImageView* input_attachment)
     {
         RHIDescriptorImageInfo post_process_per_frame_input_attachment_info = {};
@@ -235,6 +240,7 @@ namespace Piccolo
                                     NULL);
     }
 
+    /// 绘制当前对象。
     void FXAAPass::draw()
     {
         float color[4] = { 1.0f, 1.0f, 1.0f, 1.0f };

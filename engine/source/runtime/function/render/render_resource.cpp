@@ -15,10 +15,12 @@
 
 namespace Piccolo
 {
+    /// 清理当前对象。
     void RenderResource::clear()
     {
     }
 
+    /// 上传全局渲染资源。
     void RenderResource::uploadGlobalRenderResource(std::shared_ptr<RHI> rhi, LevelResourceDesc level_resource_desc)
     {
         // create and map global storage buffer
@@ -89,6 +91,7 @@ namespace Piccolo
             1);
     }
 
+    /// 上传对象渲染资源。
     void RenderResource::uploadGameObjectRenderResource(std::shared_ptr<RHI> rhi,
         RenderEntity         render_entity,
         RenderMeshData       mesh_data,
@@ -98,6 +101,7 @@ namespace Piccolo
         getOrCreateVulkanMaterial(rhi, render_entity, material_data);
     }
 
+    /// 上传对象渲染资源。
     void RenderResource::uploadGameObjectRenderResource(std::shared_ptr<RHI> rhi,
         RenderEntity         render_entity,
         RenderMeshData       mesh_data)
@@ -105,6 +109,7 @@ namespace Piccolo
         getOrCreateVulkanMesh(rhi, render_entity, mesh_data);
     }
 
+    /// 上传对象渲染资源。
     void RenderResource::uploadGameObjectRenderResource(std::shared_ptr<RHI> rhi,
         RenderEntity         render_entity,
         RenderMaterialData   material_data)
@@ -112,6 +117,7 @@ namespace Piccolo
         getOrCreateVulkanMaterial(rhi, render_entity, material_data);
     }
 
+    /// 更新帧缓冲区。
     void RenderResource::updatePerFrameBuffer(std::shared_ptr<RenderScene>  render_scene,
         std::shared_ptr<RenderCamera> camera)
     {
@@ -167,6 +173,7 @@ namespace Piccolo
         m_particlebillboard_perframe_storage_buffer_object.up_direction     = camera->up();
     }
 
+    /// 创建iblsamplers 数据。
     void RenderResource::createIBLSamplers(std::shared_ptr<RHI> rhi)
     {
         VulkanRHI* raw_rhi = static_cast<VulkanRHI*>(rhi.get());
@@ -225,6 +232,7 @@ namespace Piccolo
         }
     }
 
+    /// 创建ibltextures 数据。
     void RenderResource::createIBLTextures(std::shared_ptr<RHI>                        rhi,
         std::array<std::shared_ptr<TextureData>, 6> irradiance_maps,
         std::array<std::shared_ptr<TextureData>, 6> specular_maps)
@@ -270,6 +278,7 @@ namespace Piccolo
     }
 
     VulkanMesh&
+        /// 返回网格。
         RenderResource::getOrCreateVulkanMesh(std::shared_ptr<RHI> rhi, RenderEntity entity, RenderMeshData mesh_data)
     {
         size_t assetid = entity.m_mesh_asset_id;
@@ -326,6 +335,7 @@ namespace Piccolo
         }
     }
 
+    /// 返回材质。
     VulkanPBRMaterial& RenderResource::getOrCreateVulkanMaterial(std::shared_ptr<RHI> rhi,
         RenderEntity         entity,
         RenderMaterialData   material_data)
@@ -588,6 +598,7 @@ namespace Piccolo
         }
     }
 
+    /// 更新网格。
     void RenderResource::updateMeshData(std::shared_ptr<RHI>                   rhi,
                                         bool                                   enable_vertex_blending,
                                         uint32_t                               index_buffer_size,
@@ -615,6 +626,7 @@ namespace Piccolo
         updateIndexBuffer(rhi, index_buffer_size, index_buffer_data, now_mesh);
     }
 
+    /// 更新顶点缓冲区。
     void RenderResource::updateVertexBuffer(std::shared_ptr<RHI>                   rhi,
                                             bool                                   enable_vertex_blending,
                                             uint32_t                               vertex_buffer_size,
@@ -1004,6 +1016,7 @@ namespace Piccolo
         }
     }
 
+    /// 更新索引缓冲区。
     void RenderResource::updateIndexBuffer(std::shared_ptr<RHI> rhi,
                                            uint32_t             index_buffer_size,
                                            void*                index_buffer_data,
@@ -1050,6 +1063,7 @@ namespace Piccolo
         rhi->freeMemory(inefficient_staging_buffer_memory);
     }
 
+    /// 更新纹理图像。
     void RenderResource::updateTextureImageData(std::shared_ptr<RHI> rhi, const TextureDataToUpdate& texture_data)
     {
         rhi->createGlobalImage(
@@ -1098,6 +1112,7 @@ namespace Piccolo
             texture_data.emissive_image_format);
     }
 
+    /// 返回渲染实体网格。
     VulkanMesh& RenderResource::getEntityMesh(RenderEntity entity)
     {
         size_t assetid = entity.m_mesh_asset_id;
@@ -1113,6 +1128,7 @@ namespace Piccolo
         }
     }
 
+    /// 返回渲染实体材质。
     VulkanPBRMaterial& RenderResource::getEntityMaterial(RenderEntity entity)
     {
         size_t assetid = entity.m_material_asset_id;
@@ -1128,12 +1144,14 @@ namespace Piccolo
         }
     }
 
+    /// 重置缓冲区。
     void RenderResource::resetRingBufferOffset(uint8_t current_frame_index)
     {
         m_global_render_resource._storage_buffer._global_upload_ringbuffers_end[current_frame_index] =
             m_global_render_resource._storage_buffer._global_upload_ringbuffers_begin[current_frame_index];
     }
 
+    /// 创建映射表缓冲区。
     void RenderResource::createAndMapStorageBuffer(std::shared_ptr<RHI> rhi)
     {
         VulkanRHI* raw_rhi = static_cast<VulkanRHI*>(rhi.get());

@@ -22,11 +22,13 @@
 
 namespace Piccolo
 {
+    /// 释放 RenderSystem 实例所需的状态。
     RenderSystem::~RenderSystem()
     {
         clear();
     }
 
+    /// 初始化当前对象。
     void RenderSystem::initialize(RenderSystemInitInfo init_info)
     {
         std::shared_ptr<ConfigManager> config_manager = g_runtime_global_context.m_config_manager;
@@ -95,6 +97,7 @@ namespace Piccolo
                  .layout;
     }
 
+    /// 更新当前对象。
     void RenderSystem::tick(float delta_time)
     {
         // process swap data between logic and render contexts
@@ -130,6 +133,7 @@ namespace Piccolo
         }
     }
 
+    /// 清理当前对象。
     void RenderSystem::clear()
     {
         if (m_rhi)
@@ -157,14 +161,19 @@ namespace Piccolo
         m_render_pipeline.reset();
     }
 
+    /// 执行 swapLogicRenderData 对应的处理流程。
     void RenderSystem::swapLogicRenderData() { m_swap_context.swapLogicRenderData(); }
 
+    /// 返回上下文。
     RenderSwapContext& RenderSystem::getSwapContext() { return m_swap_context; }
 
+    /// 返回渲染相机。
     std::shared_ptr<RenderCamera> RenderSystem::getRenderCamera() const { return m_render_camera; }
 
+    /// 返回rhi 数据。
     std::shared_ptr<RHI>          RenderSystem::getRHI() const { return m_rhi; }
 
+    /// 更新随机数引擎。
     void RenderSystem::updateEngineContentViewport(float offset_x, float offset_y, float width, float height)
     {
         std::static_pointer_cast<VulkanRHI>(m_rhi)->m_viewport.x        = offset_x;
@@ -177,6 +186,7 @@ namespace Piccolo
         m_render_camera->setAspect(width / height);
     }
 
+    /// 返回随机数引擎。
     EngineContentViewport RenderSystem::getEngineContentViewport() const
     {
         float x      = std::static_pointer_cast<VulkanRHI>(m_rhi)->m_viewport.x;
@@ -186,16 +196,19 @@ namespace Piccolo
         return {x, y, width, height};
     }
 
+    /// 返回网格。
     uint32_t RenderSystem::getGuidOfPickedMesh(const Vector2& picked_uv)
     {
         return m_render_pipeline->getGuidOfPickedMesh(picked_uv);
     }
 
+    /// 返回网格。
     GObjectID RenderSystem::getGObjectIDByMeshID(uint32_t mesh_id) const
     {
         return m_render_scene->getGObjectIDByMeshID(mesh_id);
     }
 
+    /// 创建axis 数据。
     void RenderSystem::createAxis(std::array<RenderEntity, 3> axis_entities, std::array<RenderMeshData, 3> mesh_datas)
     {
         for (int i = 0; i < axis_entities.size(); i++)
@@ -204,6 +217,7 @@ namespace Piccolo
         }
     }
 
+    /// 设置visible_axis 数据。
     void RenderSystem::setVisibleAxis(std::optional<RenderEntity> axis)
     {
         m_render_scene->m_render_axis = axis;
@@ -218,41 +232,49 @@ namespace Piccolo
         }
     }
 
+    /// 设置selected_axis 数据。
     void RenderSystem::setSelectedAxis(size_t selected_axis)
     {
         std::static_pointer_cast<RenderPipeline>(m_render_pipeline)->setSelectedAxis(selected_axis);
     }
 
+    /// 返回goinstance_id_allocator 数据。
     GuidAllocator<GameObjectPartId>& RenderSystem::getGOInstanceIdAllocator()
     {
         return m_render_scene->getInstanceIdAllocator();
     }
 
+    /// 返回网格资产。
     GuidAllocator<MeshSourceDesc>& RenderSystem::getMeshAssetIdAllocator()
     {
         return m_render_scene->getMeshAssetIdAllocator();
     }
 
+    /// 清理关卡。
     void RenderSystem::clearForLevelReloading()
     {
         m_render_scene->clearForLevelReloading();
     }
 
+    /// 设置vignette_settings 数据。
     void RenderSystem::setVignetteSettings(const VignetteSettings& settings)
     {
         static_cast<RenderPipeline*>(m_render_pipeline.get())->setVignetteSettings(settings);
     }
 
+    /// 设置渲染管线类型。
     void RenderSystem::setRenderPipelineType(RENDER_PIPELINE_TYPE pipeline_type)
     {
         m_render_pipeline_type = pipeline_type;
     }
 
+    /// 初始化uirender_backend 数据。
     void RenderSystem::initializeUIRenderBackend(WindowUI* window_ui)
     {
         m_render_pipeline->initializeUIRenderBackend(window_ui);
     }
 
+    /// 处理swap_data 数据。
     void RenderSystem::processSwapData()
     {
         RenderSwapData& swap_data = m_swap_context.getRenderSwapData();

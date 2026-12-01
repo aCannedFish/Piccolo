@@ -76,11 +76,13 @@
 
 namespace Piccolo
 {
+    /// 释放 VulkanRHI 实例所需的状态。
     VulkanRHI::~VulkanRHI()
     {
         // TODO
     }
 
+    /// 按平台配置验证层和 ICD，随后创建实例、设备、交换链、命令池、同步对象和描述符池。
     void VulkanRHI::initialize(RHIInitInfo init_info)
     {
         m_window = init_info.window_system->getWindow();
@@ -154,12 +156,14 @@ namespace Piccolo
         createAssetAllocator();
     }
 
+    /// 准备上下文。
     void VulkanRHI::prepareContext()
     {
         m_vk_current_command_buffer = m_vk_command_buffers[m_current_frame_index];
         ((VulkanCommandBuffer*)m_current_command_buffer)->setResource(m_vk_current_command_buffer);
     }
 
+    /// 清理当前对象。
     void VulkanRHI::clear()
     {
         if (m_enable_validation_Layers)
@@ -168,6 +172,7 @@ namespace Piccolo
         }
     }
 
+    /// 执行 waitForFences 对应的处理流程。
     void VulkanRHI::waitForFences()
     {
         VkResult res_wait_for_fences =
@@ -178,6 +183,7 @@ namespace Piccolo
         }
     }
 
+    /// 执行 waitForFences 对应的处理流程。
     bool VulkanRHI::waitForFences(uint32_t fenceCount, const RHIFence* const* pFences, RHIBool32 waitAll, uint64_t timeout)
     {
         //fence
@@ -204,6 +210,7 @@ namespace Piccolo
         }
     }
 
+    /// 返回设备。
     void VulkanRHI::getPhysicalDeviceProperties(RHIPhysicalDeviceProperties* pProperties)
     {
         VkPhysicalDeviceProperties vk_physical_device_properties;
@@ -355,6 +362,7 @@ namespace Piccolo
 
     }
 
+    /// 重置命令。
     void VulkanRHI::resetCommandPool()
     {
         VkResult res_reset_command_pool = _vkResetCommandPool(m_device, m_command_pools[m_current_frame_index], 0);
@@ -364,6 +372,7 @@ namespace Piccolo
         }
     }
 
+    /// 获取下一张交换链图像；尺寸变化时重建交换链和 Pass 附件，否则开始当前帧命令缓冲。
     bool VulkanRHI::prepareBeforePass(std::function<void()> passUpdateAfterRecreateSwapchain)
     {
         VkResult acquire_image_result =
@@ -385,7 +394,7 @@ namespace Piccolo
             recreateSwapchain();
             passUpdateAfterRecreateSwapchain();
 
-            // NULL submit to wait semaphore
+            // 提交空命令以消费获取图像信号量，避免 suboptimal 分支遗留未等待的信号量。
             VkPipelineStageFlags wait_stages[] = {VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT};
             VkSubmitInfo         submit_info   = {};
             submit_info.sType                  = VK_STRUCTURE_TYPE_SUBMIT_INFO;
@@ -423,7 +432,7 @@ namespace Piccolo
             }
         }
 
-        // begin command buffer
+        // 当前帧命令池已在管线入口重置，这里开始记录主渲染命令缓冲。
         VkCommandBufferBeginInfo command_buffer_begin_info {};
         command_buffer_begin_info.sType            = VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO;
         command_buffer_begin_info.flags            = 0;
@@ -440,9 +449,10 @@ namespace Piccolo
         return false;
     }
 
+    /// 结束并提交当前帧命令，等待图像可用信号量，随后呈现交换链图像。
     void VulkanRHI::submitRendering(std::function<void()> passUpdateAfterRecreateSwapchain)
     {
-        // end command buffer
+        // 命令录制完成后，交给图形队列统一执行。
         VkResult res_end_command_buffer = _vkEndCommandBuffer(m_vk_command_buffers[m_current_frame_index]);
         if (VK_SUCCESS != res_end_command_buffer)
         {
@@ -453,7 +463,7 @@ namespace Piccolo
         VkSemaphore semaphores[2] = { ((VulkanSemaphore*)m_image_available_for_texturescopy_semaphores[m_current_frame_index])->getResource(),
                                      m_image_finished_for_presentation_semaphores[m_current_frame_index] };
 
-        // submit command buffer
+        // 图形队列等待交换链图像可用，并通知纹理拷贝和呈现流程。
         VkPipelineStageFlags wait_stages[] = {VK_PIPELINE_STAGE_COLOR_ATTACHMENT_OUTPUT_BIT};
         VkSubmitInfo         submit_info   = {};
         submit_info.sType                  = VK_STRUCTURE_TYPE_SUBMIT_INFO;
@@ -508,6 +518,7 @@ namespace Piccolo
         m_current_frame_index = (m_current_frame_index + 1) % k_max_frames_in_flight;
     }
 
+    /// 开始处理single_time_commands 数据。
     RHICommandBuffer* VulkanRHI::beginSingleTimeCommands()
     {
         VkCommandBufferAllocateInfo allocInfo {};
@@ -530,6 +541,7 @@ namespace Piccolo
         return rhi_command_buffer;
     }
 
+    /// 结束处理single_time_commands 数据。
     void VulkanRHI::endSingleTimeCommands(RHICommandBuffer* command_buffer)
     {
         VkCommandBuffer vk_command_buffer = ((VulkanCommandBuffer*)command_buffer)->getResource();
@@ -548,6 +560,7 @@ namespace Piccolo
     }
 
     // validation layers
+    /// 检查validation_layer_support 数据。
     bool VulkanRHI::checkValidationLayerSupport()
     {
         uint32_t layerCount;
@@ -578,6 +591,7 @@ namespace Piccolo
         return RHI_SUCCESS;
     }
 
+    /// 返回required_extensions 数据。
     std::vector<const char*> VulkanRHI::getRequiredExtensions()
     {
         uint32_t     glfwExtensionCount = 0;
@@ -599,6 +613,7 @@ namespace Piccolo
     }
 
     // debug callback
+    /// 执行 debugCallback 对应的处理流程。
     static VKAPI_ATTR VkBool32 VKAPI_CALL debugCallback(VkDebugUtilsMessageSeverityFlagBitsEXT,
                                                         VkDebugUtilsMessageTypeFlagsEXT,
                                                         const VkDebugUtilsMessengerCallbackDataEXT* pCallbackData,
@@ -608,6 +623,7 @@ namespace Piccolo
         return VK_FALSE;
     }
 
+    /// 执行 populateDebugMessengerCreateInfo 对应的处理流程。
     void VulkanRHI::populateDebugMessengerCreateInfo(VkDebugUtilsMessengerCreateInfoEXT& createInfo)
     {
         createInfo       = {};
@@ -619,6 +635,7 @@ namespace Piccolo
         createInfo.pfnUserCallback = debugCallback;
     }
 
+    /// 创建实例。
     void VulkanRHI::createInstance()
     {
         // validation layer will be enabled in debug mode
@@ -669,6 +686,7 @@ namespace Piccolo
         }
     }
 
+    /// 初始化debug_messenger 数据。
     void VulkanRHI::initializeDebugMessenger()
     {
         if (m_enable_validation_Layers)
@@ -690,6 +708,7 @@ namespace Piccolo
         }
     }
 
+    /// 创建窗口。
     void VulkanRHI::createWindowSurface()
     {
         if (glfwCreateWindowSurface(m_instance, m_window, nullptr, &m_surface) != VK_SUCCESS)
@@ -698,6 +717,7 @@ namespace Piccolo
         }
     }
 
+    /// 初始化设备。
     void VulkanRHI::initializePhysicalDevice()
     {
         uint32_t physical_device_count;
@@ -756,6 +776,7 @@ namespace Piccolo
 
     // logical device (m_vulkan_context._device : graphic queue, present queue,
     // feature:samplerAnisotropy)
+    /// 创建设备。
     void VulkanRHI::createLogicalDevice()
     {
         m_queue_indices = findQueueFamilies(m_physical_device);
@@ -861,6 +882,7 @@ namespace Piccolo
         m_depth_image_format = (RHIFormat)findDepthFormat();
     }
 
+    /// 创建命令。
     void VulkanRHI::createCommandPool()
     {
         // default graphics command pool
@@ -899,6 +921,7 @@ namespace Piccolo
         }
     }
 
+    /// 创建命令。
     bool VulkanRHI::createCommandPool(const RHICommandPoolCreateInfo* pCreateInfo, RHICommandPool* &pCommandPool)
     {
         VkCommandPoolCreateInfo create_info{};
@@ -923,6 +946,7 @@ namespace Piccolo
         }
     }
 
+    /// 创建描述符。
     bool VulkanRHI::createDescriptorPool(const RHIDescriptorPoolCreateInfo* pCreateInfo, RHIDescriptorPool* & pDescriptorPool)
     {
         int size = pCreateInfo->poolSizeCount;
@@ -960,6 +984,7 @@ namespace Piccolo
         }
     }
 
+    /// 创建描述符布局。
     bool VulkanRHI::createDescriptorSetLayout(const RHIDescriptorSetLayoutCreateInfo* pCreateInfo, RHIDescriptorSetLayout* &pSetLayout)
     {
         //descriptor_set_layout_binding
@@ -1033,6 +1058,7 @@ namespace Piccolo
         }
     }
 
+    /// 创建fence 数据。
     bool VulkanRHI::createFence(const RHIFenceCreateInfo* pCreateInfo, RHIFence* &pFence)
     {
         VkFenceCreateInfo create_info{};
@@ -1056,6 +1082,7 @@ namespace Piccolo
         }
     }
 
+    /// 创建帧缓冲。
     bool VulkanRHI::createFramebuffer(const RHIFramebufferCreateInfo* pCreateInfo, RHIFramebuffer* &pFramebuffer)
     {
         //image_view
@@ -1096,6 +1123,7 @@ namespace Piccolo
         }
     }
 
+    /// 创建graphics_pipelines 数据。
     bool VulkanRHI::createGraphicsPipelines(RHIPipelineCache* pipelineCache, uint32_t createInfoCount, const RHIGraphicsPipelineCreateInfo* pCreateInfo, RHIPipeline* &pPipelines)
     {
         //pipeline_shader_stage_create_info
@@ -1424,6 +1452,7 @@ namespace Piccolo
         }
     }
 
+    /// 创建compute_pipelines 数据。
     bool VulkanRHI::createComputePipelines(RHIPipelineCache* pipelineCache, uint32_t createInfoCount, const RHIComputePipelineCreateInfo* pCreateInfos, RHIPipeline*& pPipelines)
     {
         VkPipelineShaderStageCreateInfo shader_stage_create_info{};
@@ -1480,6 +1509,7 @@ namespace Piccolo
         }
     }
 
+    /// 创建管线布局。
     bool VulkanRHI::createPipelineLayout(const RHIPipelineLayoutCreateInfo* pCreateInfo, RHIPipelineLayout* &pPipelineLayout)
     {
         //descriptor_set_layout
@@ -1526,6 +1556,7 @@ namespace Piccolo
         }
     }
 
+    /// 创建渲染渲染 Pass。
     bool VulkanRHI::createRenderPass(const RHIRenderPassCreateInfo* pCreateInfo, RHIRenderPass* &pRenderPass)
     {
         // attachment convert
@@ -1679,6 +1710,7 @@ namespace Piccolo
         }
     }
 
+    /// 创建sampler 数据。
     bool VulkanRHI::createSampler(const RHISamplerCreateInfo* pCreateInfo, RHISampler* &pSampler)
     {
         VkSamplerCreateInfo create_info{};
@@ -1717,6 +1749,7 @@ namespace Piccolo
         }
     }
 
+    /// 创建semaphore 数据。
     bool VulkanRHI::createSemaphore(const RHISemaphoreCreateInfo* pCreateInfo, RHISemaphore* &pSemaphore)
     {
         VkSemaphoreCreateInfo create_info{};
@@ -1740,6 +1773,7 @@ namespace Piccolo
         }
     }
 
+    /// 执行 waitForFencesPFN 对应的处理流程。
     bool VulkanRHI::waitForFencesPFN(uint32_t fenceCount, RHIFence* const* pFences, RHIBool32 waitAll, uint64_t timeout)
     {
         //fence
@@ -1766,6 +1800,7 @@ namespace Piccolo
         }
     }
 
+    /// 重置fences_pfn 数据。
     bool VulkanRHI::resetFencesPFN(uint32_t fenceCount, RHIFence* const* pFences)
     {
         //fence
@@ -1792,6 +1827,7 @@ namespace Piccolo
         }
     }
 
+    /// 重置命令。
     bool VulkanRHI::resetCommandPoolPFN(RHICommandPool* commandPool, RHICommandPoolResetFlags flags)
     {
         VkResult result = _vkResetCommandPool(m_device, ((VulkanCommandPool*)commandPool)->getResource(), (VkCommandPoolResetFlags)flags);
@@ -1807,6 +1843,7 @@ namespace Piccolo
         }
     }
 
+    /// 开始处理命令缓冲区。
     bool VulkanRHI::beginCommandBufferPFN(RHICommandBuffer* commandBuffer, const RHICommandBufferBeginInfo* pBeginInfo)
     {
         VkCommandBufferInheritanceInfo* command_buffer_inheritance_info_ptr = nullptr;
@@ -1843,6 +1880,7 @@ namespace Piccolo
         }
     }
 
+    /// 结束处理命令缓冲区。
     bool VulkanRHI::endCommandBufferPFN(RHICommandBuffer* commandBuffer)
     {
         VkResult result = _vkEndCommandBuffer(((VulkanCommandBuffer*)commandBuffer)->getResource());
@@ -1858,6 +1896,7 @@ namespace Piccolo
         }
     }
 
+    /// 执行 cmdBeginRenderPassPFN 对应的处理流程。
     void VulkanRHI::cmdBeginRenderPassPFN(RHICommandBuffer* commandBuffer, const RHIRenderPassBeginInfo* pRenderPassBegin, RHISubpassContents contents)
     {
         VkOffset2D offset_2d{};
@@ -1915,21 +1954,25 @@ namespace Piccolo
         return _vkCmdBeginRenderPass(((VulkanCommandBuffer*)commandBuffer)->getResource(), &vk_render_pass_begin_info, (VkSubpassContents)contents);
     }
 
+    /// 执行 cmdNextSubpassPFN 对应的处理流程。
     void VulkanRHI::cmdNextSubpassPFN(RHICommandBuffer* commandBuffer, RHISubpassContents contents)
     {
         return _vkCmdNextSubpass(((VulkanCommandBuffer*)commandBuffer)->getResource(), ((VkSubpassContents)contents));
     }
 
+    /// 执行 cmdEndRenderPassPFN 对应的处理流程。
     void VulkanRHI::cmdEndRenderPassPFN(RHICommandBuffer* commandBuffer)
     {
         return _vkCmdEndRenderPass(((VulkanCommandBuffer*)commandBuffer)->getResource());
     }
 
+    /// 执行 cmdBindPipelinePFN 对应的处理流程。
     void VulkanRHI::cmdBindPipelinePFN(RHICommandBuffer* commandBuffer, RHIPipelineBindPoint pipelineBindPoint, RHIPipeline* pipeline)
     {
         return _vkCmdBindPipeline(((VulkanCommandBuffer*)commandBuffer)->getResource(), (VkPipelineBindPoint)pipelineBindPoint, ((VulkanPipeline*)pipeline)->getResource());
     }
 
+    /// 执行 cmdSetViewportPFN 对应的处理流程。
     void VulkanRHI::cmdSetViewportPFN(RHICommandBuffer* commandBuffer, uint32_t firstViewport, uint32_t viewportCount, const RHIViewport* pViewports)
     {
         //viewport
@@ -1951,6 +1994,7 @@ namespace Piccolo
         return _vkCmdSetViewport(((VulkanCommandBuffer*)commandBuffer)->getResource(), firstViewport, viewportCount, vk_viewport_list.data());
     }
 
+    /// 执行 cmdSetScissorPFN 对应的处理流程。
     void VulkanRHI::cmdSetScissorPFN(RHICommandBuffer* commandBuffer, uint32_t firstScissor, uint32_t scissorCount, const RHIRect2D* pScissors)
     {
         //rect_2d
@@ -1977,6 +2021,7 @@ namespace Piccolo
         return _vkCmdSetScissor(((VulkanCommandBuffer*)commandBuffer)->getResource(), firstScissor, scissorCount, vk_rect_2d_list.data());
     }
 
+    /// 执行 cmdBindVertexBuffersPFN 对应的处理流程。
     void VulkanRHI::cmdBindVertexBuffersPFN(
         RHICommandBuffer* commandBuffer,
         uint32_t firstBinding,
@@ -2009,11 +2054,13 @@ namespace Piccolo
         return _vkCmdBindVertexBuffers(((VulkanCommandBuffer*)commandBuffer)->getResource(), firstBinding, bindingCount, vk_buffer_list.data(), vk_device_size_list.data());
     }
 
+    /// 执行 cmdBindIndexBufferPFN 对应的处理流程。
     void VulkanRHI::cmdBindIndexBufferPFN(RHICommandBuffer* commandBuffer, RHIBuffer* buffer, RHIDeviceSize offset, RHIIndexType indexType)
     {
         return _vkCmdBindIndexBuffer(((VulkanCommandBuffer*)commandBuffer)->getResource(), ((VulkanBuffer*)buffer)->getResource(), (VkDeviceSize)offset, (VkIndexType)indexType);
     }
 
+    /// 执行 cmdBindDescriptorSetsPFN 对应的处理流程。
     void VulkanRHI::cmdBindDescriptorSetsPFN(
         RHICommandBuffer* commandBuffer,
         RHIPipelineBindPoint pipelineBindPoint,
@@ -2056,11 +2103,13 @@ namespace Piccolo
             vk_offset_list.data());
     }
 
+    /// 执行 cmdDrawIndexedPFN 对应的处理流程。
     void VulkanRHI::cmdDrawIndexedPFN(RHICommandBuffer* commandBuffer, uint32_t indexCount, uint32_t instanceCount, uint32_t firstIndex, int32_t vertexOffset, uint32_t firstInstance)
     {
         return _vkCmdDrawIndexed(((VulkanCommandBuffer*)commandBuffer)->getResource(), indexCount, instanceCount, firstIndex, vertexOffset, firstInstance);
     }
 
+    /// 执行 cmdClearAttachmentsPFN 对应的处理流程。
     void VulkanRHI::cmdClearAttachmentsPFN(
         RHICommandBuffer* commandBuffer,
         uint32_t attachmentCount,
@@ -2130,6 +2179,7 @@ namespace Piccolo
             vk_clear_rect_list.data());
     }
 
+    /// 开始处理命令缓冲区。
     bool VulkanRHI::beginCommandBuffer(RHICommandBuffer* commandBuffer, const RHICommandBufferBeginInfo* pBeginInfo)
     {
         VkCommandBufferInheritanceInfo command_buffer_inheritance_info{};
@@ -2167,6 +2217,7 @@ namespace Piccolo
         }
     }
 
+    /// 结束处理命令缓冲区。
     bool VulkanRHI::endCommandBuffer(RHICommandBuffer* commandBuffer)
     {
         VkResult result = vkEndCommandBuffer(((VulkanCommandBuffer*)commandBuffer)->getResource());
@@ -2182,6 +2233,7 @@ namespace Piccolo
         }
     }
 
+    /// 更新描述符。
     void VulkanRHI::updateDescriptorSets(
         uint32_t descriptorWriteCount,
         const RHIWriteDescriptorSet* pDescriptorWrites,
@@ -2287,6 +2339,7 @@ namespace Piccolo
         vkUpdateDescriptorSets(m_device, descriptorWriteCount, vk_write_descriptor_set_list.data(), descriptorCopyCount, vk_copy_descriptor_set_list.data());
     }
 
+    /// 执行 queueSubmit 对应的处理流程。
     bool VulkanRHI::queueSubmit(RHIQueue* queue, uint32_t submitCount, const RHISubmitInfo* pSubmits, RHIFence* fence)
     {
         //submit_info
@@ -2421,6 +2474,7 @@ namespace Piccolo
         }
     }
 
+    /// 执行 queueWaitIdle 对应的处理流程。
     bool VulkanRHI::queueWaitIdle(RHIQueue* queue)
     {
         VkResult result = vkQueueWaitIdle(((VulkanQueue*)queue)->getResource());
@@ -2436,6 +2490,7 @@ namespace Piccolo
         }
     }
 
+    /// 执行 cmdPipelineBarrier 对应的处理流程。
     void VulkanRHI::cmdPipelineBarrier(RHICommandBuffer* commandBuffer,
         RHIPipelineStageFlags srcStageMask,
         RHIPipelineStageFlags dstStageMask,
@@ -2522,6 +2577,7 @@ namespace Piccolo
             vk_image_memory_barrier_list.data());
     }
 
+    /// 执行 cmdPushConstants 对应的处理流程。
     void VulkanRHI::cmdPushConstants(RHICommandBuffer* command_buffer,
                                      RHIPipelineLayout* layout,
                                      RHIShaderStageFlags stage_flags,
@@ -2534,21 +2590,25 @@ namespace Piccolo
                            static_cast<VkShaderStageFlags>(stage_flags), offset, size, values);
     }
 
+    /// 执行 cmdDraw 对应的处理流程。
     void VulkanRHI::cmdDraw(RHICommandBuffer* commandBuffer, uint32_t vertexCount, uint32_t instanceCount, uint32_t firstVertex, uint32_t firstInstance)
     {
         vkCmdDraw(((VulkanCommandBuffer*)commandBuffer)->getResource(), vertexCount, instanceCount, firstVertex, firstInstance);
     }
     
+    /// 执行 cmdDispatch 对应的处理流程。
     void VulkanRHI::cmdDispatch(RHICommandBuffer* commandBuffer, uint32_t groupCountX, uint32_t groupCountY, uint32_t groupCountZ)
     {
         vkCmdDispatch(((VulkanCommandBuffer*)commandBuffer)->getResource(), groupCountX, groupCountY, groupCountZ);
     }
 
+    /// 执行 cmdDispatchIndirect 对应的处理流程。
     void VulkanRHI::cmdDispatchIndirect(RHICommandBuffer* commandBuffer, RHIBuffer* buffer, RHIDeviceSize offset)
     {
         vkCmdDispatchIndirect(((VulkanCommandBuffer*)commandBuffer)->getResource(), ((VulkanBuffer*)buffer)->getResource(), offset);
     }
 
+    /// 执行 cmdCopyImageToBuffer 对应的处理流程。
     void VulkanRHI::cmdCopyImageToBuffer(
         RHICommandBuffer* commandBuffer,
         RHIImage* srcImage,
@@ -2606,6 +2666,7 @@ namespace Piccolo
             vk_buffer_image_copy_list.data());
     }
 
+    /// 执行 cmdCopyImageToImage 对应的处理流程。
     void VulkanRHI::cmdCopyImageToImage(RHICommandBuffer* commandBuffer, RHIImage* srcImage, RHIImageAspectFlagBits srcFlag, RHIImage* dstImage, RHIImageAspectFlagBits dstFlag, uint32_t width, uint32_t height)
     {
         VkImageCopy imagecopyRegion = {};
@@ -2624,6 +2685,7 @@ namespace Piccolo
             &imagecopyRegion);
     }
 
+    /// 执行 cmdCopyBuffer 对应的处理流程。
     void VulkanRHI::cmdCopyBuffer(RHICommandBuffer* commandBuffer, RHIBuffer* srcBuffer, RHIBuffer* dstBuffer, uint32_t regionCount, RHIBufferCopy* pRegions)
     {
         VkBufferCopy copyRegion{};
@@ -2638,6 +2700,7 @@ namespace Piccolo
             &copyRegion);
     }
 
+    /// 创建命令。
     void VulkanRHI::createCommandBuffers()
     {
         VkCommandBufferAllocateInfo command_buffer_allocate_info {};
@@ -2659,6 +2722,7 @@ namespace Piccolo
         }
     }
 
+    /// 创建描述符。
     void VulkanRHI::createDescriptorPool()
     {
         // Since DescriptorSet should be treated as asset in Vulkan, DescriptorPool
@@ -2700,6 +2764,7 @@ namespace Piccolo
 
     // semaphore : signal an image is ready for rendering // ready for presentation
     // (m_vulkan_context._swapchain_images --> semaphores, fences)
+    /// 创建sync_primitives 数据。
     void VulkanRHI::createSyncPrimitives()
     {
         VkSemaphoreCreateInfo semaphore_create_info {};
@@ -2731,6 +2796,7 @@ namespace Piccolo
         }
     }
 
+    /// 创建帧缓冲图像。
     void VulkanRHI::createFramebufferImageAndView()
     {
         VulkanUtil::createImage(m_physical_device,
@@ -2752,6 +2818,7 @@ namespace Piccolo
             VulkanUtil::createImageView(m_device, ((VulkanImage*)m_depth_image)->getResource(), (VkFormat)m_depth_image_format, VK_IMAGE_ASPECT_DEPTH_BIT, VK_IMAGE_VIEW_TYPE_2D, 1, 1));
     }
 
+    /// 返回or_create_default_sampler 数据。
     RHISampler* VulkanRHI::getOrCreateDefaultSampler(RHIDefaultSamplerType type)
     {
         switch (type)
@@ -2780,6 +2847,7 @@ namespace Piccolo
         }
     }
 
+    /// 返回or_create_mipmap_sampler 数据。
     RHISampler* VulkanRHI::getOrCreateMipmapSampler(uint32_t width, uint32_t height)
     {
         if (width == 0 || height == 0)
@@ -2808,6 +2876,7 @@ namespace Piccolo
         }
     }
 
+    /// 创建着色器。
     RHIShader* VulkanRHI::createShaderModule(const std::vector<unsigned char>& shader_code)
     {
         RHIShader* shahder = new VulkanShader();
@@ -2819,6 +2888,7 @@ namespace Piccolo
         return shahder;
     }
 
+    /// 创建缓冲区。
     void VulkanRHI::createBuffer(RHIDeviceSize size, RHIBufferUsageFlags usage, RHIMemoryPropertyFlags properties, RHIBuffer* & buffer, RHIDeviceMemory* & buffer_memory)
     {
         VkBuffer vk_buffer;
@@ -2832,6 +2902,7 @@ namespace Piccolo
         ((VulkanDeviceMemory*)buffer_memory)->setResource(vk_device_memory);
     }
 
+    /// 创建缓冲区。
     void VulkanRHI::createBufferAndInitialize(RHIBufferUsageFlags usage, RHIMemoryPropertyFlags properties, RHIBuffer*& buffer, RHIDeviceMemory*& buffer_memory, RHIDeviceSize size, void* data, int datasize)
     {
         VkBuffer vk_buffer;
@@ -2845,6 +2916,7 @@ namespace Piccolo
         ((VulkanDeviceMemory*)buffer_memory)->setResource(vk_device_memory);
     }
 
+    /// 创建缓冲区。
     bool VulkanRHI::createBufferVMA(VmaAllocator allocator, const RHIBufferCreateInfo* pBufferCreateInfo, const VmaAllocationCreateInfo* pAllocationCreateInfo, RHIBuffer* & pBuffer, VmaAllocation* pAllocation, VmaAllocationInfo* pAllocationInfo)
     {
         VkBuffer vk_buffer;
@@ -2878,6 +2950,7 @@ namespace Piccolo
         }
     }
 
+    /// 创建缓冲区。
     bool VulkanRHI::createBufferWithAlignmentVMA(VmaAllocator allocator, const RHIBufferCreateInfo* pBufferCreateInfo, const VmaAllocationCreateInfo* pAllocationCreateInfo, RHIDeviceSize minAlignment, RHIBuffer* &pBuffer, VmaAllocation* pAllocation, VmaAllocationInfo* pAllocationInfo)
     {
         VkBuffer vk_buffer;
@@ -2914,6 +2987,7 @@ namespace Piccolo
     }
 
 
+    /// 复制缓冲区。
     void VulkanRHI::copyBuffer(RHIBuffer* srcBuffer, RHIBuffer* dstBuffer, RHIDeviceSize srcOffset, RHIDeviceSize dstOffset, RHIDeviceSize size)
     {
         VkBuffer vk_src_buffer = ((VulkanBuffer*)srcBuffer)->getResource();
@@ -2921,6 +2995,7 @@ namespace Piccolo
         VulkanUtil::copyBuffer(this, vk_src_buffer, vk_dst_buffer, srcOffset, dstOffset, size);
     }
 
+    /// 创建图像。
     void VulkanRHI::createImage(uint32_t image_width, uint32_t image_height, RHIFormat format, RHIImageTiling image_tiling, RHIImageUsageFlags image_usage_flags, RHIMemoryPropertyFlags memory_property_flags,
         RHIImage* &image, RHIDeviceMemory* &memory, RHIImageCreateFlags image_create_flags, uint32_t array_layers, uint32_t miplevels)
     {
@@ -2947,6 +3022,7 @@ namespace Piccolo
         ((VulkanDeviceMemory*)memory)->setResource(vk_device_memory);
     }
 
+    /// 创建图像。
     void VulkanRHI::createImageView(RHIImage* image, RHIFormat format, RHIImageAspectFlags image_aspect_flags, RHIImageViewType view_type, uint32_t layout_count, uint32_t miplevels,
         RHIImageView* &image_view)
     {
@@ -2957,6 +3033,7 @@ namespace Piccolo
         ((VulkanImageView*)image_view)->setResource(vk_image_view);
     }
 
+    /// 创建全局图像。
     void VulkanRHI::createGlobalImage(RHIImage* &image, RHIImageView* &image_view, VmaAllocation& image_allocation, uint32_t texture_image_width, uint32_t texture_image_height, void* texture_image_pixels, RHIFormat texture_image_format, uint32_t miplevels)
     {
         VkImage vk_image;
@@ -2970,6 +3047,7 @@ namespace Piccolo
         ((VulkanImageView*)image_view)->setResource(vk_image_view);
     }
 
+    /// 创建映射表。
     void VulkanRHI::createCubeMap(RHIImage* &image, RHIImageView* &image_view, VmaAllocation& image_allocation, uint32_t texture_image_width, uint32_t texture_image_height, std::array<void*, 6> texture_image_pixels, RHIFormat texture_image_format, uint32_t miplevels)
     {
         VkImage vk_image;
@@ -2983,6 +3061,7 @@ namespace Piccolo
         ((VulkanImageView*)image_view)->setResource(vk_image_view);
     }
 
+    /// 创建交换链图像。
     void VulkanRHI::createSwapchainImageViews()
     {
         m_swapchain_imageviews.resize(m_swapchain_images.size());
@@ -3003,6 +3082,7 @@ namespace Piccolo
         }
     }
 
+    /// 创建资产。
     void VulkanRHI::createAssetAllocator()
     {
         VmaVulkanFunctions vulkanFunctions    = {};
@@ -3020,6 +3100,7 @@ namespace Piccolo
     }
 
     // todo : more descriptorSet
+    /// 分配描述符。
     bool VulkanRHI::allocateDescriptorSets(const RHIDescriptorSetAllocateInfo* pAllocateInfo, RHIDescriptorSet* &pDescriptorSets)
     {
         //descriptor_set_layout
@@ -3060,6 +3141,7 @@ namespace Piccolo
         }
     }
 
+    /// 分配命令。
     bool VulkanRHI::allocateCommandBuffers(const RHICommandBufferAllocateInfo* pAllocateInfo, RHICommandBuffer* &pCommandBuffers)
     {
         VkCommandBufferAllocateInfo command_buffer_allocate_info{};
@@ -3085,6 +3167,7 @@ namespace Piccolo
         }
     }
 
+    /// 创建交换链。
     void VulkanRHI::createSwapchain()
     {
         // query all supports of this physical device
@@ -3153,6 +3236,7 @@ namespace Piccolo
         m_scissor = {{0, 0}, {m_swapchain_extent.width, m_swapchain_extent.height}};
     }
 
+    /// 清理交换链。
     void VulkanRHI::clearSwapchain()
     {
         for (auto imageview : m_swapchain_imageviews)
@@ -3162,6 +3246,7 @@ namespace Piccolo
         vkDestroySwapchainKHR(m_device, m_swapchain, NULL); // also swapchain images
     }
 
+    /// 销毁default_sampler 数据。
     void VulkanRHI::destroyDefaultSampler(RHIDefaultSamplerType type)
     {
         switch (type)
@@ -3179,6 +3264,7 @@ namespace Piccolo
         }
     }
 
+    /// 销毁mipmapped_sampler 数据。
     void VulkanRHI::destroyMipmappedSampler()
     {
         VulkanUtil::destroyMipmappedSampler(m_device);
@@ -3190,6 +3276,7 @@ namespace Piccolo
         m_mipmap_sampler_map.clear();
     }
 
+    /// 销毁着色器。
     void VulkanRHI::destroyShaderModule(RHIShader* shaderModule)
     {
         vkDestroyShaderModule(m_device, ((VulkanShader*)shaderModule)->getResource(), nullptr);
@@ -3197,69 +3284,82 @@ namespace Piccolo
         delete(shaderModule);
     }
 
+    /// 销毁semaphore 数据。
     void VulkanRHI::destroySemaphore(RHISemaphore* semaphore)
     {
         vkDestroySemaphore(m_device, ((VulkanSemaphore*)semaphore)->getResource(), nullptr);
     }
 
+    /// 销毁sampler 数据。
     void VulkanRHI::destroySampler(RHISampler* sampler)
     {
         vkDestroySampler(m_device, ((VulkanSampler*)sampler)->getResource(), nullptr);
     }
 
+    /// 销毁实例。
     void VulkanRHI::destroyInstance(RHIInstance* instance)
     {
         vkDestroyInstance(((VulkanInstance*)instance)->getResource(), nullptr);
     }
 
+    /// 销毁图像。
     void VulkanRHI::destroyImageView(RHIImageView* imageView)
     {
         vkDestroyImageView(m_device, ((VulkanImageView*)imageView)->getResource(), nullptr);
     }
 
+    /// 销毁图像。
     void VulkanRHI::destroyImage(RHIImage* image)
     {
         vkDestroyImage(m_device, ((VulkanImage*)image)->getResource(), nullptr);
     }
 
+    /// 销毁帧缓冲。
     void VulkanRHI::destroyFramebuffer(RHIFramebuffer* framebuffer)
     {
         vkDestroyFramebuffer(m_device, ((VulkanFramebuffer*)framebuffer)->getResource(), nullptr);
     }
 
+    /// 销毁fence 数据。
     void VulkanRHI::destroyFence(RHIFence* fence)
     {
         vkDestroyFence(m_device, ((VulkanFence*)fence)->getResource(), nullptr);
     }
 
+    /// 销毁设备。
     void VulkanRHI::destroyDevice()
     {
         vkDestroyDevice(m_device, nullptr);
     }
 
+    /// 销毁命令。
     void VulkanRHI::destroyCommandPool(RHICommandPool* commandPool)
     {
         vkDestroyCommandPool(m_device, ((VulkanCommandPool*)commandPool)->getResource(), nullptr);
     }
 
+    /// 销毁缓冲区。
     void VulkanRHI::destroyBuffer(RHIBuffer* &buffer)
     {
         vkDestroyBuffer(m_device, ((VulkanBuffer*)buffer)->getResource(), nullptr);
         RHI_DELETE_PTR(buffer);
     }
 
+    /// 执行 freeCommandBuffers 对应的处理流程。
     void VulkanRHI::freeCommandBuffers(RHICommandPool* commandPool, uint32_t commandBufferCount, RHICommandBuffer* pCommandBuffers)
     {
         VkCommandBuffer vk_command_buffer = ((VulkanCommandBuffer*)pCommandBuffers)->getResource();
         vkFreeCommandBuffers(m_device, ((VulkanCommandPool*)commandPool)->getResource(), commandBufferCount, &vk_command_buffer);
     }
 
+    /// 执行 freeMemory 对应的处理流程。
     void VulkanRHI::freeMemory(RHIDeviceMemory* &memory)
     {
         vkFreeMemory(m_device, ((VulkanDeviceMemory*)memory)->getResource(), nullptr);
         RHI_DELETE_PTR(memory);
     }
 
+    /// 执行 mapMemory 对应的处理流程。
     bool VulkanRHI::mapMemory(RHIDeviceMemory* memory, RHIDeviceSize offset, RHIDeviceSize size, RHIMemoryMapFlags flags, void** ppData)
     {
         VkResult result = vkMapMemory(m_device, ((VulkanDeviceMemory*)memory)->getResource(), offset, size, (VkMemoryMapFlags)flags, ppData);
@@ -3275,11 +3375,13 @@ namespace Piccolo
         }
     }
 
+    /// 执行 unmapMemory 对应的处理流程。
     void VulkanRHI::unmapMemory(RHIDeviceMemory* memory)
     {
         vkUnmapMemory(m_device, ((VulkanDeviceMemory*)memory)->getResource());
     }
 
+    /// 执行 invalidateMappedMemoryRanges 对应的处理流程。
     void VulkanRHI::invalidateMappedMemoryRanges(void* pNext, RHIDeviceMemory* memory, RHIDeviceSize offset, RHIDeviceSize size)
     {
         VkMappedMemoryRange mappedRange{};
@@ -3290,6 +3392,7 @@ namespace Piccolo
         vkInvalidateMappedMemoryRanges(m_device, 1, &mappedRange);
     }
 
+    /// 执行 flushMappedMemoryRanges 对应的处理流程。
     void VulkanRHI::flushMappedMemoryRanges(void* pNext, RHIDeviceMemory* memory, RHIDeviceSize offset, RHIDeviceSize size)
     {
         VkMappedMemoryRange mappedRange{};
@@ -3300,11 +3403,13 @@ namespace Piccolo
         vkFlushMappedMemoryRanges(m_device, 1, &mappedRange);
     }
 
+    /// 返回纹理。
     RHISemaphore* &VulkanRHI::getTextureCopySemaphore(uint32_t index)
     {
         return m_image_available_for_texturescopy_semaphores[index];
     }
 
+    /// 重新创建交换链。
     void VulkanRHI::recreateSwapchain()
     {
         int width  = 0;
@@ -3339,6 +3444,7 @@ namespace Piccolo
         createFramebufferImageAndView();
     }
 
+    /// 创建debug_utils_messenger_ext 数据。
     VkResult VulkanRHI::createDebugUtilsMessengerEXT(VkInstance                                instance,
                                                      const VkDebugUtilsMessengerCreateInfoEXT* pCreateInfo,
                                                      const VkAllocationCallbacks*              pAllocator,
@@ -3356,6 +3462,7 @@ namespace Piccolo
         }
     }
 
+    /// 销毁debug_utils_messenger_ext 数据。
     void VulkanRHI::destroyDebugUtilsMessengerEXT(VkInstance                   instance,
                                                   VkDebugUtilsMessengerEXT     debugMessenger,
                                                   const VkAllocationCallbacks* pAllocator)
@@ -3368,6 +3475,7 @@ namespace Piccolo
         }
     }
 
+    /// 查找queue_families 数据。
     Piccolo::QueueFamilyIndices VulkanRHI::findQueueFamilies(VkPhysicalDevice physicalm_device) // for device and surface
     {
         QueueFamilyIndices indices;
@@ -3409,6 +3517,7 @@ namespace Piccolo
         return indices;
     }
 
+    /// 检查设备。
     bool VulkanRHI::checkDeviceExtensionSupport(VkPhysicalDevice physicalm_device)
     {
         uint32_t extension_count;
@@ -3426,6 +3535,7 @@ namespace Piccolo
         return required_extensions.empty();
     }
 
+    /// 检查设备。
     bool VulkanRHI::isDeviceSuitable(VkPhysicalDevice physicalm_device)
     {
         auto queue_indices           = findQueueFamilies(physicalm_device);
@@ -3449,6 +3559,7 @@ namespace Piccolo
         return true;
     }
 
+    /// 执行 querySwapChainSupport 对应的处理流程。
     Piccolo::SwapChainSupportDetails VulkanRHI::querySwapChainSupport(VkPhysicalDevice physicalm_device)
     {
         SwapChainSupportDetails details_result;
@@ -3479,6 +3590,7 @@ namespace Piccolo
         return details_result;
     }
 
+    /// 查找depth_format 数据。
     VkFormat VulkanRHI::findDepthFormat()
     {
         return findSupportedFormat({VK_FORMAT_D32_SFLOAT, VK_FORMAT_D32_SFLOAT_S8_UINT, VK_FORMAT_D24_UNORM_S8_UINT},
@@ -3486,6 +3598,7 @@ namespace Piccolo
                                    VK_FORMAT_FEATURE_DEPTH_STENCIL_ATTACHMENT_BIT);
     }
 
+    /// 查找supported_format 数据。
     VkFormat VulkanRHI::findSupportedFormat(const std::vector<VkFormat>& candidates,
                                             VkImageTiling                tiling,
                                             VkFormatFeatureFlags         features)
@@ -3510,6 +3623,7 @@ namespace Piccolo
     }
 
     VkSurfaceFormatKHR
+    /// 执行 chooseSwapchainSurfaceFormatFromDetails 对应的处理流程。
     VulkanRHI::chooseSwapchainSurfaceFormatFromDetails(const std::vector<VkSurfaceFormatKHR>& available_surface_formats)
     {
         for (const auto& surface_format : available_surface_formats)
@@ -3526,6 +3640,7 @@ namespace Piccolo
     }
 
     VkPresentModeKHR
+    /// 执行 chooseSwapchainPresentModeFromDetails 对应的处理流程。
     VulkanRHI::chooseSwapchainPresentModeFromDetails(const std::vector<VkPresentModeKHR>& available_present_modes)
     {
         for (VkPresentModeKHR present_mode : available_present_modes)
@@ -3539,6 +3654,7 @@ namespace Piccolo
         return VK_PRESENT_MODE_FIFO_KHR;
     }
 
+    /// 执行 chooseSwapchainExtentFromDetails 对应的处理流程。
     VkExtent2D VulkanRHI::chooseSwapchainExtentFromDetails(const VkSurfaceCapabilitiesKHR& capabilities)
     {
         if (capabilities.currentExtent.width != UINT32_MAX)
@@ -3561,6 +3677,7 @@ namespace Piccolo
         }
     }
 
+    /// 执行 pushEvent 对应的处理流程。
     void VulkanRHI::pushEvent(RHICommandBuffer* commond_buffer, const char* name, const float* color)
     {
         if (m_enable_debug_utils_label)
@@ -3575,6 +3692,7 @@ namespace Piccolo
         }
     }
 
+    /// 执行 popEvent 对应的处理流程。
     void VulkanRHI::popEvent(RHICommandBuffer* commond_buffer)
     {
         if (m_enable_debug_utils_label)
@@ -3582,40 +3700,50 @@ namespace Piccolo
             _vkCmdEndDebugUtilsLabelEXT(((VulkanCommandBuffer*)commond_buffer)->getResource());
         }
     }
+    /// 检查光源阴影。
     bool VulkanRHI::isPointLightShadowEnabled(){ return m_enable_point_light_shadow; }
 
+    /// 返回命令缓冲区。
     RHICommandBuffer* VulkanRHI::getCurrentCommandBuffer() const
     {
         return m_current_command_buffer;
     }
+    /// 返回命令缓冲区列表。
     RHICommandBuffer* const* VulkanRHI::getCommandBufferList() const
     {
         return m_command_buffers;
     }
+    /// 返回命令。
     RHICommandPool* VulkanRHI::getCommandPoor() const
     {
         return m_rhi_command_pool;
     }
+    /// 返回描述符。
     RHIDescriptorPool* VulkanRHI::getDescriptorPoor() const
     {
         return m_descriptor_pool;
     }
+    /// 返回列表。
     RHIFence* const* VulkanRHI::getFenceList() const
     {
         return m_rhi_is_frame_in_flight_fences;
     }
+    /// 返回queue_family_indices 数据。
     QueueFamilyIndices VulkanRHI::getQueueFamilyIndices() const
     {
         return m_queue_indices;
     }
+    /// 返回graphics_queue 数据。
     RHIQueue* VulkanRHI::getGraphicsQueue() const
     {
         return m_graphics_queue;
     }
+    /// 返回compute_queue 数据。
     RHIQueue* VulkanRHI::getComputeQueue() const
     {
         return m_compute_queue;
     }
+    /// 返回交换链。
     RHISwapChainDesc VulkanRHI::getSwapchainInfo()
     {
         RHISwapChainDesc desc;
@@ -3626,6 +3754,7 @@ namespace Piccolo
         desc.imageViews = m_swapchain_imageviews;
         return desc;
     }
+    /// 返回图像。
     RHIDepthImageDesc VulkanRHI::getDepthImageInfo() const
     {
         RHIDepthImageDesc desc;
@@ -3634,14 +3763,17 @@ namespace Piccolo
         desc.depth_image = m_depth_image;
         return desc;
     }
+    /// 返回max_frames_in_flight 数据。
     uint8_t VulkanRHI::getMaxFramesInFlight() const
     {
         return k_max_frames_in_flight;
     }
+    /// 返回帧索引。
     uint8_t VulkanRHI::getCurrentFrameIndex() const
     {
         return m_current_frame_index;
     }
+    /// 设置帧索引。
     void VulkanRHI::setCurrentFrameIndex(uint8_t index)
     {
         m_current_frame_index = index;

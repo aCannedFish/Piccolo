@@ -21,6 +21,7 @@
 
 namespace Piccolo
 {
+    /// 初始化当前对象。
     void MainCameraPass::initialize(const RenderPassInitInfo* init_info)
     {
         RenderPass::initialize(nullptr);
@@ -39,6 +40,7 @@ namespace Piccolo
         setupParticlePass();
     }
 
+    /// 准备渲染 Pass。
     void MainCameraPass::preparePassData(std::shared_ptr<RenderResourceBase> render_resource)
     {
         const RenderResource* vulkan_resource = static_cast<const RenderResource*>(render_resource.get());
@@ -49,6 +51,7 @@ namespace Piccolo
         }
     }
 
+    /// 配置attachments 数据。
     void MainCameraPass::setupAttachments()
     {
         m_framebuffer.attachments.resize(_main_camera_pass_custom_attachment_count +
@@ -132,6 +135,7 @@ namespace Piccolo
         }
     }
 
+    /// 定义 G-buffer、HDR 备份、后处理、深度和交换链附件，以及各 subpass 的读写依赖。
     void MainCameraPass::setupRenderPass()
     {
         RHIAttachmentDescription attachments[_main_camera_pass_attachment_count] = {};
@@ -575,6 +579,7 @@ namespace Piccolo
         }
     }
 
+    /// 配置描述符布局。
     void MainCameraPass::setupDescriptorSetLayout()
     {
         m_descriptor_infos.resize(_layout_type_count);
@@ -835,6 +840,7 @@ namespace Piccolo
         }
     }
 
+    /// 配置pipelines 数据。
     void MainCameraPass::setupPipelines()
     {
         m_render_pipelines.resize(_render_pipeline_type_count);
@@ -1549,6 +1555,7 @@ namespace Piccolo
         }
     }
 
+    /// 配置描述符。
     void MainCameraPass::setupDescriptorSet()
     {
         setupModelGlobalDescriptorSet();
@@ -1557,6 +1564,7 @@ namespace Piccolo
         setupGbufferLightingDescriptorSet();
     }
 
+    /// 配置全局描述符。
     void MainCameraPass::setupModelGlobalDescriptorSet()
     {
         // update common model's global descriptor set
@@ -1686,6 +1694,7 @@ namespace Piccolo
                                     NULL);
     }
 
+    /// 配置描述符。
     void MainCameraPass::setupSkyboxDescriptorSet()
     {
         RHIDescriptorSetAllocateInfo skybox_descriptor_set_alloc_info;
@@ -1735,6 +1744,7 @@ namespace Piccolo
         m_rhi->updateDescriptorSets(2, skybox_descriptor_writes_info, 0, NULL);
     }
 
+    /// 配置描述符。
     void MainCameraPass::setupAxisDescriptorSet()
     {
         RHIDescriptorSetAllocateInfo axis_descriptor_set_alloc_info;
@@ -1787,6 +1797,7 @@ namespace Piccolo
                                     NULL);
     }
 
+    /// 配置描述符。
     void MainCameraPass::setupGbufferLightingDescriptorSet()
     {
         RHIDescriptorSetAllocateInfo gbuffer_light_global_descriptor_set_alloc_info;
@@ -1802,6 +1813,7 @@ namespace Piccolo
         }
     }
 
+    /// 配置帧缓冲描述符。
     void MainCameraPass::setupFramebufferDescriptorSet()
     {
         RHIDescriptorImageInfo gbuffer_normal_input_attachment_info = {};
@@ -1885,6 +1897,7 @@ namespace Piccolo
                                     NULL);
     }
 
+    /// 配置交换链。
     void MainCameraPass::setupSwapchainFramebuffers()
     {
         m_swapchain_framebuffers.resize(m_rhi->getSwapchainInfo().imageViews.size());
@@ -1922,6 +1935,7 @@ namespace Piccolo
         }
     }
 
+    /// 更新帧缓冲。
     void MainCameraPass::updateAfterFramebufferRecreate()
     {
         for (size_t i = 0; i < m_framebuffer.attachments.size(); i++)
@@ -1945,6 +1959,7 @@ namespace Piccolo
         setupParticlePass();
     }
 
+    /// 绘制当前对象。
     void MainCameraPass::draw(ColorGradingPass& color_grading_pass,
                               FXAAPass&         fxaa_pass,
                               VignettePass& vignette_pass,
@@ -2051,6 +2066,7 @@ namespace Piccolo
         m_rhi->cmdEndRenderPassPFN(m_rhi->getCurrentCommandBuffer());
     }
 
+    /// 绘制forward 数据。
     void MainCameraPass::drawForward(ColorGradingPass& color_grading_pass,
                                      FXAAPass&         fxaa_pass,
                                      VignettePass& vignette_pass,
@@ -2145,8 +2161,10 @@ namespace Piccolo
         m_rhi->cmdEndRenderPassPFN(m_rhi->getCurrentCommandBuffer());
     }
 
+    /// 绘制网格。
     void MainCameraPass::drawMeshGbuffer()
     {
+        /// 封装 MeshNode 类型相关的数据和操作。
         struct MeshNode
         {
             const Matrix4x4* model_matrix {nullptr};
@@ -2374,6 +2392,7 @@ namespace Piccolo
         m_rhi->popEvent(m_rhi->getCurrentCommandBuffer());
     }
 
+    /// 绘制deferred_lighting 数据。
     void MainCameraPass::drawDeferredLighting()
     {
         m_rhi->cmdBindPipelinePFN(m_rhi->getCurrentCommandBuffer(),
@@ -2418,8 +2437,10 @@ namespace Piccolo
         m_rhi->cmdDraw(m_rhi->getCurrentCommandBuffer(), 3, 1, 0, 0);
     }
 
+    /// 绘制网格。
     void MainCameraPass::drawMeshLighting()
     {
+        /// 封装 MeshNode 类型相关的数据和操作。
         struct MeshNode
         {
             const Matrix4x4* model_matrix {nullptr};
@@ -2646,6 +2667,7 @@ namespace Piccolo
         m_rhi->popEvent(m_rhi->getCurrentCommandBuffer());
     }
 
+    /// 绘制skybox 数据。
     void MainCameraPass::drawSkybox()
     {
         uint32_t perframe_dynamic_offset =
@@ -2686,6 +2708,7 @@ namespace Piccolo
         m_rhi->popEvent(m_rhi->getCurrentCommandBuffer());
     }
 
+    /// 绘制axis 数据。
     void MainCameraPass::drawAxis()
     {
         if (!m_is_show_axis)
@@ -2757,8 +2780,10 @@ namespace Piccolo
         m_rhi->popEvent(m_rhi->getCurrentCommandBuffer());
     }
 
+    /// 返回渲染命令缓冲区。
     RHICommandBuffer* MainCameraPass::getRenderCommandBuffer() { return m_rhi->getCurrentCommandBuffer(); }
 
+    /// 配置粒子渲染 Pass。
     void MainCameraPass::setupParticlePass()
     {
         m_particle_pass->setDepthAndNormalImage(m_rhi->getDepthImageInfo().depth_image,
@@ -2767,6 +2792,7 @@ namespace Piccolo
         m_particle_pass->setRenderPassHandle(m_framebuffer.render_pass);
     }
 
+    /// 设置粒子渲染 Pass。
     void MainCameraPass::setParticlePass(std::shared_ptr<ParticlePass> pass) { m_particle_pass = pass; }
 
 } // namespace Piccolo

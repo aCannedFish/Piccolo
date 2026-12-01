@@ -5,17 +5,21 @@
 
 namespace Piccolo
 {
+    /// 释放 DebugDrawGroup 实例所需的状态。
     DebugDrawGroup::~DebugDrawGroup() { clear(); }
+    /// 初始化当前对象。
     void DebugDrawGroup::initialize()
     {
     }
 
+    /// 清理当前对象。
     void DebugDrawGroup::clear()
     {
         std::lock_guard<std::mutex> guard(m_mutex);
         clearData();
     }
 
+    /// 清理data 数据。
     void DebugDrawGroup::clearData()
     {
         m_points.clear();
@@ -29,10 +33,13 @@ namespace Piccolo
         m_texts.clear();
     }
 
+    /// 设置name 数据。
     void DebugDrawGroup::setName(const std::string& name) { m_name = name; }
 
+    /// 返回name 数据。
     const std::string& DebugDrawGroup::getName() const{return m_name;}
 
+    /// 添加point 数据。
     void DebugDrawGroup::addPoint(const Vector3& position, const Vector4& color, const float life_time, const bool no_depth_test)
     {
         std::lock_guard<std::mutex> guard(m_mutex);
@@ -45,6 +52,7 @@ namespace Piccolo
         m_points.push_back(point);
     }
 
+    /// 添加line 数据。
     void DebugDrawGroup::addLine(const Vector3& point0, 
                                  const Vector3& point1,
                                  const Vector4& color0, 
@@ -67,6 +75,7 @@ namespace Piccolo
         m_lines.push_back(line);
     }
 
+    /// 添加triangle 数据。
     void DebugDrawGroup::addTriangle(const Vector3& point0,
                                      const Vector3& point1,
                                      const Vector3& point2,
@@ -97,6 +106,7 @@ namespace Piccolo
 
     }
 
+    /// 添加quad 数据。
     void DebugDrawGroup::addQuad(const Vector3& point0,
                                  const Vector3& point1,
                                  const Vector3& point2,
@@ -156,6 +166,7 @@ namespace Piccolo
         }
     }
 
+    /// 添加box 数据。
     void DebugDrawGroup::addBox(const Vector3& center_point,
                                 const Vector3& half_extends,
                                 const Vector4& rotate,
@@ -175,6 +186,7 @@ namespace Piccolo
         m_boxes.push_back(box);
     }
 
+    /// 添加sphere 数据。
     void DebugDrawGroup::addSphere(const Vector3& center,
                                    const float    radius,
                                    const Vector4& color,
@@ -192,6 +204,7 @@ namespace Piccolo
         m_spheres.push_back(sphere);
     }
 
+    /// 添加cylinder 数据。
     void DebugDrawGroup::addCylinder(const Vector3& center, 
                                      const float    radius, 
                                      const float    height, 
@@ -213,6 +226,7 @@ namespace Piccolo
         m_cylinders.push_back(cylinder);
     }
 
+    /// 添加capsule 数据。
     void DebugDrawGroup::addCapsule(const Vector3& center,
                                     const Vector4& rotation,
                                     const Vector3& scale, 
@@ -236,6 +250,7 @@ namespace Piccolo
         m_capsules.push_back(capsule);
     }
 
+    /// 添加text 数据。
     void DebugDrawGroup::addText(const std::string& content,
                                  const Vector4&     color,
                                  const Vector3&     coordinate,
@@ -254,6 +269,7 @@ namespace Piccolo
         m_texts.push_back(text);
     }
 
+    /// 移除dead_primitives 数据。
     void DebugDrawGroup::removeDeadPrimitives(float delta_time)
     {
         for (std::list<DebugDrawPoint>::iterator point = m_points.begin(); point != m_points.end();)
@@ -339,6 +355,7 @@ namespace Piccolo
         }
     }
 
+    /// 合并from 数据。
     void DebugDrawGroup::mergeFrom(DebugDrawGroup* group)
     {
         std::lock_guard<std::mutex> guard(m_mutex);
@@ -354,6 +371,7 @@ namespace Piccolo
         m_texts.insert(m_texts.end(), group->m_texts.begin(), group->m_texts.end());
     }
 
+    /// 返回point_count 数据。
     size_t DebugDrawGroup::getPointCount(bool no_depth_test) const
     {
         size_t count = 0;
@@ -364,6 +382,7 @@ namespace Piccolo
         return count;
     }
 
+    /// 返回line_count 数据。
     size_t DebugDrawGroup::getLineCount(bool no_depth_test) const
     {
         size_t line_count = 0;
@@ -392,6 +411,7 @@ namespace Piccolo
         return line_count;
     }
 
+    /// 返回triangle_count 数据。
     size_t DebugDrawGroup::getTriangleCount(bool no_depth_test) const
     {
         size_t triangle_count = 0;
@@ -405,11 +425,13 @@ namespace Piccolo
         return triangle_count;
     }
 
+    /// 返回uniform_dynamic_data_count 数据。
     size_t DebugDrawGroup::getUniformDynamicDataCount() const
     {
         return m_spheres.size() + m_cylinders.size() + m_capsules.size();
     }
 
+    /// 写入point_data 数据。
     void DebugDrawGroup::writePointData(std::vector<DebugDrawVertex>& vertexs, bool no_depth_test)
     {
         size_t vertexs_count = getPointCount(no_depth_test);
@@ -422,6 +444,7 @@ namespace Piccolo
         }
     }
 
+    /// 写入line_data 数据。
     void DebugDrawGroup::writeLineData(std::vector<DebugDrawVertex> &vertexs, bool no_depth_test)
     {
         size_t vertexs_count = getLineCount(no_depth_test) * 2;
@@ -485,6 +508,7 @@ namespace Piccolo
         }
     }
 
+    /// 写入triangle_data 数据。
     void DebugDrawGroup::writeTriangleData(std::vector<DebugDrawVertex>& vertexs, bool no_depth_test)
     {
         size_t vertexs_count = getTriangleCount(no_depth_test) * 3;
@@ -502,6 +526,7 @@ namespace Piccolo
         }
     }
 
+    /// 写入text_data 数据。
     void DebugDrawGroup::writeTextData(std::vector<DebugDrawVertex>& vertexs, DebugDrawFont* font, Matrix4x4 m_proj_view_matrix)
     {
         RHISwapChainDesc swapChainDesc = g_runtime_global_context.m_render_system->getRHI()->getSwapchainInfo();
@@ -571,6 +596,7 @@ namespace Piccolo
         }
     }
 
+    /// 写入uniform_dynamic_data_to_cache 数据。
     void DebugDrawGroup::writeUniformDynamicDataToCache(std::vector<std::pair<Matrix4x4, Vector4> >& datas)
     {
         // cache uniformDynamic data ,first has_depth_test ,second no_depth_test
@@ -678,6 +704,7 @@ namespace Piccolo
         }
     }
 
+    /// 返回sphere_count 数据。
     size_t DebugDrawGroup::getSphereCount(bool no_depth_test) const
     {
         size_t count = 0;
@@ -687,6 +714,7 @@ namespace Piccolo
         }
         return count; 
     }
+    /// 返回cylinder_count 数据。
     size_t DebugDrawGroup::getCylinderCount(bool no_depth_test) const
     {
         size_t count = 0;
@@ -696,6 +724,7 @@ namespace Piccolo
         }
         return count;
     }
+    /// 返回capsule_count 数据。
     size_t DebugDrawGroup::getCapsuleCount(bool no_depth_test) const
     {
         size_t count = 0;
@@ -705,6 +734,7 @@ namespace Piccolo
         }
         return count;
     }
+    /// 返回text_character_count 数据。
     size_t DebugDrawGroup::getTextCharacterCount() const
     {
         size_t count = 0;

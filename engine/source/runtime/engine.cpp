@@ -17,6 +17,7 @@ namespace Piccolo
     bool                            g_is_editor_mode {false};
     std::unordered_set<std::string> g_editor_tick_component_types {};
 
+    /// 启动随机数引擎。
     void PiccoloEngine::startEngine(const std::string& config_file_path)
     {
         Reflection::TypeMetaRegister::metaRegister();
@@ -26,6 +27,7 @@ namespace Piccolo
         LOG_INFO("engine start");
     }
 
+    /// 关闭随机数引擎。
     void PiccoloEngine::shutdownEngine()
     {
         LOG_INFO("engine shutdown");
@@ -35,9 +37,12 @@ namespace Piccolo
         Reflection::TypeMetaRegister::metaUnregister();
     }
 
+    /// 初始化当前对象。
     void PiccoloEngine::initialize() {}
+    /// 清理当前对象。
     void PiccoloEngine::clear() {}
 
+    /// 执行 run 对应的处理流程。
     void PiccoloEngine::run()
     {
         std::shared_ptr<WindowSystem> window_system = g_runtime_global_context.m_window_system;
@@ -50,6 +55,7 @@ namespace Piccolo
         }
     }
 
+    /// 计算delta_time 数据。
     float PiccoloEngine::calculateDeltaTime()
     {
         float delta_time;
@@ -65,6 +71,7 @@ namespace Piccolo
         return delta_time;
     }
 
+    /// 更新帧。
     bool PiccoloEngine::tickOneFrame(float delta_time)
     {
         logicalTick(delta_time);
@@ -90,12 +97,14 @@ namespace Piccolo
         return !should_window_close;
     }
 
+    /// 执行 logicalTick 对应的处理流程。
     void PiccoloEngine::logicalTick(float delta_time)
     {
         g_runtime_global_context.m_world_manager->tick(delta_time);
         g_runtime_global_context.m_input_system->tick();
     }
 
+    /// 执行 rendererTick 对应的处理流程。
     bool PiccoloEngine::rendererTick(float delta_time)
     {
         g_runtime_global_context.m_render_system->tick(delta_time);
@@ -103,6 +112,7 @@ namespace Piccolo
     }
 
     const float PiccoloEngine::s_fps_alpha = 1.f / 100;
+    /// 计算fps 数据。
     void        PiccoloEngine::calculateFPS(float delta_time)
     {
         m_frame_count++;

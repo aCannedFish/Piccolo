@@ -13,6 +13,7 @@ namespace Piccolo
     VkSampler                               VulkanUtil::m_nearest_sampler = VK_NULL_HANDLE;
     VkSampler                               VulkanUtil::m_linear_sampler  = VK_NULL_HANDLE;
 
+    /// 查找内存类型。
     uint32_t VulkanUtil::findMemoryType(VkPhysicalDevice      physical_device,
                                         uint32_t              type_filter,
                                         VkMemoryPropertyFlags properties_flag)
@@ -31,6 +32,7 @@ namespace Piccolo
         return 0;
     }
 
+    /// 创建着色器。
     VkShaderModule VulkanUtil::createShaderModule(VkDevice device, const std::vector<unsigned char>& shader_code)
     {
         VkShaderModuleCreateInfo shader_module_create_info {};
@@ -46,6 +48,7 @@ namespace Piccolo
         return shader_module;
     }
 
+    /// 创建缓冲区。
     void VulkanUtil::createBufferAndInitialize(VkDevice              device,
                                        VkPhysicalDevice      physicalDevice,
                                        VkBufferUsageFlags    usageFlags,
@@ -121,6 +124,7 @@ namespace Piccolo
         }
     }
 
+    /// 创建缓冲区。
     void VulkanUtil::createBuffer(VkPhysicalDevice      physical_device,
                                   VkDevice              device,
                                   VkDeviceSize          size,
@@ -161,6 +165,7 @@ namespace Piccolo
         vkBindBufferMemory(device, buffer, buffer_memory, 0); // offset = 0
     }
 
+    /// 复制缓冲区。
     void VulkanUtil::copyBuffer(RHI*         rhi,
                                 VkBuffer     srcBuffer,
                                 VkBuffer     dstBuffer,
@@ -183,6 +188,7 @@ namespace Piccolo
         static_cast<VulkanRHI*>(rhi)->endSingleTimeCommands(rhi_command_buffer);
     }
 
+    /// 创建图像。
     void VulkanUtil::createImage(VkPhysicalDevice      physical_device,
                                  VkDevice              device,
                                  uint32_t              image_width,
@@ -237,6 +243,7 @@ namespace Piccolo
         vkBindImageMemory(device, image, memory, 0);
     }
 
+    /// 创建图像。
     VkImageView VulkanUtil::createImageView(VkDevice           device,
                                             VkImage&           image,
                                             VkFormat           format,
@@ -266,6 +273,7 @@ namespace Piccolo
         return image_view;
     }
 
+    /// 创建全局图像。
     void VulkanUtil::createGlobalImage(RHI*               rhi,
                                        VkImage&           image,
                                        VkImageView&       image_view,
@@ -405,6 +413,7 @@ namespace Piccolo
                                      mip_levels);
     }
 
+    /// 创建映射表。
     void VulkanUtil::createCubeMap(RHI*                 rhi,
                                    VkImage&             image,
                                    VkImageView&         image_view,
@@ -538,6 +547,7 @@ namespace Piccolo
                                      miplevels);
     }
 
+    /// 生成纹理。
     void VulkanUtil::generateTextureMipMaps(RHI*     rhi,
                                             VkImage  image,
                                             VkFormat image_format,
@@ -656,6 +666,7 @@ namespace Piccolo
         static_cast<VulkanRHI*>(rhi)->endSingleTimeCommands(rhi_command_buffer);
     }
 
+    /// 执行 transitionImageLayout 对应的处理流程。
     void VulkanUtil::transitionImageLayout(RHI*               rhi,
                                            VkImage            image,
                                            VkImageLayout      old_layout,
@@ -746,6 +757,7 @@ namespace Piccolo
         static_cast<VulkanRHI*>(rhi)->endSingleTimeCommands(rhi_command_buffer);
     }
 
+    /// 复制缓冲区图像。
     void VulkanUtil::copyBufferToImage(RHI*     rhi,
                                        VkBuffer buffer,
                                        VkImage  image,
@@ -778,6 +790,7 @@ namespace Piccolo
         static_cast<VulkanRHI*>(rhi)->endSingleTimeCommands(rhi_command_buffer);
     }
 
+    /// 执行 genMipmappedImage 对应的处理流程。
     void VulkanUtil::genMipmappedImage(RHI* rhi, VkImage image, uint32_t width, uint32_t height, uint32_t mip_levels)
     {
         if (rhi == nullptr)
@@ -891,6 +904,7 @@ namespace Piccolo
         static_cast<VulkanRHI*>(rhi)->endSingleTimeCommands(rhi_command_buffer);
     }
 
+    /// 返回or_create_mipmap_sampler 数据。
     VkSampler VulkanUtil::getOrCreateMipmapSampler(VkPhysicalDevice physical_device,
                                                    VkDevice         device,
                                                    uint32_t         width,
@@ -943,6 +957,7 @@ namespace Piccolo
         return sampler;
     }
 
+    /// 销毁mipmapped_sampler 数据。
     void VulkanUtil::destroyMipmappedSampler(VkDevice device)
     {
         for (auto sampler : m_mipmap_sampler_map)
@@ -952,6 +967,7 @@ namespace Piccolo
         m_mipmap_sampler_map.clear();
     }
 
+    /// 返回or_create_nearest_sampler 数据。
     VkSampler VulkanUtil::getOrCreateNearestSampler(VkPhysicalDevice physical_device, VkDevice device)
     {
         if (m_nearest_sampler == VK_NULL_HANDLE)
@@ -987,6 +1003,7 @@ namespace Piccolo
         return m_nearest_sampler;
     }
 
+    /// 返回or_create_linear_sampler 数据。
     VkSampler VulkanUtil::getOrCreateLinearSampler(VkPhysicalDevice physical_device, VkDevice device)
     {
         if (m_linear_sampler == VK_NULL_HANDLE)
@@ -1022,12 +1039,14 @@ namespace Piccolo
         return m_linear_sampler;
     }
 
+    /// 销毁nearest_sampler 数据。
     void VulkanUtil::destroyNearestSampler(VkDevice device)
     {
         vkDestroySampler(device, m_nearest_sampler, nullptr);
         m_nearest_sampler = VK_NULL_HANDLE;
     }
 
+    /// 销毁linear_sampler 数据。
     void VulkanUtil::destroyLinearSampler(VkDevice device)
     {
         vkDestroySampler(device, m_linear_sampler, nullptr);

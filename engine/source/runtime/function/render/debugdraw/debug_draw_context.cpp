@@ -2,6 +2,7 @@
 
 namespace Piccolo
 {
+    /// 尝试处理get_or_create_debug_draw_group 数据。
     DebugDrawGroup* DebugDrawContext::tryGetOrCreateDebugDrawGroup(const std::string& name)
     {
         std::lock_guard<std::mutex> guard(m_mutex);
@@ -24,6 +25,7 @@ namespace Piccolo
         return new_debug_draw_group;
     }
 
+    /// 清理当前对象。
     void DebugDrawContext::clear()
     {
         std::lock_guard<std::mutex> guard(m_mutex);
@@ -37,11 +39,13 @@ namespace Piccolo
         m_debug_draw_groups.clear();
     }
 
+    /// 更新当前对象。
     void DebugDrawContext::tick(float delta_time)
     {
         removeDeadPrimitives(delta_time);
     }
 
+    /// 移除dead_primitives 数据。
     void DebugDrawContext::removeDeadPrimitives(float delta_time)
     {
         std::lock_guard<std::mutex> guard(m_mutex);

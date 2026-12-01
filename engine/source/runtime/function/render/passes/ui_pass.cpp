@@ -11,6 +11,7 @@
 
 namespace Piccolo
 {
+    /// 初始化当前对象。
     void UIPass::initialize(const RenderPassInitInfo* init_info)
     {
         RenderPass::initialize(nullptr);
@@ -18,6 +19,7 @@ namespace Piccolo
         m_framebuffer.render_pass = static_cast<const UIPassInitInfo*>(init_info)->render_pass;
     }
 
+    /// 初始化uirender_backend 数据。
     void UIPass::initializeUIRenderBackend(WindowUI* window_ui)
     {
         m_window_ui = window_ui;
@@ -41,6 +43,7 @@ namespace Piccolo
         uploadFonts();
     }
 
+    /// 上传fonts 数据。
     void UIPass::uploadFonts()
     {
         RHICommandBufferAllocateInfo allocInfo = {};
@@ -84,6 +87,7 @@ namespace Piccolo
         ImGui_ImplVulkan_DestroyFontUploadObjects();
     }
 
+    /// 绘制当前对象。
     void UIPass::draw()
     {
         if (m_window_ui)

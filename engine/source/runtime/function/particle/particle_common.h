@@ -21,6 +21,7 @@ namespace Piccolo
     static const Vector3 s_default_emiter_size{ 0.02, 0.02, 0.0 };
     static const Vector2 s_default_emiter_life{ 1.2, 0.0 };
 
+    /// 列出类型可使用的离散取值。
     enum class EMITTER_TYPE
     {
         POINT = 0,

@@ -4,6 +4,7 @@
 
 namespace Piccolo
 {
+    /// 创建cluster_frustum_from_matrix 数据。
     ClusterFrustum CreateClusterFrustumFromMatrix(Matrix4x4 mat,
                                                   float     x_left,
                                                   float     x_right,
@@ -82,6 +83,7 @@ namespace Piccolo
         return f;
     }
 
+    /// 执行 TiledFrustumIntersectBox 对应的处理流程。
     bool TiledFrustumIntersectBox(ClusterFrustum const& f, BoundingBox const& b)
     {
         // we follow the "DirectX::BoundingFrustum::Intersects"
@@ -179,6 +181,7 @@ namespace Piccolo
         return true;
     }
 
+    /// 执行 BoundingBoxTransform 对应的处理流程。
     BoundingBox BoundingBoxTransform(BoundingBox const& b, Matrix4x4 const& m)
     {
         // we follow the "BoundingBox::Transform"
@@ -236,6 +239,7 @@ namespace Piccolo
         return b_out;
     }
 
+    /// 执行 BoxIntersectsWithSphere 对应的处理流程。
     bool BoxIntersectsWithSphere(BoundingBox const& b, BoundingSphere const& s)
     {
         for (size_t i = 0; i < 3; ++i)
@@ -259,6 +263,7 @@ namespace Piccolo
         return true;
     }
 
+    /// 计算光源相机。
     Matrix4x4 CalculateDirectionalLightCamera(RenderScene& scene, RenderCamera& camera)
     {
         Matrix4x4 proj_view_matrix;

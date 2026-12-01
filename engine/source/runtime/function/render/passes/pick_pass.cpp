@@ -16,6 +16,7 @@
 
 namespace Piccolo
 {
+    /// 初始化当前对象。
     void PickPass::initialize(const RenderPassInitInfo* init_info)
     {
         RenderPass::initialize(nullptr);
@@ -30,7 +31,9 @@ namespace Piccolo
         setupPipelines();
         setupDescriptorSet();
     }
+    /// 执行 postInitialize 对应的处理流程。
     void PickPass::postInitialize() {}
+    /// 准备渲染 Pass。
     void PickPass::preparePassData(std::shared_ptr<RenderResourceBase> render_resource)
     {
         const RenderResource* vulkan_resource = static_cast<const RenderResource*>(render_resource.get());
@@ -42,7 +45,9 @@ namespace Piccolo
             _mesh_inefficient_pick_perframe_storage_buffer_object.rt_height = m_rhi->getSwapchainInfo().extent.height;
         }
     }
+    /// 绘制当前对象。
     void PickPass::draw() {}
+    /// 配置attachments 数据。
     void PickPass::setupAttachments()
     {
         m_framebuffer.attachments.resize(1);
@@ -67,6 +72,7 @@ namespace Piccolo
                                1,
                                m_framebuffer.attachments[0].view);
     }
+    /// 配置渲染渲染 Pass。
     void PickPass::setupRenderPass()
     {
         RHIAttachmentDescription color_attachment_description {};
@@ -119,6 +125,7 @@ namespace Piccolo
             throw std::runtime_error("create inefficient pick render pass");
         }
     }
+    /// 配置帧缓冲。
     void PickPass::setupFramebuffer()
     {
         RHIImageView* attachments[2] = {m_framebuffer.attachments[0].view, m_rhi->getDepthImageInfo().depth_image_view };
@@ -137,6 +144,7 @@ namespace Piccolo
             throw std::runtime_error("create inefficient pick framebuffer");
         }
     }
+    /// 配置描述符布局。
     void PickPass::setupDescriptorSetLayout()
     {
         m_descriptor_infos.resize(1);
@@ -188,6 +196,7 @@ namespace Piccolo
             throw std::runtime_error("create mesh inefficient pick global layout");
         }
     }
+    /// 配置pipelines 数据。
     void PickPass::setupPipelines()
     {
         m_render_pipelines.resize(1);
@@ -323,6 +332,7 @@ namespace Piccolo
         m_rhi->destroyShaderModule(vert_shader_module);
         m_rhi->destroyShaderModule(frag_shader_module);
     }
+    /// 配置描述符。
     void PickPass::setupDescriptorSet()
     {
         RHIDescriptorSetAllocateInfo mesh_inefficient_pick_global_descriptor_set_alloc_info;
@@ -400,6 +410,7 @@ namespace Piccolo
                                     0,
                                     NULL);
     }
+    /// 重新创建帧缓冲。
     void PickPass::recreateFramebuffer()
     {
         for (size_t i = 0; i < m_framebuffer.attachments.size(); i++)
@@ -413,6 +424,7 @@ namespace Piccolo
         setupAttachments();
         setupFramebuffer();
     }
+    /// 执行 pick 对应的处理流程。
     uint32_t PickPass::pick(const Vector2& picked_uv)
     {
         uint32_t pixel_x =
@@ -423,6 +435,7 @@ namespace Piccolo
         if (pixel_x >= m_rhi->getSwapchainInfo().extent.width || pixel_y >= m_rhi->getSwapchainInfo().extent.height)
             return 0;
 
+        /// 封装 MeshNode 类型相关的数据和操作。
         struct MeshNode
         {
             const Matrix4x4* model_matrix {nullptr};

@@ -9,6 +9,7 @@
 
 namespace Piccolo
 {
+    /// 加载font 数据。
     void DebugDrawFont::loadFont()
     {
         std::string str = g_runtime_global_context.m_config_manager->getEditorFontPath().string();
@@ -81,6 +82,7 @@ namespace Piccolo
         free(bitmap);
     }
 
+    /// 返回纹理。
     void DebugDrawFont::getCharacterTextureRect(const unsigned char character, float &x1, float &y1, float &x2, float &y2)
     {
         if (character >= m_range_l && character <= m_range_r)
@@ -97,11 +99,13 @@ namespace Piccolo
         }
     }
 
+    /// 执行 inialize 对应的处理流程。
     void DebugDrawFont::inialize()
     {
         loadFont();
     }
 
+    /// 销毁当前对象。
     void DebugDrawFont::destroy()
     {
         std::shared_ptr<RHI> rhi = g_runtime_global_context.m_render_system->getRHI();
@@ -110,6 +114,7 @@ namespace Piccolo
         rhi->destroyImage(m_font_image);
     }
 
+    /// 返回图像。
     RHIImageView* DebugDrawFont::getImageView() const
     {
         return m_font_imageView;

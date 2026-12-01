@@ -20,6 +20,7 @@
 
 namespace Piccolo
 {
+    /// 加载纹理。
     std::shared_ptr<TextureData> RenderResourceBase::loadTextureHDR(std::string file, int desired_channels)
     {
         std::shared_ptr<AssetManager> asset_manager = g_runtime_global_context.m_asset_manager;
@@ -57,6 +58,7 @@ namespace Piccolo
         return texture;
     }
 
+    /// 加载纹理。
     std::shared_ptr<TextureData> RenderResourceBase::loadTexture(std::string file, bool is_srgb)
     {
         std::shared_ptr<AssetManager> asset_manager = g_runtime_global_context.m_asset_manager;
@@ -82,6 +84,7 @@ namespace Piccolo
         return texture;
     }
 
+    /// 加载网格。
     RenderMeshData RenderResourceBase::loadMeshData(const MeshSourceDesc& source, AxisAlignedBox& bounding_box)
     {
         std::shared_ptr<AssetManager> asset_manager = g_runtime_global_context.m_asset_manager;
@@ -152,6 +155,7 @@ namespace Piccolo
         return ret;
     }
 
+    /// 加载材质。
     RenderMaterialData RenderResourceBase::loadMaterialData(const MaterialSourceDesc& source)
     {
         RenderMaterialData ret;
@@ -163,6 +167,7 @@ namespace Piccolo
         return ret;
     }
 
+    /// 返回cached_bouding_box 数据。
     AxisAlignedBox RenderResourceBase::getCachedBoudingBox(const MeshSourceDesc& source) const
     {
         auto find_it = m_bounding_box_cache_map.find(source);
@@ -173,6 +178,7 @@ namespace Piccolo
         return AxisAlignedBox();
     }
 
+    /// 加载网格。
     StaticMeshData RenderResourceBase::loadStaticMesh(std::string filename, AxisAlignedBox& bounding_box)
     {
         StaticMeshData mesh_data;

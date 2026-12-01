@@ -18,6 +18,7 @@
 
 namespace Piccolo
 {
+    /// 创建全部 Pass，传入公共 RHI/资源依赖，并连接主相机附件和描述符布局。
     void RenderPipeline::initialize(RenderPipelineInitInfo init_info)
     {
         m_point_light_shadow_pass = std::make_shared<PointLightShadowPass>();
@@ -123,6 +124,7 @@ namespace Piccolo
 
     }
 
+    /// 记录前向管线的阴影、主相机、调试绘制和粒子模拟命令并提交当前帧。
     void RenderPipeline::forwardRender(std::shared_ptr<RHI> rhi, std::shared_ptr<RenderResourceBase> render_resource)
     {
         VulkanRHI*      vulkan_rhi      = static_cast<VulkanRHI*>(rhi.get());
@@ -175,6 +177,7 @@ namespace Piccolo
         static_cast<ParticlePass*>(m_particle_pass.get())->simulate();
     }
 
+    /// 记录延迟管线的阴影、G-buffer、光照、后处理和 UI 命令并提交当前帧。
     void RenderPipeline::deferredRender(std::shared_ptr<RHI> rhi, std::shared_ptr<RenderResourceBase> render_resource)
     {
         VulkanRHI*      vulkan_rhi      = static_cast<VulkanRHI*>(rhi.get());
@@ -226,6 +229,7 @@ namespace Piccolo
         static_cast<ParticlePass*>(m_particle_pass.get())->simulate();
     }
 
+    /// 交换链重建后重新创建主 framebuffer，并更新所有引用旧附件的描述符。
     void RenderPipeline::passUpdateAfterRecreateSwapchain()
     {
         MainCameraPass&   main_camera_pass   = *(static_cast<MainCameraPass*>(m_main_camera_pass.get()));
@@ -253,23 +257,27 @@ namespace Piccolo
         particle_pass.updateAfterFramebufferRecreate();
         g_runtime_global_context.m_debugdraw_manager->updateAfterRecreateSwapchain();
     }
+    /// 调用 PickPass 读取选中像素对应的渲染实例 ID。
     uint32_t RenderPipeline::getGuidOfPickedMesh(const Vector2& picked_uv)
     {
         PickPass& pick_pass = *(static_cast<PickPass*>(m_pick_pass.get()));
         return pick_pass.pick(picked_uv);
     }
 
+    /// 控制主相机 Pass 是否绘制编辑器坐标轴。
     void RenderPipeline::setAxisVisibleState(bool state)
     {
         MainCameraPass& main_camera_pass = *(static_cast<MainCameraPass*>(m_main_camera_pass.get()));
         main_camera_pass.m_is_show_axis  = state;
     }
 
+    /// 把新的暗角参数转发给 VignettePass。
     void RenderPipeline::setVignetteSettings(const VignetteSettings& settings)
     {
         static_cast<VignettePass*>(m_vignette_pass.get())->setSettings(settings);
     }
 
+    /// 设置当前高亮的编辑器坐标轴索引。
     void RenderPipeline::setSelectedAxis(size_t selected_axis)
     {
         MainCameraPass& main_camera_pass = *(static_cast<MainCameraPass*>(m_main_camera_pass.get()));

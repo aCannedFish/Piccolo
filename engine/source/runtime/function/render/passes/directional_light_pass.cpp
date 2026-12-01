@@ -12,6 +12,7 @@
 
 namespace Piccolo
 {
+    /// 初始化当前对象。
     void DirectionalLightShadowPass::initialize(const RenderPassInitInfo* init_info)
     {
         RenderPass::initialize(nullptr);
@@ -21,11 +22,13 @@ namespace Piccolo
         setupFramebuffer();
         setupDescriptorSetLayout();
     }
+    /// 执行 postInitialize 对应的处理流程。
     void DirectionalLightShadowPass::postInitialize()
     {
         setupPipelines();
         setupDescriptorSet();
     }
+    /// 准备渲染 Pass。
     void DirectionalLightShadowPass::preparePassData(std::shared_ptr<RenderResourceBase> render_resource)
     {
         const RenderResource* vulkan_resource = static_cast<const RenderResource*>(render_resource.get());
@@ -35,7 +38,9 @@ namespace Piccolo
                 vulkan_resource->m_mesh_directional_light_shadow_perframe_storage_buffer_object;
         }
     }
+    /// 绘制当前对象。
     void DirectionalLightShadowPass::draw() { drawModel(); }
+    /// 配置attachments 数据。
     void DirectionalLightShadowPass::setupAttachments()
     {
         // color and depth
@@ -83,6 +88,7 @@ namespace Piccolo
                                 1,
                                 m_framebuffer.attachments[1].view);
     }
+    /// 配置渲染渲染 Pass。
     void DirectionalLightShadowPass::setupRenderPass()
     {
         RHIAttachmentDescription attachments[2] = {};
@@ -151,6 +157,7 @@ namespace Piccolo
             throw std::runtime_error("create directional light shadow render pass");
         }
     }
+    /// 配置帧缓冲。
     void DirectionalLightShadowPass::setupFramebuffer()
     {
         RHIImageView* attachments[2] = {m_framebuffer.attachments[0].view, m_framebuffer.attachments[1].view};
@@ -170,6 +177,7 @@ namespace Piccolo
             throw std::runtime_error("create directional light shadow framebuffer");
         }
     }
+    /// 配置描述符布局。
     void DirectionalLightShadowPass::setupDescriptorSetLayout()
     {
         m_descriptor_infos.resize(1);
@@ -220,6 +228,7 @@ namespace Piccolo
             throw std::runtime_error("create mesh directional light shadow global layout");
         }
     }
+    /// 配置pipelines 数据。
     void DirectionalLightShadowPass::setupPipelines()
     {
         m_render_pipelines.resize(1);
@@ -358,6 +367,7 @@ namespace Piccolo
 
         m_rhi->destroyShaderModule(vert_shader_module);
     }
+    /// 配置描述符。
     void DirectionalLightShadowPass::setupDescriptorSet()
     {
         RHIDescriptorSetAllocateInfo mesh_directional_light_shadow_global_descriptor_set_alloc_info;
@@ -452,8 +462,10 @@ namespace Piccolo
                                     0,
                                     NULL);
     }
+    /// 绘制model 数据。
     void DirectionalLightShadowPass::drawModel()
     {
+        /// 封装 MeshNode 类型相关的数据和操作。
         struct MeshNode
         {
             const Matrix4x4* model_matrix {nullptr};
