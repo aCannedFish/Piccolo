@@ -64,7 +64,7 @@ namespace
         return blend;
     }
 
-    /// 执行 testWeightedPose 对应的处理流程。
+    /// 验证 WeightedPose 对应的回归场景和边界行为。
     void testWeightedPose()
     {
         Skeleton skeleton;
@@ -75,7 +75,7 @@ namespace
         requireNear(skeleton.getBones()[1]._getDerivedPosition().y, 1.f, "Masked child keeps bind pose");
     }
 
-    /// 执行 testRotationAndScale 对应的处理流程。
+    /// 验证 RotationAndScale 对应的回归场景和边界行为。
     void testRotationAndScale()
     {
         Skeleton skeleton;
@@ -99,7 +99,7 @@ namespace
 
     // At a quarter of a 120-degree arc, SLERP turns by 30 degrees.
     // The midpoint alone cannot distinguish spherical and normalized linear interpolation.
-    /// 执行 testSphericalRotation 对应的处理流程。
+    /// 验证 SphericalRotation 对应的回归场景和边界行为。
     void testSphericalRotation()
     {
         Skeleton skeleton;
@@ -124,7 +124,7 @@ namespace
         requireNear(direction.y, 0.5f, "A 3:1 blend follows a quarter of the short arc");
     }
 
-    /// 执行 testIndependentTracks 对应的处理流程。
+    /// 验证 IndependentTracks 对应的回归场景和边界行为。
     void testIndependentTracks()
     {
         Skeleton skeleton;
@@ -151,7 +151,7 @@ namespace
         requireNear(skeleton.getBones()[1].getPosition().y, 5.f, "Final frame is sampled exactly");
     }
 
-    /// 执行 testZeroWeightAndInvalidMapping 对应的处理流程。
+    /// 验证 ZeroWeightAndInvalidMapping 对应的回归场景和边界行为。
     void testZeroWeightAndInvalidMapping()
     {
         Skeleton skeleton;
@@ -169,7 +169,7 @@ namespace
         requireNear(skeleton.getBones()[0].getPosition().x, 1.f, "Empty blend preserves bind pose");
     }
 
-    /// 执行 testSkeletonRebuild 对应的处理流程。
+    /// 验证 SkeletonRebuild 对应的回归场景和边界行为。
     void testSkeletonRebuild()
     {
         Skeleton skeleton;
@@ -183,7 +183,7 @@ namespace
         require(skeleton.getBonesCount() == 2, "Skeleton can rebuild after rejection");
     }
 
-    /// 执行 testResourceWeights 对应的处理流程。
+    /// 验证 ResourceWeights 对应的回归场景和边界行为。
     void testResourceWeights()
     {
         // Load real shipped data without starting the renderer or the world.
@@ -206,7 +206,7 @@ namespace
         requireNear(result.blend_weight[0].blend_weight[1], 0.f, "Zero total weight does not divide by zero");
     }
 
-    /// 执行 testStateTransitions 对应的处理流程。
+    /// 验证 StateTransitions 对应的回归场景和边界行为。
     void testStateTransitions()
     {
         AnimationFSM state;
@@ -260,15 +260,15 @@ namespace
             postLoadResource({});
         }
 
-        /// 执行 resource 对应的处理流程。
+        /// 返回测试夹具持有的动画资源。
         const AnimationComponentRes& resource() const { return m_animation_res; }
-        /// 执行 beforeIK 对应的处理流程。
+        /// 返回测试夹具中应用足部 IK 前的局部姿态。
         const LocalPose& beforeIK() const { return m_last_base_pose; }
-        /// 执行 gaitCycles 对应的处理流程。
+        /// 返回测试夹具缓存的走路和跑步步态数据。
         const std::vector<GaitProfile>& gaitCycles() const { return m_profiles.at("walk_run"); }
-        /// 执行 planted 对应的处理流程。
+        /// 返回测试夹具中指定脚是否处于支撑状态。
         bool planted(int side) const { return m_foot_locks[side].planted; }
-        /// 执行 lockWeight 对应的处理流程。
+        /// 返回测试夹具中指定脚的 IK 锁定权重。
         float lockWeight(int side) const { return m_foot_locks[side].weight; }
     };
 
@@ -293,7 +293,7 @@ namespace
         throw std::runtime_error("Player has no animation component.");
     }
 
-    /// 执行 testLocomotionPlayback 对应的处理流程。
+    /// 验证 LocomotionPlayback 对应的回归场景和边界行为。
     void testLocomotionPlayback()
     {
         PlaybackFixture animation;
@@ -326,7 +326,7 @@ namespace
         require(std::string(animation.getAnimationStateName()) == "idle", "Landing completes into idle");
     }
 
-    /// 执行 testDistanceClock 对应的处理流程。
+    /// 验证 DistanceClock 对应的回归场景和边界行为。
     void testDistanceClock()
     {
         PlaybackFixture animation;
@@ -364,7 +364,7 @@ namespace
         require(std::abs(phase() - stationary) > 0.005f, "Actual travel advances the stride");
     }
 
-    /// 执行 testInterruptedTransition 对应的处理流程。
+    /// 验证 InterruptedTransition 对应的回归场景和边界行为。
     void testInterruptedTransition()
     {
         PlaybackFixture animation;
@@ -384,7 +384,7 @@ namespace
 
     // Measure toe displacement from each contact's first world position on identical source poses.
     // Include the lock fade-in and reach limit in the measurement.
-    /// 执行 testFootDrift 对应的处理流程。
+    /// 验证 FootDrift 对应的回归场景和边界行为。
     void testFootDrift(bool landing)
     {
         PlaybackFixture animation;
@@ -464,7 +464,7 @@ namespace
         require(ik_max < drift_tolerance, "Support-foot drift remains within the reference scenario tolerance");
     }
 
-    /// 执行 testDiagonalGait 对应的处理流程。
+    /// 验证 DiagonalGait 对应的回归场景和边界行为。
     void testDiagonalGait()
     {
         PlaybackFixture robot;
@@ -525,7 +525,7 @@ namespace
         }
     }
 
-    /// 执行 testLegacyPlayback 对应的处理流程。
+    /// 验证 LegacyPlayback 对应的回归场景和边界行为。
     void testLegacyPlayback()
     {
         auto resource           = loadPlayerAnimation();
@@ -537,7 +537,7 @@ namespace
     }
 } // namespace
 
-/// 执行 main 对应的处理流程。
+/// 解析启动参数并执行该可执行程序的主流程。
 int main()
 {
     try

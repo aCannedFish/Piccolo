@@ -22,7 +22,7 @@ namespace Piccolo
             return m_resource;
         }
     private:
-        /// 保存当前对象使用的资源。
+        /// 保存资源。
         VkBuffer m_resource;
     };
     /// 封装 VulkanBufferView 类型相关的数据和操作。
@@ -40,7 +40,7 @@ namespace Piccolo
             return m_resource;
         }
     private:
-        /// 保存当前对象使用的资源。
+        /// 保存资源。
         VkBufferView m_resource;
     };
     /// 封装 VulkanCommandBuffer 类型相关的数据和操作。
@@ -58,7 +58,7 @@ namespace Piccolo
             return m_resource;
         }
     private:
-        /// 保存当前对象使用的资源。
+        /// 保存资源。
         VkCommandBuffer m_resource;
     };
     /// 封装 VulkanCommandPool 类型相关的数据和操作。
@@ -76,7 +76,7 @@ namespace Piccolo
             return m_resource;
         }
     private:
-        /// 保存当前对象使用的资源。
+        /// 保存资源。
         VkCommandPool m_resource;
     };
     /// 封装 VulkanDescriptorPool 类型相关的数据和操作。
@@ -94,7 +94,7 @@ namespace Piccolo
             return m_resource;
         }
     private:
-        /// 保存当前对象使用的资源。
+        /// 保存资源。
         VkDescriptorPool m_resource;
     };
     /// 封装 VulkanDescriptorSet 类型相关的数据和操作。
@@ -112,7 +112,7 @@ namespace Piccolo
             return m_resource;
         }
     private:
-        /// 保存当前对象使用的资源。
+        /// 保存资源。
         VkDescriptorSet m_resource;
     };
     /// 封装 VulkanDescriptorSetLayout 类型相关的数据和操作。
@@ -130,7 +130,7 @@ namespace Piccolo
             return m_resource;
         }
     private:
-        /// 保存当前对象使用的资源。
+        /// 保存资源。
         VkDescriptorSetLayout m_resource;
     };
     /// 封装 VulkanDevice 类型相关的数据和操作。
@@ -148,7 +148,7 @@ namespace Piccolo
             return m_resource;
         }
     private:
-        /// 保存当前对象使用的资源。
+        /// 保存资源。
         VkDevice m_resource;
     };
     /// 封装 VulkanDeviceMemory 类型相关的数据和操作。
@@ -166,7 +166,7 @@ namespace Piccolo
             return m_resource;
         }
     private:
-        /// 保存当前对象使用的资源。
+        /// 保存资源。
         VkDeviceMemory m_resource;
     };
     /// 封装 VulkanEvent 类型相关的数据和操作。
@@ -184,7 +184,7 @@ namespace Piccolo
             return m_resource;
         }
     private:
-        /// 保存当前对象使用的资源。
+        /// 保存资源。
         VkEvent m_resource;
     };
     /// 封装 VulkanFence 类型相关的数据和操作。
@@ -202,7 +202,7 @@ namespace Piccolo
             return m_resource;
         }
     private:
-        /// 保存当前对象使用的资源。
+        /// 保存资源。
         VkFence m_resource;
     };
     /// 封装 VulkanFramebuffer 类型相关的数据和操作。
@@ -220,7 +220,7 @@ namespace Piccolo
             return m_resource;
         }
     private:
-        /// 保存当前对象使用的资源。
+        /// 保存资源。
         VkFramebuffer m_resource;
     };
     /// 封装 VulkanImage 类型相关的数据和操作。
@@ -238,7 +238,7 @@ namespace Piccolo
             return m_resource;
         }
     private:
-        /// 保存当前对象使用的资源。
+        /// 保存资源。
         VkImage m_resource;
     };
     /// 封装 VulkanImageView 类型相关的数据和操作。
@@ -256,7 +256,7 @@ namespace Piccolo
             return m_resource;
         }
     private:
-        /// 保存当前对象使用的资源。
+        /// 保存资源。
         VkImageView m_resource;
     };
     /// 封装 VulkanInstance 类型相关的数据和操作。
@@ -274,7 +274,7 @@ namespace Piccolo
             return m_resource;
         }
     private:
-        /// 保存当前对象使用的资源。
+        /// 保存资源。
         VkInstance m_resource;
     };
     /// 封装 VulkanQueue 类型相关的数据和操作。
@@ -292,7 +292,7 @@ namespace Piccolo
             return m_resource;
         }
     private:
-        /// 保存当前对象使用的资源。
+        /// 保存资源。
         VkQueue m_resource;
     };
     /// 封装 VulkanPhysicalDevice 类型相关的数据和操作。
@@ -310,7 +310,7 @@ namespace Piccolo
             return m_resource;
         }
     private:
-        /// 保存当前对象使用的资源。
+        /// 保存资源。
         VkPhysicalDevice m_resource;
     };
     /// 封装 VulkanPipeline 类型相关的数据和操作。
@@ -328,7 +328,7 @@ namespace Piccolo
             return m_resource;
         }
     private:
-        /// 保存当前对象使用的资源。
+        /// 保存资源。
         VkPipeline m_resource;
     };
     /// 封装 VulkanPipelineCache 类型相关的数据和操作。
@@ -346,7 +346,7 @@ namespace Piccolo
             return m_resource;
         }
     private:
-        /// 保存当前对象使用的资源。
+        /// 保存资源。
         VkPipelineCache m_resource;
     };
     /// 封装 VulkanPipelineLayout 类型相关的数据和操作。
@@ -364,10 +364,10 @@ namespace Piccolo
             return m_resource;
         }
     private:
-        /// 保存当前对象使用的资源。
+        /// 保存资源。
         VkPipelineLayout m_resource;
     };
-    /// 实现渲染渲染 Pass所需的资源绑定、管线配置与绘制命令。
+    /// 实现RenderPass所需的资源绑定、管线配置与绘制命令。
     class VulkanRenderPass : public RHIRenderPass
     {
     public:
@@ -382,7 +382,7 @@ namespace Piccolo
             return m_resource;
         }
     private:
-        /// 保存当前对象使用的资源。
+        /// 保存资源。
         VkRenderPass m_resource;
     };
     /// 封装 VulkanSampler 类型相关的数据和操作。
@@ -400,7 +400,7 @@ namespace Piccolo
             return m_resource;
         }
     private:
-        /// 保存当前对象使用的资源。
+        /// 保存资源。
         VkSampler m_resource;
     };
     /// 封装 VulkanSemaphore 类型相关的数据和操作。
@@ -418,7 +418,7 @@ namespace Piccolo
             return m_resource;
         }
     private:
-        /// 保存当前流程维护的资源集合。
+        /// 保存资源集合。
         VkSemaphore m_resource;
     };
     /// 封装 VulkanShader 类型相关的数据和操作。
@@ -436,7 +436,7 @@ namespace Piccolo
             return m_resource;
         }
     private:
-        /// 保存当前对象使用的资源。
+        /// 保存资源。
         VkShaderModule m_resource;
     };
 }

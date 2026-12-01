@@ -27,84 +27,84 @@ namespace Piccolo
     /// 封装 IBLResource 类型相关的数据和操作。
     struct IBLResource
     {
-        /// 引用当前流程使用的纹理图像。
+        /// 持有纹理图像的引用或句柄。
         RHIImage* _brdfLUT_texture_image;
-        /// 引用当前流程使用的纹理图像。
+        /// 持有纹理图像的引用或句柄。
         RHIImageView* _brdfLUT_texture_image_view;
-        /// 引用当前流程使用的纹理。
+        /// 持有纹理的引用或句柄。
         RHISampler* _brdfLUT_texture_sampler;
-        /// 保存当前对象使用的纹理图像。
+        /// 保存纹理图像。
         VmaAllocation _brdfLUT_texture_image_allocation;
 
-        /// 引用当前流程使用的纹理图像。
+        /// 持有纹理图像的引用或句柄。
         RHIImage* _irradiance_texture_image;
-        /// 引用当前流程使用的纹理图像。
+        /// 持有纹理图像的引用或句柄。
         RHIImageView* _irradiance_texture_image_view;
-        /// 引用当前流程使用的纹理。
+        /// 持有纹理的引用或句柄。
         RHISampler* _irradiance_texture_sampler;
-        /// 保存当前对象使用的纹理图像。
+        /// 保存纹理图像。
         VmaAllocation _irradiance_texture_image_allocation;
 
-        /// 引用当前流程使用的纹理图像。
+        /// 持有纹理图像的引用或句柄。
         RHIImage* _specular_texture_image;
-        /// 引用当前流程使用的纹理图像。
+        /// 持有纹理图像的引用或句柄。
         RHIImageView* _specular_texture_image_view;
-        /// 引用当前流程使用的纹理。
+        /// 持有纹理的引用或句柄。
         RHISampler* _specular_texture_sampler;
-        /// 保存当前对象使用的纹理图像。
+        /// 保存纹理图像。
         VmaAllocation _specular_texture_image_allocation;
     };
 
     /// 保存IBLResourceData 数据所需的配置与运行数据。
     struct IBLResourceData
     {
-        /// 引用当前流程使用的纹理图像。
+        /// 持有纹理图像的引用或句柄。
         void* _brdfLUT_texture_image_pixels;
-        /// 保存当前对象使用的纹理图像。
+        /// 保存纹理图像。
         uint32_t             _brdfLUT_texture_image_width;
-        /// 保存当前对象使用的纹理图像。
+        /// 保存纹理图像。
         uint32_t             _brdfLUT_texture_image_height;
-        /// 保存当前对象使用的纹理图像。
+        /// 保存纹理图像。
         RHIFormat   _brdfLUT_texture_image_format;
-        /// 引用当前流程使用的纹理图像。
+        /// 持有纹理图像的引用或句柄。
         std::array<void*, 6> _irradiance_texture_image_pixels;
-        /// 保存当前对象使用的纹理图像。
+        /// 保存纹理图像。
         uint32_t             _irradiance_texture_image_width;
-        /// 保存当前对象使用的纹理图像。
+        /// 保存纹理图像。
         uint32_t             _irradiance_texture_image_height;
-        /// 保存当前对象使用的纹理图像。
+        /// 保存纹理图像。
         RHIFormat   _irradiance_texture_image_format;
-        /// 引用当前流程使用的纹理图像。
+        /// 持有纹理图像的引用或句柄。
         std::array<void*, 6> _specular_texture_image_pixels;
-        /// 保存当前对象使用的纹理图像。
+        /// 保存纹理图像。
         uint32_t             _specular_texture_image_width;
-        /// 保存当前对象使用的纹理图像。
+        /// 保存纹理图像。
         uint32_t             _specular_texture_image_height;
-        /// 保存当前对象使用的纹理图像。
+        /// 保存纹理图像。
         RHIFormat   _specular_texture_image_format;
     };
 
     /// 封装 ColorGradingResource 类型相关的数据和操作。
     struct ColorGradingResource
     {
-        /// 引用当前流程使用的纹理图像。
+        /// 持有纹理图像的引用或句柄。
         RHIImage* _color_grading_LUT_texture_image;
-        /// 引用当前流程使用的纹理图像。
+        /// 持有纹理图像的引用或句柄。
         RHIImageView* _color_grading_LUT_texture_image_view;
-        /// 保存当前对象使用的纹理图像。
+        /// 保存纹理图像。
         VmaAllocation _color_grading_LUT_texture_image_allocation;
     };
 
     /// 保存资源所需的配置与运行数据。
     struct ColorGradingResourceData
     {
-        /// 引用当前流程使用的纹理图像。
+        /// 持有纹理图像的引用或句柄。
         void* _color_grading_LUT_texture_image_pixels;
-        /// 保存当前对象使用的纹理图像。
+        /// 保存纹理图像。
         uint32_t           _color_grading_LUT_texture_image_width;
-        /// 保存当前对象使用的纹理图像。
+        /// 保存纹理图像。
         uint32_t           _color_grading_LUT_texture_image_height;
-        /// 保存当前对象使用的纹理图像。
+        /// 保存纹理图像。
         RHIFormat _color_grading_LUT_texture_image_format;
     };
 
@@ -112,50 +112,50 @@ namespace Piccolo
     struct StorageBuffer
     {
         // limits
-        /// 保存当前对象使用的缓冲区。
+        /// 保存缓冲区。
         uint32_t _min_uniform_buffer_offset_alignment{ 256 };
-        /// 保存当前对象使用的缓冲区。
+        /// 保存缓冲区。
         uint32_t _min_storage_buffer_offset_alignment{ 256 };
-        /// 保存当前对象使用的缓冲区。
+        /// 保存缓冲区。
         uint32_t _max_storage_buffer_range{ 1 << 27 };
-        /// 保存当前对象使用的_non_coherent_atom_size 数据。
+        /// 保存一致性标志。
         uint32_t _non_coherent_atom_size{ 256 };
 
-        /// 引用当前流程使用的全局。
+        /// 持有全局的引用或句柄。
         RHIBuffer* _global_upload_ringbuffer;
-        /// 引用当前流程使用的全局内存。
+        /// 持有全局内存的引用或句柄。
         RHIDeviceMemory* _global_upload_ringbuffer_memory;
-        /// 引用当前流程使用的全局内存。
+        /// 持有全局内存的引用或句柄。
         void* _global_upload_ringbuffer_memory_pointer;
-        /// 保存当前流程维护的全局集合。
+        /// 保存全局集合。
         std::vector<uint32_t> _global_upload_ringbuffers_begin;
-        /// 保存当前流程维护的全局集合。
+        /// 保存全局集合。
         std::vector<uint32_t> _global_upload_ringbuffers_end;
-        /// 保存当前流程维护的全局集合。
+        /// 保存全局集合。
         std::vector<uint32_t> _global_upload_ringbuffers_size;
 
-        /// 引用当前流程使用的全局描述符缓冲区。
+        /// 持有全局描述符缓冲区的引用或句柄。
         RHIBuffer* _global_null_descriptor_storage_buffer;
-        /// 引用当前流程使用的全局描述符缓冲区内存。
+        /// 持有全局描述符缓冲区内存的引用或句柄。
         RHIDeviceMemory* _global_null_descriptor_storage_buffer_memory;
 
         // axis
-        /// 引用当前流程使用的缓冲区。
+        /// 持有缓冲区的引用或句柄。
         RHIBuffer* _axis_inefficient_storage_buffer;
-        /// 引用当前流程使用的缓冲区内存。
+        /// 持有缓冲区内存的引用或句柄。
         RHIDeviceMemory* _axis_inefficient_storage_buffer_memory;
-        /// 引用当前流程使用的缓冲区内存。
+        /// 持有缓冲区内存的引用或句柄。
         void* _axis_inefficient_storage_buffer_memory_pointer;
     };
 
     /// 封装 GlobalRenderResource 类型相关的数据和操作。
     struct GlobalRenderResource
     {
-        /// 保存当前对象使用的资源。
+        /// 保存资源。
         IBLResource          _ibl_resource;
-        /// 保存当前对象使用的资源。
+        /// 保存资源。
         ColorGradingResource _color_grading_resource;
-        /// 保存当前对象使用的缓冲区。
+        /// 保存缓冲区。
         StorageBuffer        _storage_buffer;
     };
 
@@ -200,36 +200,36 @@ namespace Piccolo
         void resetRingBufferOffset(uint8_t current_frame_index);
 
         // global rendering resource, include IBL data, global storage buffer
-        /// 保存当前对象使用的全局渲染资源。
+        /// 保存全局渲染资源。
         GlobalRenderResource m_global_render_resource;
 
         // storage buffer objects
-        /// 保存当前对象使用的网格缓冲区对象。
+        /// 保存网格缓冲区对象。
         MeshPerframeStorageBufferObject                 m_mesh_perframe_storage_buffer_object;
-        /// 保存当前对象使用的网格光源阴影缓冲区对象。
+        /// 保存网格光源阴影缓冲区对象。
         MeshPointLightShadowPerframeStorageBufferObject m_mesh_point_light_shadow_perframe_storage_buffer_object;
         MeshDirectionalLightShadowPerframeStorageBufferObject
-                                                       /// 保存当前对象使用的网格光源阴影缓冲区对象。
+                                                       /// 保存网格光源阴影缓冲区对象。
                                                        m_mesh_directional_light_shadow_perframe_storage_buffer_object;
-        /// 保存当前对象使用的缓冲区对象。
+        /// 保存缓冲区对象。
         AxisStorageBufferObject                        m_axis_storage_buffer_object;
-        /// 保存当前对象使用的网格缓冲区对象。
+        /// 保存网格缓冲区对象。
         MeshInefficientPickPerframeStorageBufferObject m_mesh_inefficient_pick_perframe_storage_buffer_object;
-        /// 保存当前对象使用的缓冲区对象。
+        /// 保存缓冲区对象。
         ParticleBillboardPerframeStorageBufferObject   m_particlebillboard_perframe_storage_buffer_object;
-        /// 保存当前对象使用的粒子缓冲区对象。
+        /// 保存粒子缓冲区对象。
         ParticleCollisionPerframeStorageBufferObject   m_particle_collision_perframe_storage_buffer_object;
 
         // cached mesh and material
-        /// 保存当前流程维护的m_vulkan_meshes 数据集合。
+        /// 保存Vulkan 对象集合。
         std::map<size_t, VulkanMesh>        m_vulkan_meshes;
-        /// 保存当前流程维护的m_vulkan_pbr_materials 数据集合。
+        /// 保存Vulkan 对象集合。
         std::map<size_t, VulkanPBRMaterial> m_vulkan_pbr_materials;
 
         // descriptor set layout in main camera pass will be used when uploading resource
-        /// 引用当前流程使用的网格描述符布局。
+        /// 持有网格描述符布局的引用或句柄。
         RHIDescriptorSetLayout* const* m_mesh_descriptor_set_layout {nullptr};
-        /// 引用当前流程使用的材质描述符布局。
+        /// 持有材质描述符布局的引用或句柄。
         RHIDescriptorSetLayout* const* m_material_descriptor_set_layout {nullptr};
 
     private:

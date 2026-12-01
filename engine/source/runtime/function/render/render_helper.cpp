@@ -83,7 +83,7 @@ namespace Piccolo
         return f;
     }
 
-    /// 执行 TiledFrustumIntersectBox 对应的处理流程。
+    /// 检查轴对齐包围盒是否与分块视锥相交。
     bool TiledFrustumIntersectBox(ClusterFrustum const& f, BoundingBox const& b)
     {
         // we follow the "DirectX::BoundingFrustum::Intersects"
@@ -181,7 +181,7 @@ namespace Piccolo
         return true;
     }
 
-    /// 执行 BoundingBoxTransform 对应的处理流程。
+    /// 把包围盒按模型矩阵变换到目标空间。
     BoundingBox BoundingBoxTransform(BoundingBox const& b, Matrix4x4 const& m)
     {
         // we follow the "BoundingBox::Transform"
@@ -239,7 +239,7 @@ namespace Piccolo
         return b_out;
     }
 
-    /// 执行 BoxIntersectsWithSphere 对应的处理流程。
+    /// 检查轴对齐包围盒是否与球体相交。
     bool BoxIntersectsWithSphere(BoundingBox const& b, BoundingSphere const& s)
     {
         for (size_t i = 0; i < 3; ++i)

@@ -34,7 +34,7 @@ namespace Piccolo
         bool        isLooping() const;
 
     private:
-        /// 保存当前对象使用的状态。
+        /// 保存状态。
         State m_state {State::idle};
     };
 } // namespace Piccolo

@@ -46,7 +46,7 @@ namespace Piccolo
     }
 #endif // JPH_EXTERNAL_PROFILE || JPH_PROFILE_ENABLED
 
-    /// 执行 ObjectCanCollide 对应的处理流程。
+    /// 按对象碰撞层判断两个刚体是否允许接触。
     bool ObjectCanCollide(JPH::ObjectLayer inObject1, JPH::ObjectLayer inObject2)
     {
         switch (inObject1)
@@ -70,7 +70,7 @@ namespace Piccolo
         }
     }
 
-    /// 执行 BroadPhaseCanCollide 对应的处理流程。
+    /// 按对象层和宽相位层过滤碰撞候选。
     bool BroadPhaseCanCollide(JPH::ObjectLayer inLayer1, JPH::BroadPhaseLayer inLayer2)
     {
         switch (inLayer1)

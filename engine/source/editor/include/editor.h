@@ -27,13 +27,13 @@ namespace Piccolo
         /// 清理当前对象。
         void clear();
 
-        /// 执行 run 对应的处理流程。
+        /// 进入主循环，持续更新逻辑和渲染，直到收到退出请求。
         void run();
 
     protected:
-        /// 引用当前流程使用的编辑器界面。
+        /// 持有编辑器界面的引用或句柄。
         std::shared_ptr<EditorUI> m_editor_ui;
-        /// 引用当前流程使用的随机数引擎。
+        /// 持有 PiccoloEngine 运行时实例，不负责其释放。
         PiccoloEngine* m_engine_runtime{ nullptr };
     };
 } // namespace Piccolo

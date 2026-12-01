@@ -15,14 +15,14 @@ namespace Piccolo
     class SkeletonData;
 
     template<typename T>
-    /// 执行 index 对应的处理流程。
+    /// 按骨骼编号查找骨骼或映射索引。
     size_t index(const std::vector<T>& vec, const T& value)
     {
         return std::distance(vec.begin(), std::find(vec.begin(), vec.end(), value));
     }
 
     template<typename T>
-    /// 执行 append_vector 对应的处理流程。
+    /// 把源向量元素追加到目标向量末尾。
     void append_vector(std::vector<T>& base, const std::vector<T>& addition)
     {
         base.insert(base.end(), addition.begin(), addition.end());

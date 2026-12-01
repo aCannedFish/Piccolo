@@ -58,7 +58,7 @@ namespace Piccolo
         REFLECTION_BODY(DirectionalLight);
 
     public:
-        /// 保存当前对象使用的方向。
+        /// 保存方向。
         Vector3 m_direction;
         /// 方向光颜色及强度。
         Color   m_color;

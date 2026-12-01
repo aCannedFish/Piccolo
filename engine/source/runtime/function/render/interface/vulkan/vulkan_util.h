@@ -95,7 +95,7 @@ namespace Piccolo
                                                      uint32_t texture_height,
                                                      uint32_t layers,
                                                      uint32_t miplevels);
-        /// 执行 transitionImageLayout 对应的处理流程。
+        /// 转换图像布局。
         static void           transitionImageLayout(RHI*               rhi,
                                                     VkImage            image,
                                                     VkImageLayout      old_layout,
@@ -110,7 +110,7 @@ namespace Piccolo
                                                 uint32_t width,
                                                 uint32_t height,
                                                 uint32_t layer_count);
-        /// 执行 genMipmappedImage 对应的处理流程。
+        /// 上传图像并生成完整 mipmap 链。
         static void genMipmappedImage(RHI* rhi, VkImage image, uint32_t width, uint32_t height, uint32_t mip_levels);
 
         static VkSampler
@@ -128,11 +128,11 @@ namespace Piccolo
         static void      destroyLinearSampler(VkDevice device);
 
     private:
-        /// 保存当前流程维护的映射表集合。
+        /// 保存映射表集合。
         static std::unordered_map<uint32_t, VkSampler> m_mipmap_sampler_map;
-        /// 保存当前对象使用的m_nearest_sampler 数据。
+        /// 保存最近点采样器采样器。
         static VkSampler                               m_nearest_sampler;
-        /// 保存当前对象使用的m_linear_sampler 数据。
+        /// 保存线性采样器采样器。
         static VkSampler                               m_linear_sampler;
     };
 } // namespace Piccolo

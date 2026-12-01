@@ -17,7 +17,7 @@ namespace Piccolo
     /// 保存 RHIInitInfo 创建或提交所需的参数。
     struct RHIInitInfo
     {
-        /// 引用当前流程使用的窗口系统。
+        /// 持有窗口系统的引用或句柄。
         std::shared_ptr<WindowSystem> window_system;
     };
     
@@ -104,7 +104,7 @@ namespace Piccolo
         virtual bool createComputePipelines(RHIPipelineCache* pipelineCache, uint32_t createInfoCount, const RHIComputePipelineCreateInfo* pCreateInfos, RHIPipeline* &pPipelines) = 0;
         /// 创建管线布局。
         virtual bool createPipelineLayout(const RHIPipelineLayoutCreateInfo* pCreateInfo, RHIPipelineLayout* &pPipelineLayout) = 0;
-        /// 创建渲染渲染 Pass。
+        /// 创建RenderPass。
         virtual bool createRenderPass(const RHIRenderPassCreateInfo* pCreateInfo, RHIRenderPass* &pRenderPass) = 0;
         /// 创建sampler 数据。
         virtual bool createSampler(const RHISamplerCreateInfo* pCreateInfo, RHISampler* &pSampler) = 0;
@@ -112,7 +112,7 @@ namespace Piccolo
         virtual bool createSemaphore(const RHISemaphoreCreateInfo* pCreateInfo, RHISemaphore* &pSemaphore) = 0;
 
         // 以下 PFN 接口走缓存的 Vulkan 函数指针，减少高频命令记录的查找成本。
-        /// 执行 waitForFencesPFN 对应的处理流程。
+        /// 等待for_fences_pfn 数据。
         virtual bool waitForFencesPFN(uint32_t fenceCount, RHIFence* const* pFence, RHIBool32 waitAll, uint64_t timeout) = 0;
         /// 重置fences_pfn 数据。
         virtual bool resetFencesPFN(uint32_t fenceCount, RHIFence* const* pFences) = 0;
@@ -122,28 +122,28 @@ namespace Piccolo
         virtual bool beginCommandBufferPFN(RHICommandBuffer* commandBuffer, const RHICommandBufferBeginInfo* pBeginInfo) = 0;
         /// 结束处理命令缓冲区。
         virtual bool endCommandBufferPFN(RHICommandBuffer* commandBuffer) = 0;
-        /// 执行 cmdBeginRenderPassPFN 对应的处理流程。
+        /// 向命令缓冲记录RenderPass。
         virtual void cmdBeginRenderPassPFN(RHICommandBuffer* commandBuffer, const RHIRenderPassBeginInfo* pRenderPassBegin, RHISubpassContents contents) = 0;
-        /// 执行 cmdNextSubpassPFN 对应的处理流程。
+        /// 向命令缓冲记录next_subpass_pfn 数据。
         virtual void cmdNextSubpassPFN(RHICommandBuffer* commandBuffer, RHISubpassContents contents) = 0;
-        /// 执行 cmdEndRenderPassPFN 对应的处理流程。
+        /// 向命令缓冲记录RenderPass。
         virtual void cmdEndRenderPassPFN(RHICommandBuffer* commandBuffer) = 0;
-        /// 执行 cmdBindPipelinePFN 对应的处理流程。
+        /// 向命令缓冲记录管线。
         virtual void cmdBindPipelinePFN(RHICommandBuffer* commandBuffer, RHIPipelineBindPoint pipelineBindPoint, RHIPipeline* pipeline) = 0;
-        /// 执行 cmdSetViewportPFN 对应的处理流程。
+        /// 向命令缓冲记录视口。
         virtual void cmdSetViewportPFN(RHICommandBuffer* commandBuffer, uint32_t firstViewport, uint32_t viewportCount, const RHIViewport* pViewports) = 0;
-        /// 执行 cmdSetScissorPFN 对应的处理流程。
+        /// 向命令缓冲记录set_scissor_pfn 数据。
         virtual void cmdSetScissorPFN(RHICommandBuffer* commandBuffer, uint32_t firstScissor, uint32_t scissorCount, const RHIRect2D* pScissors) = 0;
-        /// 执行 cmdBindVertexBuffersPFN 对应的处理流程。
+        /// 向命令缓冲记录顶点。
         virtual void cmdBindVertexBuffersPFN(
             RHICommandBuffer* commandBuffer,
             uint32_t firstBinding,
             uint32_t bindingCount,
             RHIBuffer* const* pBuffers,
             const RHIDeviceSize* pOffsets) = 0;
-        /// 执行 cmdBindIndexBufferPFN 对应的处理流程。
+        /// 向命令缓冲记录索引缓冲区。
         virtual void cmdBindIndexBufferPFN(RHICommandBuffer* commandBuffer, RHIBuffer* buffer, RHIDeviceSize offset, RHIIndexType indexType) = 0;
-        /// 执行 cmdBindDescriptorSetsPFN 对应的处理流程。
+        /// 向命令缓冲记录描述符。
         virtual void cmdBindDescriptorSetsPFN(
             RHICommandBuffer* commandBuffer,
             RHIPipelineBindPoint pipelineBindPoint,
@@ -153,42 +153,42 @@ namespace Piccolo
             const RHIDescriptorSet* const* pDescriptorSets,
             uint32_t dynamicOffsetCount,
             const uint32_t* pDynamicOffsets) = 0;
-        /// 执行 cmdDrawIndexedPFN 对应的处理流程。
+        /// 向命令缓冲记录draw_indexed_pfn 数据。
         virtual void cmdDrawIndexedPFN(RHICommandBuffer* commandBuffer, uint32_t indexCount, uint32_t instanceCount, uint32_t firstIndex, int32_t vertexOffset, uint32_t firstInstance) = 0;
-        /// 执行 cmdClearAttachmentsPFN 对应的处理流程。
+        /// 向命令缓冲记录clear_attachments_pfn 数据。
         virtual void cmdClearAttachmentsPFN(RHICommandBuffer* commandBuffer, uint32_t attachmentCount, const RHIClearAttachment* pAttachments, uint32_t rectCount, const RHIClearRect* pRects) = 0;
 
         /// 开始处理命令缓冲区。
         virtual bool beginCommandBuffer(RHICommandBuffer* commandBuffer, const RHICommandBufferBeginInfo* pBeginInfo) = 0;
-        /// 执行 cmdCopyImageToBuffer 对应的处理流程。
+        /// 向命令缓冲记录图像缓冲区。
         virtual void cmdCopyImageToBuffer(RHICommandBuffer* commandBuffer, RHIImage* srcImage, RHIImageLayout srcImageLayout, RHIBuffer* dstBuffer, uint32_t regionCount, const RHIBufferImageCopy* pRegions) = 0;
-        /// 执行 cmdCopyImageToImage 对应的处理流程。
+        /// 向命令缓冲记录图像图像。
         virtual void cmdCopyImageToImage(RHICommandBuffer* commandBuffer, RHIImage* srcImage, RHIImageAspectFlagBits srcFlag, RHIImage* dstImage, RHIImageAspectFlagBits dstFlag, uint32_t width, uint32_t height) = 0;
-        /// 执行 cmdCopyBuffer 对应的处理流程。
+        /// 向命令缓冲记录缓冲区。
         virtual void cmdCopyBuffer(RHICommandBuffer* commandBuffer, RHIBuffer* srcBuffer, RHIBuffer* dstBuffer, uint32_t regionCount, RHIBufferCopy* pRegions) = 0;
-        /// 执行 cmdDraw 对应的处理流程。
+        /// 向命令缓冲记录draw 数据。
         virtual void cmdDraw(RHICommandBuffer* commandBuffer, uint32_t vertexCount, uint32_t instanceCount, uint32_t firstVertex, uint32_t firstInstance) = 0;
-        /// 执行 cmdDispatch 对应的处理流程。
+        /// 向命令缓冲记录dispatch 数据。
         virtual void cmdDispatch(RHICommandBuffer* commandBuffer, uint32_t groupCountX, uint32_t groupCountY, uint32_t groupCountZ) = 0;
-        /// 执行 cmdDispatchIndirect 对应的处理流程。
+        /// 向命令缓冲记录dispatch_indirect 数据。
         virtual void cmdDispatchIndirect(RHICommandBuffer* commandBuffer, RHIBuffer* buffer, RHIDeviceSize offset) = 0;
-        /// 执行 cmdPipelineBarrier 对应的处理流程。
+        /// 向命令缓冲记录管线。
         virtual void cmdPipelineBarrier(RHICommandBuffer* commandBuffer, RHIPipelineStageFlags srcStageMask, RHIPipelineStageFlags dstStageMask, RHIDependencyFlags dependencyFlags, uint32_t memoryBarrierCount, const RHIMemoryBarrier* pMemoryBarriers, uint32_t bufferMemoryBarrierCount, const RHIBufferMemoryBarrier* pBufferMemoryBarriers, uint32_t imageMemoryBarrierCount, const RHIImageMemoryBarrier* pImageMemoryBarriers) = 0;
         /// 结束处理命令缓冲区。
         virtual bool endCommandBuffer(RHICommandBuffer* commandBuffer) = 0;
         /// 更新描述符。
         virtual void updateDescriptorSets(uint32_t descriptorWriteCount, const RHIWriteDescriptorSet* pDescriptorWrites, uint32_t descriptorCopyCount, const RHICopyDescriptorSet* pDescriptorCopies) = 0;
-        /// 执行 queueSubmit 对应的处理流程。
+        /// 提交到队列submit 数据。
         virtual bool queueSubmit(RHIQueue* queue, uint32_t submitCount, const RHISubmitInfo* pSubmits, RHIFence* fence) = 0;
-        /// 执行 queueWaitIdle 对应的处理流程。
+        /// 提交到队列wait_idle 数据。
         virtual bool queueWaitIdle(RHIQueue* queue) = 0;
         /// 重置命令。
         virtual void resetCommandPool() = 0;
-        /// 执行 waitForFences 对应的处理流程。
+        /// 等待for_fences 数据。
         virtual void waitForFences() = 0;
 
         // 把少量逐 draw 参数直接写入命令缓冲，避免额外分配 uniform buffer。
-        /// 执行 cmdPushConstants 对应的处理流程。
+        /// 向命令缓冲记录push_constants 数据。
         virtual void cmdPushConstants(RHICommandBuffer* command_buffer,
                                       RHIPipelineLayout* layout,
                                       RHIShaderStageFlags stage_flags,
@@ -235,9 +235,9 @@ namespace Piccolo
         virtual bool prepareBeforePass(std::function<void()> passUpdateAfterRecreateSwapchain) = 0;
         /// 提交rendering 数据。
         virtual void submitRendering(std::function<void()> passUpdateAfterRecreateSwapchain) = 0;
-        /// 执行 pushEvent 对应的处理流程。
+        /// 压入事件。
         virtual void pushEvent(RHICommandBuffer* commond_buffer, const char* name, const float* color) = 0;
-        /// 执行 popEvent 对应的处理流程。
+        /// 弹出事件。
         virtual void popEvent(RHICommandBuffer* commond_buffer) = 0;
 
         // destory
@@ -271,19 +271,19 @@ namespace Piccolo
         virtual void destroyCommandPool(RHICommandPool* commandPool) = 0;
         /// 销毁缓冲区。
         virtual void destroyBuffer(RHIBuffer* &buffer) = 0;
-        /// 执行 freeCommandBuffers 对应的处理流程。
+        /// 释放命令。
         virtual void freeCommandBuffers(RHICommandPool* commandPool, uint32_t commandBufferCount, RHICommandBuffer* pCommandBuffers) = 0;
 
         // memory
-        /// 执行 freeMemory 对应的处理流程。
+        /// 释放内存。
         virtual void freeMemory(RHIDeviceMemory* &memory) = 0;
-        /// 执行 mapMemory 对应的处理流程。
+        /// 把指定设备内存范围映射到主机地址空间。
         virtual bool mapMemory(RHIDeviceMemory* memory, RHIDeviceSize offset, RHIDeviceSize size, RHIMemoryMapFlags flags, void** ppData) = 0;
-        /// 执行 unmapMemory 对应的处理流程。
+        /// 结束指定设备内存的主机映射。
         virtual void unmapMemory(RHIDeviceMemory* memory) = 0;
-        /// 执行 invalidateMappedMemoryRanges 对应的处理流程。
+        /// 使主机映射范围失效，以便读取设备写入的数据。
         virtual void invalidateMappedMemoryRanges(void* pNext, RHIDeviceMemory* memory, RHIDeviceSize offset, RHIDeviceSize size) = 0;
-        /// 执行 flushMappedMemoryRanges 对应的处理流程。
+        /// 刷新内存。
         virtual void flushMappedMemoryRanges(void* pNext, RHIDeviceMemory* memory, RHIDeviceSize offset, RHIDeviceSize size) = 0;
 
         //semaphores

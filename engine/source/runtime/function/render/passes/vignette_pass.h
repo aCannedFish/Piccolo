@@ -36,7 +36,9 @@ namespace Piccolo
         /// 按两个 vec4 的布局保存视口和暗角参数，必须与 GLSL push constant 一致。
         struct VignettePushConstants
         {
+            /// 保存视口原点与尺寸，布局对应 GLSL 的第一个 vec4。
             float viewport[4];
+            /// 保存强度、内半径和外半径，布局对应 GLSL 的第二个 vec4。
             float settings[4];
         };
 

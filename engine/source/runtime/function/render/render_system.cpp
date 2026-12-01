@@ -161,7 +161,7 @@ namespace Piccolo
         m_render_pipeline.reset();
     }
 
-    /// 执行 swapLogicRenderData 对应的处理流程。
+    /// 交换渲染。
     void RenderSystem::swapLogicRenderData() { m_swap_context.swapLogicRenderData(); }
 
     /// 返回上下文。
@@ -173,7 +173,7 @@ namespace Piccolo
     /// 返回rhi 数据。
     std::shared_ptr<RHI>          RenderSystem::getRHI() const { return m_rhi; }
 
-    /// 更新随机数引擎。
+    /// 更新编辑器内容视口并同步相机宽高比。
     void RenderSystem::updateEngineContentViewport(float offset_x, float offset_y, float width, float height)
     {
         std::static_pointer_cast<VulkanRHI>(m_rhi)->m_viewport.x        = offset_x;
@@ -186,7 +186,7 @@ namespace Piccolo
         m_render_camera->setAspect(width / height);
     }
 
-    /// 返回随机数引擎。
+    /// 返回当前编辑器内容视口。
     EngineContentViewport RenderSystem::getEngineContentViewport() const
     {
         float x      = std::static_pointer_cast<VulkanRHI>(m_rhi)->m_viewport.x;

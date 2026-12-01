@@ -15,7 +15,7 @@ namespace Piccolo
         m_particle_pass->preparePassData(render_resource);
         g_runtime_global_context.m_debugdraw_manager->preparePassData(render_resource);
     }
-    /// 执行 forwardRender 对应的处理流程。
+    /// 使用前向路径记录并提交当前帧渲染命令。
     void RenderPipelineBase::forwardRender(std::shared_ptr<RHI>                rhi,
                                            std::shared_ptr<RenderResourceBase> render_resource)
     {}

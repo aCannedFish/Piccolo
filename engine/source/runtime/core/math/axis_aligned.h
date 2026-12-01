@@ -32,9 +32,9 @@ namespace Piccolo
         const Vector3& getMaxCorner() const { return m_max_corner; }
 
     private:
-        /// 保存当前对象使用的中心点。
+        /// 保存中心点。
         Vector3 m_center {Vector3::ZERO};
-        /// 保存当前对象使用的半尺寸范围。
+        /// 保存半尺寸范围。
         Vector3 m_half_extent {Vector3::ZERO};
 
         Vector3 m_min_corner {

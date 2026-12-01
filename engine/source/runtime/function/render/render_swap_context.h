@@ -18,50 +18,50 @@ namespace Piccolo
     /// 保存关卡所需的配置与运行数据。
     struct LevelIBLResourceDesc
     {
-        /// 保存当前对象使用的映射表。
+        /// 天空盒漫反射辐照度纹理路径。
         SkyBoxIrradianceMap m_skybox_irradiance_map;
-        /// 保存当前对象使用的映射表。
+        /// 天空盒预过滤镜面反射纹理路径。
         SkyBoxSpecularMap   m_skybox_specular_map;
-        /// 保存当前对象使用的映射表。
+        /// BRDF 积分 LUT 路径。
         std::string         m_brdf_map;
     };
 
     /// 保存关卡资源所需的配置与运行数据。
     struct LevelColorGradingResourceDesc
     {
-        /// 保存当前对象使用的映射表。
+        /// Color Grading LUT 路径。
         std::string m_color_grading_map;
     };
 
     /// 保存关卡资源所需的配置与运行数据。
     struct LevelResourceDesc
     {
-        /// 保存当前对象使用的资源。
+        /// 本次关卡切换需要上传的 IBL 资源。
         LevelIBLResourceDesc          m_ibl_resource_desc;
-        /// 保存当前对象使用的资源。
+        /// 本次关卡切换需要上传的调色资源。
         LevelColorGradingResourceDesc m_color_grading_resource_desc;
     };
 
     /// 保存相机所需的配置与运行数据。
     struct CameraSwapData
     {
-        /// 保存当前对象使用的m_fov_x 数据。
+        /// 可选水平视场角；没有值时保持当前配置。
         std::optional<float>            m_fov_x;
-        /// 保存当前对象使用的相机类型。
+        /// 可选相机类型；没有值时保持当前类型。
         std::optional<RenderCameraType> m_camera_type;
-        /// 保存当前对象使用的m_view_matrix 数据。
+        /// 可选视图矩阵；逻辑侧相机发生变化时写入。
         std::optional<Matrix4x4>        m_view_matrix;
     };
 
     /// 保存对象资源所需的配置与运行数据。
     struct GameObjectResourceDesc
     {
-        /// 保存当前对象使用的对象。
+        /// 按提交顺序保存待创建或更新的游戏对象描述。
         std::deque<GameObjectDesc> m_game_object_descs;
 
         /// 添加当前对象。
         void add(GameObjectDesc& desc);
-        /// 执行 pop 对应的处理流程。
+        /// 弹出当前对象。
         void pop();
 
         /// 检查empty 数据。
@@ -74,7 +74,7 @@ namespace Piccolo
     /// 封装 ParticleSubmitRequest 类型相关的数据和操作。
     struct ParticleSubmitRequest
     {
-        /// 保存当前流程维护的m_emitter_descs 数据集合。
+        /// 保存发射器集合。
         std::vector<ParticleEmitterDesc> m_emitter_descs;
 
         /// 添加当前对象。
@@ -90,14 +90,14 @@ namespace Piccolo
     /// 封装 EmitterTickRequest 类型相关的数据和操作。
     struct EmitterTickRequest
     {
-        /// 保存当前流程维护的m_emitter_indices 数据集合。
+        /// 保存发射器索引集合。
         std::vector<ParticleEmitterID> m_emitter_indices;
     };
 
     /// 封装 EmitterTransformRequest 类型相关的数据和操作。
     struct EmitterTransformRequest
     {
-        /// 保存当前流程维护的变换集合。
+        /// 保存变换集合。
         std::vector<ParticleEmitterTransformDesc> m_transform_descs;
 
         /// 添加当前对象。
@@ -116,19 +116,19 @@ namespace Piccolo
     /// 保存渲染所需的配置与运行数据。
     struct RenderSwapData
     {
-        /// 保存当前对象使用的关卡资源。
+        /// 保存关卡资源。
         std::optional<LevelResourceDesc>       m_level_resource_desc;
-        /// 保存当前对象使用的对象资源。
+        /// 保存对象资源。
         std::optional<GameObjectResourceDesc>  m_game_object_resource_desc;
-        /// 保存当前对象使用的对象。
+        /// 保存对象。
         std::optional<GameObjectResourceDesc>  m_game_object_to_delete;
-        /// 保存当前对象使用的相机。
+        /// 保存相机。
         std::optional<CameraSwapData>          m_camera_swap_data;
-        /// 保存当前对象使用的粒子。
+        /// 保存粒子。
         std::optional<ParticleSubmitRequest>   m_particle_submit_request;
-        /// 保存当前对象使用的m_emitter_tick_request 数据。
+        /// 保存发射器。
         std::optional<EmitterTickRequest>      m_emitter_tick_request;
-        /// 保存当前对象使用的变换。
+        /// 保存变换。
         std::optional<EmitterTransformRequest> m_emitter_transform_request;
 
         /// 添加对象。
@@ -156,11 +156,11 @@ namespace Piccolo
     class RenderSwapContext
     {
     public:
-        /// 返回logic_swap_data 数据。
+        /// 返回逻辑系统当前写入的数据缓冲。
         RenderSwapData& getLogicSwapData();
-        /// 返回渲染。
+        /// 返回渲染系统当前读取的数据缓冲。
         RenderSwapData& getRenderSwapData();
-        /// 执行 swapLogicRenderData 对应的处理流程。
+        /// 当渲染缓冲已消费完毕时交换逻辑与渲染索引。
         void            swapLogicRenderData();
         /// 重置关卡。
         void            resetLevelRsourceSwapData();
@@ -170,23 +170,24 @@ namespace Piccolo
         void            resetGameObjectToDelete();
         /// 重置相机。
         void            resetCameraSwapData();
-        /// 重置partilce_batch_swap_data 数据。
+        /// 清空本帧已消费的粒子发射请求。
         void            resetPartilceBatchSwapData();
-        /// 重置emitter_tick_swap_data 数据。
+        /// 清空本帧已消费的粒子更新请求。
         void            resetEmitterTickSwapData();
         /// 重置变换。
         void            resetEmitterTransformSwapData();
 
     private:
-        /// 保存当前对象使用的索引。
+        /// 指向逻辑侧写入缓冲的索引。
         uint8_t        m_logic_swap_data_index {LogicSwapDataType};
-        /// 保存当前对象使用的渲染索引。
+        /// 指向渲染侧读取缓冲的索引。
         uint8_t        m_render_swap_data_index {RenderSwapDataType};
+        /// 保存逻辑写入与渲染读取两份数据，索引在帧边界交换。
         RenderSwapData m_swap_data[SwapDataTypeCount];
 
-        /// 检查ready_to_swap 数据。
+        /// 检查渲染缓冲是否已消费完毕，可以安全交换。
         bool isReadyToSwap() const;
-        /// 执行 swap 对应的处理流程。
+        /// 交换两个缓冲索引。
         void swap();
     };
 } // namespace Piccolo

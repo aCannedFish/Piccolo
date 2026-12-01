@@ -28,7 +28,7 @@ namespace Piccolo
         /// 清理当前对象。
         void clear();
 
-        /// 执行 reloadCurrentLevel 对应的处理流程。
+        /// 卸载并重新加载当前活动关卡。
         void reloadCurrentLevel();
         /// 保存关卡。
         void saveCurrentLevel();
@@ -47,22 +47,22 @@ namespace Piccolo
         /// 加载关卡。
         bool loadLevel(const std::string& level_url);
 
-        /// 记录世界是否成立或启用。
+        /// 标记世界是否启用。
         bool                      m_is_world_loaded {false};
-        /// 保存当前对象使用的世界。
+        /// 保存世界。
         std::string               m_current_world_url;
-        /// 引用当前流程使用的世界资源。
+        /// 持有世界资源的引用或句柄。
         std::shared_ptr<WorldRes> m_current_world_resource;
 
         // all loaded levels, key: level url, vaule: level instance
-        /// 引用当前流程使用的m_loaded_levels 数据。
+        /// 持有层级数的引用或句柄。
         std::unordered_map<std::string, std::shared_ptr<Level>> m_loaded_levels;
         // active level, currently we just support one active level
-        /// 引用当前流程使用的关卡。
+        /// 持有关卡的引用或句柄。
         std::weak_ptr<Level> m_current_active_level;
 
         //debug level
-        /// 引用当前流程使用的关卡。
+        /// 持有关卡的引用或句柄。
         std::shared_ptr<LevelDebugger> m_level_debugger;
     };
 } // namespace Piccolo

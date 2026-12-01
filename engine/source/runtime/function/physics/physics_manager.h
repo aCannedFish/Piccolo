@@ -38,21 +38,21 @@ namespace Piccolo
         void                        deletePhysicsScene(std::weak_ptr<PhysicsScene> physics_scene);
 
 #ifdef ENABLE_PHYSICS_DEBUG_RENDERER
-        /// 执行 renderPhysicsWorld 对应的处理流程。
+        /// 把当前物理场景提交给 Jolt 调试渲染器。
         void renderPhysicsWorld(float delta_time);
 #endif
 
     protected:
-        /// 引用当前流程使用的m_scenes 数据。
+        /// 持有物理场景的引用或句柄。
         std::vector<std::shared_ptr<PhysicsScene>> m_scenes;
 
 #ifdef ENABLE_PHYSICS_DEBUG_RENDERER
-        /// 引用当前流程使用的m_renderer 数据。
+        /// 持有调试渲染器的引用或句柄。
         Renderer* m_renderer {nullptr};
-        /// 引用当前流程使用的m_font 数据。
+        /// 持有字体的引用或句柄。
         Font*     m_font {nullptr};
 
-        /// 引用当前流程使用的m_debug_renderer 数据。
+        /// 持有调试状态的引用或句柄。
         JPH::DebugRenderer* m_debug_renderer {nullptr};
 #endif
     };

@@ -116,7 +116,7 @@ namespace Piccolo
     /// 返回位置。
     const Vector3& Node::getPosition(void) const { return m_position; }
     //-----------------------------------------------------------------------
-    /// 执行 translate 对应的处理流程。
+    /// 按指定坐标空间平移当前节点。
     void Node::translate(const Vector3& d, TransformSpace relativeTo)
     {
         switch (relativeTo)
@@ -199,7 +199,7 @@ namespace Piccolo
     /// 返回scale 数据。
     const Vector3& Node::getScale(void) const { return m_scale; }
     //-----------------------------------------------------------------------
-    /// 执行 scale 对应的处理流程。
+    /// 把当前节点或矩阵按输入比例缩放。
     void Node::scale(const Vector3& inScale)
     {
         m_scale = m_scale * inScale;

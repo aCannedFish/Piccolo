@@ -10,15 +10,15 @@ namespace Piccolo
         REFLECTION_BODY(MaterialRes);
 
     public:
-        /// 保存当前对象使用的纹理文件。
+        /// 保存纹理文件。
         std::string m_base_colour_texture_file;
-        /// 保存当前对象使用的纹理文件。
+        /// 保存纹理文件。
         std::string m_metallic_roughness_texture_file;
-        /// 保存当前对象使用的法线纹理文件。
+        /// 保存法线纹理文件。
         std::string m_normal_texture_file;
-        /// 保存当前对象使用的纹理文件。
+        /// 保存纹理文件。
         std::string m_occlusion_texture_file;
-        /// 保存当前对象使用的纹理文件。
+        /// 保存纹理文件。
         std::string m_emissive_texture_file;
     };
 } // namespace Piccolo

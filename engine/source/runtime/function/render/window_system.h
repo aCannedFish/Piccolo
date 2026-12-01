@@ -12,13 +12,13 @@ namespace Piccolo
     /// 保存窗口所需的配置与运行数据。
     struct WindowCreateInfo
     {
-        /// 保存当前对象使用的width 数据。
+        /// 保存宽度。
         int         width {1280};
-        /// 保存当前对象使用的height 数据。
+        /// 保存高度。
         int         height {720};
-        /// 引用当前流程使用的title 数据。
+        /// 持有窗口标题的引用或句柄。
         const char* title {"Piccolo"};
-        /// 记录is_fullscreen 数据是否成立或启用。
+        /// 标记状态全屏标记是否启用。
         bool        is_fullscreen {false};
     };
 
@@ -32,9 +32,9 @@ namespace Piccolo
         ~WindowSystem();
         /// 初始化当前对象。
         void               initialize(WindowCreateInfo create_info);
-        /// 执行 pollEvents 对应的处理流程。
+        /// 轮询events 数据。
         void               pollEvents() const;
-        /// 执行 shouldClose 对应的处理流程。
+        /// 检查是否需要close 数据。
         bool               shouldClose() const;
         /// 设置title 数据。
         void               setTitle(const char* title);
@@ -94,7 +94,7 @@ namespace Piccolo
 
     protected:
         // window event callbacks
-        /// 执行 keyCallback 对应的处理流程。
+        /// 把 GLFW 键盘事件分发给已注册回调。
         static void keyCallback(GLFWwindow* window, int key, int scancode, int action, int mods)
         {
             WindowSystem* app = (WindowSystem*)glfwGetWindowUserPointer(window);
@@ -103,7 +103,7 @@ namespace Piccolo
                 app->onKey(key, scancode, action, mods);
             }
         }
-        /// 执行 charCallback 对应的处理流程。
+        /// 把字符输入分发给已注册回调。
         static void charCallback(GLFWwindow* window, unsigned int codepoint)
         {
             WindowSystem* app = (WindowSystem*)glfwGetWindowUserPointer(window);
@@ -112,7 +112,7 @@ namespace Piccolo
                 app->onChar(codepoint);
             }
         }
-        /// 执行 charModsCallback 对应的处理流程。
+        /// 把带修饰键的字符输入分发给已注册回调。
         static void charModsCallback(GLFWwindow* window, unsigned int codepoint, int mods)
         {
             WindowSystem* app = (WindowSystem*)glfwGetWindowUserPointer(window);
@@ -121,7 +121,7 @@ namespace Piccolo
                 app->onCharMods(codepoint, mods);
             }
         }
-        /// 执行 mouseButtonCallback 对应的处理流程。
+        /// 把 GLFW 鼠标按键事件分发给已注册回调。
         static void mouseButtonCallback(GLFWwindow* window, int button, int action, int mods)
         {
             WindowSystem* app = (WindowSystem*)glfwGetWindowUserPointer(window);
@@ -130,7 +130,7 @@ namespace Piccolo
                 app->onMouseButton(button, action, mods);
             }
         }
-        /// 执行 cursorPosCallback 对应的处理流程。
+        /// 把 GLFW 指针位置事件分发给已注册回调。
         static void cursorPosCallback(GLFWwindow* window, double xpos, double ypos)
         {
             WindowSystem* app = (WindowSystem*)glfwGetWindowUserPointer(window);
@@ -139,7 +139,7 @@ namespace Piccolo
                 app->onCursorPos(xpos, ypos);
             }
         }
-        /// 执行 cursorEnterCallback 对应的处理流程。
+        /// 把 GLFW 指针进出窗口事件分发给已注册回调。
         static void cursorEnterCallback(GLFWwindow* window, int entered)
         {
             WindowSystem* app = (WindowSystem*)glfwGetWindowUserPointer(window);
@@ -148,7 +148,7 @@ namespace Piccolo
                 app->onCursorEnter(entered);
             }
         }
-        /// 执行 scrollCallback 对应的处理流程。
+        /// 把 GLFW 滚轮事件分发给已注册回调。
         static void scrollCallback(GLFWwindow* window, double xoffset, double yoffset)
         {
             WindowSystem* app = (WindowSystem*)glfwGetWindowUserPointer(window);
@@ -157,7 +157,7 @@ namespace Piccolo
                 app->onScroll(xoffset, yoffset);
             }
         }
-        /// 执行 dropCallback 对应的处理流程。
+        /// 把 GLFW 文件拖放事件分发给已注册回调。
         static void dropCallback(GLFWwindow* window, int count, const char** paths)
         {
             WindowSystem* app = (WindowSystem*)glfwGetWindowUserPointer(window);
@@ -166,7 +166,7 @@ namespace Piccolo
                 app->onDrop(count, paths);
             }
         }
-        /// 执行 windowSizeCallback 对应的处理流程。
+        /// 接收窗口尺寸变化并更新 WindowSystem 缓存。
         static void windowSizeCallback(GLFWwindow* window, int width, int height)
         {
             WindowSystem* app = (WindowSystem*)glfwGetWindowUserPointer(window);
@@ -176,7 +176,7 @@ namespace Piccolo
                 app->m_height = height;
             }
         }
-        /// 执行 windowCloseCallback 对应的处理流程。
+        /// 把窗口关闭事件转换为退出请求。
         static void windowCloseCallback(GLFWwindow* window) { glfwSetWindowShouldClose(window, true); }
 
         /// 处理reset 数据。
@@ -241,37 +241,37 @@ namespace Piccolo
         }
 
     private:
-        /// 引用当前流程使用的窗口。
+        /// 持有窗口的引用或句柄。
         GLFWwindow* m_window {nullptr};
-        /// 保存当前对象使用的m_width 数据。
+        /// 保存宽度。
         int         m_width {0};
-        /// 保存当前对象使用的m_height 数据。
+        /// 保存高度。
         int         m_height {0};
 
-        /// 记录m_is_focus_mode 数据是否成立或启用。
+        /// 标记模式是否启用。
         bool m_is_focus_mode {false};
 
-        /// 保存当前流程维护的m_onResetFunc 数据集合。
+        /// 保存函数表集合。
         std::vector<onResetFunc>       m_onResetFunc;
-        /// 保存当前流程维护的m_onKeyFunc 数据集合。
+        /// 保存函数表集合。
         std::vector<onKeyFunc>         m_onKeyFunc;
-        /// 保存当前流程维护的m_onCharFunc 数据集合。
+        /// 保存函数表集合。
         std::vector<onCharFunc>        m_onCharFunc;
-        /// 保存当前流程维护的m_onCharModsFunc 数据集合。
+        /// 保存函数表集合。
         std::vector<onCharModsFunc>    m_onCharModsFunc;
-        /// 保存当前流程维护的m_onMouseButtonFunc 数据集合。
+        /// 保存函数表集合。
         std::vector<onMouseButtonFunc> m_onMouseButtonFunc;
-        /// 保存当前流程维护的m_onCursorPosFunc 数据集合。
+        /// 保存Cursor位置函数表集合。
         std::vector<onCursorPosFunc>   m_onCursorPosFunc;
-        /// 保存当前流程维护的m_onCursorEnterFunc 数据集合。
+        /// 保存Cursor函数表集合。
         std::vector<onCursorEnterFunc> m_onCursorEnterFunc;
-        /// 保存当前流程维护的m_onScrollFunc 数据集合。
+        /// 保存函数表集合。
         std::vector<onScrollFunc>      m_onScrollFunc;
-        /// 保存当前流程维护的m_onDropFunc 数据集合。
+        /// 保存函数表集合。
         std::vector<onDropFunc>        m_onDropFunc;
-        /// 保存当前流程维护的窗口集合。
+        /// 保存窗口集合。
         std::vector<onWindowSizeFunc>  m_onWindowSizeFunc;
-        /// 保存当前流程维护的窗口集合。
+        /// 保存窗口集合。
         std::vector<onWindowCloseFunc> m_onWindowCloseFunc;
 
 

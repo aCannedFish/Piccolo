@@ -11,7 +11,7 @@
 
 namespace Piccolo
 {
-    /// 执行 postLoadResource 对应的处理流程。
+    /// 资源反序列化后连接父对象，并创建组件运行时依赖。
     void ParticleComponent::postLoadResource(std::weak_ptr<GObject> parent_object)
     {
         m_parent_object = parent_object;
@@ -26,7 +26,7 @@ namespace Piccolo
         particle_manager->createParticleEmitter(m_particle_res, m_transform_desc);
     }
 
-    /// 执行 computeGlobalTransform 对应的处理流程。
+    /// 计算全局变换。
     void ParticleComponent::computeGlobalTransform()
     {
         TransformComponent* transform_component =

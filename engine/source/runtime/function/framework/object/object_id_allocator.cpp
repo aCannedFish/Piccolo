@@ -6,7 +6,7 @@ namespace Piccolo
 {
     std::atomic<GObjectID> ObjectIDAllocator::m_next_id {0};
 
-    /// 执行 alloc 对应的处理流程。
+    /// 分配当前对象。
     GObjectID ObjectIDAllocator::alloc()
     {
         std::atomic<GObjectID> new_object_ret = m_next_id.load();

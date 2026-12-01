@@ -76,7 +76,7 @@ MetaParser::~MetaParser(void)
         clang_disposeIndex(m_index);
 }
 
-/// 执行 finish 对应的处理流程。
+/// 完成当前对象。
 void MetaParser::finish(void)
 {
     for (auto generator_iter : m_generators)

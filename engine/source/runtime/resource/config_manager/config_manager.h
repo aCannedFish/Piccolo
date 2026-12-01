@@ -40,29 +40,29 @@ namespace Piccolo
         const std::string& getGlobalParticleResUrl() const;
 
     private:
-        /// 保存当前对象使用的m_root_folder 数据。
+        /// 保存根目录目录。
         std::filesystem::path m_root_folder;
-        /// 保存当前对象使用的资产。
+        /// 保存资产。
         std::filesystem::path m_asset_folder;
-        /// 保存当前对象使用的m_schema_folder 数据。
+        /// 保存Schema目录。
         std::filesystem::path m_schema_folder;
-        /// 保存当前对象使用的编辑器。
+        /// 保存编辑器。
         std::filesystem::path m_editor_big_icon_path;
-        /// 保存当前对象使用的编辑器。
+        /// 保存编辑器。
         std::filesystem::path m_editor_small_icon_path;
-        /// 保存当前对象使用的编辑器。
+        /// 保存编辑器。
         std::filesystem::path m_editor_font_path;
 
 #ifdef ENABLE_PHYSICS_DEBUG_RENDERER
-        /// 保存当前对象使用的物理资产。
+        /// 保存物理资产。
         std::filesystem::path m_jolt_physics_asset_folder;
 #endif
 
-        /// 保存当前对象使用的世界。
+        /// 保存世界。
         std::string m_default_world_url;
-        /// 保存当前对象使用的全局。
+        /// 保存全局。
         std::string m_global_rendering_res_url;
-        /// 保存当前对象使用的全局粒子。
+        /// 保存全局粒子。
         std::string m_global_particle_res_url;
     };
 } // namespace Piccolo

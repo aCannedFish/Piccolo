@@ -7,29 +7,29 @@ namespace Piccolo
         /// 封装 Animation 类型相关的数据和操作。
         struct Animation
         {
-            /// 记录false 数据是否成立或启用。
+            /// 标记骨架是否启用。
             bool show_skeleton = false;
-            /// 记录false 数据是否成立或启用。
+            /// 标记名称是否启用。
             bool show_bone_name = false;
         };
         /// 封装 Camera 类型相关的数据和操作。
         struct Camera
         {
-            /// 记录false 数据是否成立或启用。
+            /// 标记显示开关运行时是否启用。
             bool show_runtime_info = false;
         };
         /// 封装 GameObject 类型相关的数据和操作。
         struct GameObject
         {
-            /// 记录false 数据是否成立或启用。
+            /// 标记包围盒包围盒是否启用。
             bool show_bounding_box = false;
         };
 
-        /// 保存当前对象使用的动画。
+        /// 保存动画。
         Animation animation;
-        /// 保存当前对象使用的相机。
+        /// 保存相机。
         Camera camera;
-        /// 保存当前对象使用的对象。
+        /// 保存对象。
         GameObject gameObject;
     };
 }

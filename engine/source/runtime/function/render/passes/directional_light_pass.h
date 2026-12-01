@@ -13,7 +13,7 @@ namespace Piccolo
     public:
         /// 初始化当前对象。
         void initialize(const RenderPassInitInfo* init_info) override final;
-        /// 执行 postInitialize 对应的处理流程。
+        /// 依赖 Pass 初始化完成后，补充需要延后绑定的资源。
         void postInitialize() override final;
         /// 准备渲染 Pass。
         void preparePassData(std::shared_ptr<RenderResourceBase> render_resource) override final;
@@ -26,7 +26,7 @@ namespace Piccolo
     private:
         /// 配置attachments 数据。
         void setupAttachments();
-        /// 配置渲染渲染 Pass。
+        /// 配置RenderPass。
         void setupRenderPass();
         /// 配置帧缓冲。
         void setupFramebuffer();
@@ -40,10 +40,10 @@ namespace Piccolo
         void drawModel();
 
     private:
-        /// 引用当前流程使用的网格布局。
+        /// 持有网格布局的引用或句柄。
         RHIDescriptorSetLayout* m_per_mesh_layout;
         MeshDirectionalLightShadowPerframeStorageBufferObject
-            /// 保存当前对象使用的网格光源阴影缓冲区对象。
+            /// 保存网格光源阴影缓冲区对象。
             m_mesh_directional_light_shadow_perframe_storage_buffer_object;
     };
 } // namespace Piccolo

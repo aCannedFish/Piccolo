@@ -25,7 +25,7 @@ namespace Piccolo
     class WindowSystem;
     /// 管理粒子的生命周期、缓存与访问入口。
     class ParticleManager;
-    /// 管理的生命周期、缓存与访问入口。
+    /// 按系统依赖顺序创建、持有并关闭全部运行时全局系统。
     class DebugDrawManager;
     /// 保存渲染配置所需的配置与运行数据。
     class RenderDebugConfig;
@@ -46,29 +46,29 @@ namespace Piccolo
         void shutdownSystems();
 
     public:
-        /// 引用当前流程使用的系统。
+        /// 持有系统的引用或句柄。
         std::shared_ptr<LogSystem>         m_logger_system;
-        /// 引用当前流程使用的输入系统。
+        /// 持有输入系统的引用或句柄。
         std::shared_ptr<InputSystem>       m_input_system;
-        /// 引用当前流程使用的文件系统。
+        /// 持有文件系统的引用或句柄。
         std::shared_ptr<FileSystem>        m_file_system;
-        /// 引用当前流程使用的资产管理器。
+        /// 持有资产管理器的引用或句柄。
         std::shared_ptr<AssetManager>      m_asset_manager;
-        /// 引用当前流程使用的配置管理器。
+        /// 持有配置管理器的引用或句柄。
         std::shared_ptr<ConfigManager>     m_config_manager;
-        /// 引用当前流程使用的世界管理器。
+        /// 持有世界管理器的引用或句柄。
         std::shared_ptr<WorldManager>      m_world_manager;
-        /// 引用当前流程使用的物理管理器。
+        /// 持有物理管理器的引用或句柄。
         std::shared_ptr<PhysicsManager>    m_physics_manager;
-        /// 引用当前流程使用的窗口系统。
+        /// 持有窗口系统的引用或句柄。
         std::shared_ptr<WindowSystem>      m_window_system;
-        /// 引用当前流程使用的渲染系统。
+        /// 持有渲染系统的引用或句柄。
         std::shared_ptr<RenderSystem>      m_render_system;
-        /// 引用当前流程使用的粒子管理器。
+        /// 持有粒子管理器的引用或句柄。
         std::shared_ptr<ParticleManager>   m_particle_manager;
-        /// 引用当前流程使用的管理器。
+        /// 持有管理器的引用或句柄。
         std::shared_ptr<DebugDrawManager>  m_debugdraw_manager;
-        /// 引用当前流程使用的渲染配置。
+        /// 持有渲染配置的引用或句柄。
         std::shared_ptr<RenderDebugConfig> m_render_debug_config;
     };
 

@@ -49,37 +49,37 @@ namespace Piccolo
     public:
         /// 构造 Matrix4x4_ 实例所需的状态。
         Matrix4x4_() {}
-        /// 保存当前对象使用的v0 数据。
+        /// 保存v0 数据。
         float v0 {1.f};
-        /// 保存当前对象使用的v1 数据。
+        /// 保存v1 数据。
         float v1 {0};
-        /// 保存当前对象使用的v2 数据。
+        /// 保存v2 数据。
         float v2 {0};
-        /// 保存当前对象使用的v3 数据。
+        /// 保存v3 数据。
         float v3 {0};
-        /// 保存当前对象使用的v4 数据。
+        /// 保存v4 数据。
         float v4 {0};
-        /// 保存当前对象使用的v5 数据。
+        /// 保存v5 数据。
         float v5 {1.f};
-        /// 保存当前对象使用的v6 数据。
+        /// 保存v6 数据。
         float v6 {0};
-        /// 保存当前对象使用的v7 数据。
+        /// 保存v7 数据。
         float v7 {0};
-        /// 保存当前对象使用的v8 数据。
+        /// 保存v8 数据。
         float v8 {0};
-        /// 保存当前对象使用的v9 数据。
+        /// 保存v9 数据。
         float v9 {0};
-        /// 保存当前对象使用的v10 数据。
+        /// 保存v10 数据。
         float v10 {1.f};
-        /// 保存当前对象使用的v11 数据。
+        /// 保存v11 数据。
         float v11 {0};
-        /// 保存当前对象使用的v12 数据。
+        /// 保存v12 数据。
         float v12 {0};
-        /// 保存当前对象使用的v13 数据。
+        /// 保存v13 数据。
         float v13 {0};
-        /// 保存当前对象使用的v14 数据。
+        /// 保存v14 数据。
         float v14 {0};
-        /// 保存当前对象使用的v15 数据。
+        /// 保存v15 数据。
         float v15 {1.f};
     };
     /// 表示四阶矩阵，用于组合三维平移、旋转、缩放和投影。
@@ -791,7 +791,7 @@ namespace Piccolo
         /** Extracts the rotation / scaling part of the Matrix as a 3x3 matrix.
         @param m3x3 Destination Matrix3
         */
-        /// 执行 extract3x3Matrix 对应的处理流程。
+        /// 提取四阶矩阵左上角的三阶线性变换部分。
         void extract3x3Matrix(Matrix3x3& m3x3) const
         {
             m3x3.m_mat[0][0] = m_mat[0][0];

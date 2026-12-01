@@ -13,7 +13,7 @@ namespace Piccolo
     /// 返回对象。
     GameObjectDesc& GameObjectResourceDesc::getNextProcessObject() { return m_game_object_descs.front(); }
 
-    /// 执行 pop 对应的处理流程。
+    /// 弹出当前对象。
     void GameObjectResourceDesc::pop() { m_game_object_descs.pop_front(); }
 
     /// 添加当前对象。
@@ -46,7 +46,7 @@ namespace Piccolo
     /// 返回渲染。
     RenderSwapData& RenderSwapContext::getRenderSwapData() { return m_swap_data[m_render_swap_data_index]; }
 
-    /// 执行 swapLogicRenderData 对应的处理流程。
+    /// 交换渲染。
     void RenderSwapContext::swapLogicRenderData()
     {
         if (isReadyToSwap())
@@ -106,7 +106,7 @@ namespace Piccolo
         m_swap_data[m_render_swap_data_index].m_emitter_transform_request.reset();
     }
 
-    /// 执行 swap 对应的处理流程。
+    /// 交换当前对象。
     void RenderSwapContext::swap()
     {
         resetLevelRsourceSwapData();

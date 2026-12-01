@@ -34,7 +34,7 @@ namespace Piccolo
         }
     }
 
-    /// 执行 intersectPlaneRay 对应的处理流程。
+    /// 计算射线与平面的参数化交点距离。
     float intersectPlaneRay(Vector3 normal, float d, Vector3 origin, Vector3 dir)
     {
         float deno = normal.dotProduct(dir);

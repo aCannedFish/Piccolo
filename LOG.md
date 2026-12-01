@@ -590,3 +590,11 @@ MetaParser 注释说明 libclang 索引、翻译单元、Cursor 封装、类与�
 `mesh_lighting.inl` 的实现注释说明点光源衰减、双抛物面阴影层选择、方向光阴影和 IBL 汇总顺序。新增 `scripts/add_shader_comments.py`，按文件和函数名称检查 shader 入口说明。检查结果为 55 个可识别 shader 函数全部具有中文注释。
 
 最终覆盖检查扫描 `engine/source` 与根目录测试共 264 个第一方 C++ 文件，未发现脚本可识别的未注释类型、直接成员或函数。Debug、Release 均完成 PiccoloParser、PiccoloEditor 和四个 CTest 目标的构建，两个配置的测试全部通过。第三方库和 `_generated` 自动生成文件不在本轮修改范围内。
+
+## 27 注释质量审查
+
+全工程覆盖后再次检查自动生成内容，发现三类问题：多行函数声明会让后续接口被跳过；带 `= true` 或 `= nullptr` 初始化器的成员可能把初始值识别成成员名；`GameEngine` 中的 engine 会与随机数引擎混淆。脚本已改为在分号处结束多行声明，移除成员初始化器后再提取名称，并扩充渲染、资源、物理和工具链词汇。
+
+本步骤重新生成并人工复核字段说明。统一将成员注释写成“保存……”“持有……引用或句柄”或“标记……是否启用”，去除只重复 C++ 标识符的模板句。编辑器输入、EditorUI、反射系统、动画步态、角色控制器、RenderSystem、RenderPipeline、RHI、MainCameraPass、VignettePass 和 MetaParser 等复杂模块保留人工编写的职责、依赖和实现顺序说明。
+
+最终检查扫描 `engine/source` 与 `tests` 共 264 个第一方 C++ 文件，可识别的类型、直接成员和函数均有中文注释。55 个可识别 shader 函数也全部具有中文说明。Debug、Release 均重新构建 PiccoloParser、PiccoloEditor 和四个 CTest 目标，测试全部通过。

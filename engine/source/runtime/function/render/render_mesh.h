@@ -15,31 +15,32 @@ namespace Piccolo
         /// 封装 VulkanMeshVertexPostition 类型相关的数据和操作。
         struct VulkanMeshVertexPostition
         {
-            /// 保存当前对象使用的位置。
+            /// 保存位置。
             Vector3 position;
         };
 
         /// 封装 VulkanMeshVertexVaryingEnableBlending 类型相关的数据和操作。
         struct VulkanMeshVertexVaryingEnableBlending
         {
-            /// 保存当前对象使用的法线。
+            /// 保存法线。
             Vector3 normal;
-            /// 保存当前对象使用的tangent 数据。
+            /// 保存切线。
             Vector3 tangent;
         };
 
         /// 封装 VulkanMeshVertexVarying 类型相关的数据和操作。
         struct VulkanMeshVertexVarying
         {
-            /// 保存当前对象使用的texcoord 数据。
+            /// 保存纹理坐标。
             Vector2 texcoord;
         };
 
         /// 封装 VulkanMeshVertexJointBinding 类型相关的数据和操作。
         struct VulkanMeshVertexJointBinding
         {
+            /// 保存当前对象使用的索引。
             int indices[4];
-            /// 保存当前对象使用的weights 数据。
+            /// 保存权重。
             Vector4  weights;
         };
 

@@ -12,9 +12,9 @@ namespace Piccolo
     /// 保存窗口所需的配置与运行数据。
     struct WindowUIInitInfo
     {
-        /// 引用当前流程使用的窗口系统。
+        /// 持有窗口系统的引用或句柄。
         std::shared_ptr<WindowSystem> window_system;
-        /// 引用当前流程使用的渲染系统。
+        /// 持有渲染系统的引用或句柄。
         std::shared_ptr<RenderSystem> render_system;
     };
 
@@ -24,7 +24,7 @@ namespace Piccolo
     public:
         /// 初始化当前对象。
         virtual void initialize(WindowUIInitInfo init_info) = 0;
-        /// 执行 preRender 对应的处理流程。
+        /// 执行前置处理渲染。
         virtual void preRender() = 0;
     };
 } // namespace Piccolo

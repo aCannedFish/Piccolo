@@ -27,40 +27,40 @@ namespace Piccolo
 #else
     protected:
 #endif
-        /// 引用当前流程使用的m_parent 数据。
+        /// 持有父节点的引用或句柄。
         Node* m_parent {nullptr};
 
-        /// 保存当前对象使用的m_name 数据。
+        /// 保存名称。
         std::string m_name;
 
         /// Stores the orientation/position/scale of the pNode relative to it's parent.
-        /// 保存当前对象使用的m_orientation 数据。
+        /// 保存朝向。
         Quaternion m_orientation {Quaternion::IDENTITY};
-        /// 保存当前对象使用的位置。
+        /// 保存位置。
         Vector3    m_position {Vector3::ZERO};
-        /// 保存当前对象使用的m_scale 数据。
+        /// 保存缩放。
         Vector3    m_scale {Vector3::UNIT_SCALE};
 
         // Cached combined orientation/position/scale.
-        /// 保存当前对象使用的m_derived_orientation 数据。
+        /// 保存朝向。
         Quaternion m_derived_orientation {Quaternion::IDENTITY};
-        /// 保存当前对象使用的位置。
+        /// 保存位置。
         Vector3    m_derived_position {Vector3::ZERO};
-        /// 保存当前对象使用的m_derived_scale 数据。
+        /// 保存派生变换缩放。
         Vector3    m_derived_scale {Vector3::UNIT_SCALE};
 
         /// The position/orientation/scale to use as a base for keyframe animation
-        /// 保存当前对象使用的位置。
+        /// 保存位置。
         Vector3    m_initial_position {Vector3::ZERO};
-        /// 保存当前对象使用的m_initial_orientation 数据。
+        /// 保存初始状态朝向。
         Quaternion m_initial_orientation {Quaternion::IDENTITY};
-        /// 保存当前对象使用的m_initial_scale 数据。
+        /// 保存初始状态。
         Vector3    m_initial_scale {Vector3::UNIT_SCALE};
 
-        /// 保存当前对象使用的m_inverse_Tpose 数据。
+        /// 保存逆变换T Pose。
         Matrix4x4 m_inverse_Tpose;
 
-        /// 记录m_is_dirty 数据是否成立或启用。
+        /// 标记状态脏标记是否启用。
         bool m_is_dirty {true};
 
     protected:
@@ -98,14 +98,14 @@ namespace Piccolo
         /// 返回scale 数据。
         virtual const Vector3& getScale(void) const;
 
-        /// 执行 scale 对应的处理流程。
+        /// 把当前节点或矩阵按输入比例缩放。
         virtual void scale(const Vector3& scale);
 
         // Triggers the pNode to update it's combined transforms.
         /// 更新变换。
         virtual void updateDerivedTransform(void);
 
-        /// 执行 translate 对应的处理流程。
+        /// 按指定坐标空间平移当前节点。
         virtual void translate(const Vector3& d, TransformSpace relativeTo = TransformSpace::AREN);
 
         // Rotate the pNode around an aritrary axis using a Quarternion.
@@ -149,7 +149,7 @@ namespace Piccolo
         friend class LoDSkeleton;
 
     protected:
-        /// 引用当前流程使用的m_definition 数据。
+        /// 持有资源定义的引用或句柄。
         std::shared_ptr<RawBone> m_definition {};
         // physics simulation and actor status
 

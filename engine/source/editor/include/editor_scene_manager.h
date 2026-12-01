@@ -84,27 +84,27 @@ namespace Piccolo
         /// 设置编辑器。
         void setEditorAxisMode(EditorAxisMode new_axis_mode) { m_axis_mode = new_axis_mode; }
     private:
-        /// 保存当前对象使用的m_translation_axis 数据。
+        /// 保存坐标轴。
         EditorTranslationAxis m_translation_axis;
-        /// 保存当前对象使用的旋转。
+        /// 保存旋转。
         EditorRotationAxis    m_rotation_axis;
-        /// 保存当前对象使用的m_scale_aixs 数据。
+        /// 保存缩放。
         EditorScaleAxis       m_scale_aixs;
 
-        /// 保存当前对象使用的m_selected_gobject_id 数据。
+        /// 保存选中项游戏对象ID。
         GObjectID m_selected_gobject_id{ k_invalid_gobject_id };
-        /// 保存当前对象使用的对象。
+        /// 保存对象。
         Matrix4x4 m_selected_object_matrix{ Matrix4x4::IDENTITY };
 
-        /// 保存当前对象使用的m_axis_mode 数据。
+        /// 保存坐标轴模式。
         EditorAxisMode m_axis_mode{ EditorAxisMode::TranslateMode };
-        /// 引用当前流程使用的相机。
+        /// 持有相机的引用或句柄。
         std::shared_ptr<RenderCamera> m_camera;
 
-        /// 保存当前对象使用的m_selected_axis 数据。
+        /// 保存选中项坐标轴。
         size_t m_selected_axis{ 3 };
 
-        /// 记录true 数据是否成立或启用。
+        /// 标记坐标轴是否启用。
         bool   m_is_show_axis = true;
     };
 }

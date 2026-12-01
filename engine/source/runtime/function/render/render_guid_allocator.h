@@ -14,7 +14,7 @@ namespace Piccolo
         /// 检查valid_guid 数据。
         static bool isValidGuid(size_t guid) { return guid != s_invalid_guid; }
 
-        /// 执行 allocGuid 对应的处理流程。
+        /// 分配guid 数据。
         size_t allocGuid(const T& t)
         {
             auto find_it = m_elements_guid_map.find(t);
@@ -64,7 +64,7 @@ namespace Piccolo
         /// 检查是否存在element 数据。
         bool hasElement(const T& t) { return m_elements_guid_map.find(t) != m_elements_guid_map.end(); }
 
-        /// 执行 freeGuid 对应的处理流程。
+        /// 释放guid 数据。
         void freeGuid(size_t guid)
         {
             auto find_it = m_guid_elements_map.find(guid);
@@ -76,7 +76,7 @@ namespace Piccolo
             }
         }
 
-        /// 执行 freeElement 对应的处理流程。
+        /// 释放element 数据。
         void freeElement(const T& t)
         {
             auto find_it = m_elements_guid_map.find(t);
@@ -107,9 +107,9 @@ namespace Piccolo
         }
 
     private:
-        /// 保存当前流程维护的映射表集合。
+        /// 保存映射表集合。
         std::unordered_map<T, size_t> m_elements_guid_map;
-        /// 保存当前流程维护的映射表集合。
+        /// 保存映射表集合。
         std::unordered_map<size_t, T> m_guid_elements_map;
     };
 

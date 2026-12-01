@@ -18,7 +18,7 @@ namespace Piccolo
         /// 构造 TransformComponent 实例所需的状态。
         TransformComponent() = default;
 
-        /// 执行 postLoadResource 对应的处理流程。
+        /// 资源反序列化后连接父对象，并创建组件运行时依赖。
         void postLoadResource(std::weak_ptr<GObject> parent_object) override;
 
         /// 返回位置。
@@ -53,13 +53,14 @@ namespace Piccolo
 
     protected:
         META(Enable)
-        /// 保存当前对象使用的变换。
+        /// 保存变换。
         Transform m_transform;
 
+        /// 双缓冲保存逻辑写入和当前帧读取的世界变换。
         Transform m_transform_buffer[2];
-        /// 保存当前对象使用的索引。
+        /// 保存索引。
         size_t    m_current_index {0};
-        /// 保存当前对象使用的索引。
+        /// 保存索引。
         size_t    m_next_index {1};
     };
 } // namespace Piccolo

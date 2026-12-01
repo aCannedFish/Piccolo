@@ -48,10 +48,10 @@ namespace Piccolo
         glfwSetInputMode(m_window, GLFW_RAW_MOUSE_MOTION, GLFW_FALSE);
     }
 
-    /// 执行 pollEvents 对应的处理流程。
+    /// 轮询events 数据。
     void WindowSystem::pollEvents() const { glfwPollEvents(); }
 
-    /// 执行 shouldClose 对应的处理流程。
+    /// 检查是否需要close 数据。
     bool WindowSystem::shouldClose() const { return glfwWindowShouldClose(m_window); }
 
     /// 设置title 数据。

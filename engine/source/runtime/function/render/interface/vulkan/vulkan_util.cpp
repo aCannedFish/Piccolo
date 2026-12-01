@@ -666,7 +666,7 @@ namespace Piccolo
         static_cast<VulkanRHI*>(rhi)->endSingleTimeCommands(rhi_command_buffer);
     }
 
-    /// 执行 transitionImageLayout 对应的处理流程。
+    /// 转换图像布局。
     void VulkanUtil::transitionImageLayout(RHI*               rhi,
                                            VkImage            image,
                                            VkImageLayout      old_layout,
@@ -790,7 +790,7 @@ namespace Piccolo
         static_cast<VulkanRHI*>(rhi)->endSingleTimeCommands(rhi_command_buffer);
     }
 
-    /// 执行 genMipmappedImage 对应的处理流程。
+    /// 上传图像并生成完整 mipmap 链。
     void VulkanUtil::genMipmappedImage(RHI* rhi, VkImage image, uint32_t width, uint32_t height, uint32_t mip_levels)
     {
         if (rhi == nullptr)

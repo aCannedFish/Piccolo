@@ -14,12 +14,12 @@ namespace Piccolo
         REFLECTION_BODY(LevelRes);
 
     public:
-        /// 保存当前对象使用的m_gravity 数据。
+        /// 保存重力。
         Vector3     m_gravity {0.f, 0.f, -9.8f};
-        /// 保存当前对象使用的m_character_name 数据。
+        /// 保存角色名称。
         std::string m_character_name;
 
-        /// 保存当前流程维护的m_objects 数据集合。
+        /// 保存对象列表集合。
         std::vector<ObjectInstanceRes> m_objects;
     };
 } // namespace Piccolo

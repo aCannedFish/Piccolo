@@ -16,9 +16,9 @@ namespace Piccolo
         REFLECTION_BODY(AnimationResultElement);
 
     public:
-        /// 保存当前对象使用的索引。
+        /// 保存索引。
         int        index;
-        /// 保存当前对象使用的变换。
+        /// 保存变换。
         Matrix4x4_ transform;
     };
 
@@ -29,7 +29,7 @@ namespace Piccolo
         REFLECTION_BODY(AnimationResult);
 
     public:
-        /// 保存当前流程维护的节点集合。
+        /// 保存节点集合。
         std::vector<AnimationResultElement> node;
     };
 
@@ -41,11 +41,11 @@ namespace Piccolo
         REFLECTION_BODY(AnimationStateRes);
 
     public:
-        /// 保存当前对象使用的name 数据。
+        /// 保存名称。
         std::string name;
-        /// 保存当前对象使用的状态。
+        /// 保存状态。
         BlendState blend_state;
-        /// 保存当前流程维护的speed_ratios 数据集合。
+        /// 保存速度集合。
         std::vector<float> speed_ratios;
     };
 
@@ -56,19 +56,19 @@ namespace Piccolo
         REFLECTION_BODY(AnimationComponentRes);
 
     public:
-        /// 保存当前对象使用的骨架文件。
+        /// 保存骨架文件。
         std::string skeleton_file_path;
-        /// 保存当前对象使用的状态。
+        /// 保存状态。
         BlendState  blend_state;
-        /// 记录use_locomotion 数据是否成立或启用。
+        /// 标记移动动画是否启用。
         bool use_locomotion {false};
-        /// 保存当前流程维护的locomotion_states 数据集合。
+        /// 保存移动动画集合。
         std::vector<AnimationStateRes> locomotion_states;
         // animation to skeleton map
         float       frame_position; // 0-1
 
         META(Disable)
-        /// 保存当前对象使用的动画结果。
+        /// 保存动画结果。
         AnimationResult animation_result;
     };
 

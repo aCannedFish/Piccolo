@@ -125,7 +125,7 @@ namespace Piccolo
         return true;
     }
 
-    /// 执行 reloadCurrentLevel 对应的处理流程。
+    /// 卸载并重新加载当前活动关卡。
     void WorldManager::reloadCurrentLevel()
     {
         auto active_level = m_current_active_level.lock();

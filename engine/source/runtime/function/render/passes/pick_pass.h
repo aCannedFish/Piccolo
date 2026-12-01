@@ -11,7 +11,7 @@ namespace Piccolo
     /// 保存渲染 Pass所需的配置与运行数据。
     struct PickPassInitInfo : RenderPassInitInfo
     {
-        /// 引用当前流程使用的网格布局。
+        /// 持有网格布局的引用或句柄。
         RHIDescriptorSetLayout* per_mesh_layout;
     };
 
@@ -21,25 +21,25 @@ namespace Piccolo
     public:
         /// 初始化当前对象。
         void initialize(const RenderPassInitInfo* init_info) override final;
-        /// 执行 postInitialize 对应的处理流程。
+        /// 依赖 Pass 初始化完成后，补充需要延后绑定的资源。
         void postInitialize() override final;
         /// 准备渲染 Pass。
         void preparePassData(std::shared_ptr<RenderResourceBase> render_resource) override final;
         /// 绘制当前对象。
         void draw() override final;
 
-        /// 执行 pick 对应的处理流程。
+        /// 读取拾取附件中指定 UV 的实例 ID。
         uint32_t pick(const Vector2& picked_uv);
         /// 重新创建帧缓冲。
         void     recreateFramebuffer();
 
-        /// 保存当前对象使用的网格缓冲区对象。
+        /// 保存网格缓冲区对象。
         MeshInefficientPickPerframeStorageBufferObject _mesh_inefficient_pick_perframe_storage_buffer_object;
 
     private:
         /// 配置attachments 数据。
         void setupAttachments();
-        /// 配置渲染渲染 Pass。
+        /// 配置RenderPass。
         void setupRenderPass();
         /// 配置帧缓冲。
         void setupFramebuffer();
@@ -51,14 +51,14 @@ namespace Piccolo
         void setupDescriptorSet();
 
     private:
-        /// 引用当前流程使用的nullptr 数据。
+        /// 持有对象ID图像的引用或句柄。
         RHIImage*        _object_id_image = nullptr;
-        /// 引用当前流程使用的nullptr 数据。
+        /// 持有对象ID图像内存的引用或句柄。
         RHIDeviceMemory* _object_id_image_memory = nullptr;
-        /// 引用当前流程使用的nullptr 数据。
+        /// 持有对象ID图像图像视图的引用或句柄。
         RHIImageView*      _object_id_image_view = nullptr;
 
-        /// 引用当前流程使用的nullptr 数据。
+        /// 持有网格布局的引用或句柄。
         RHIDescriptorSetLayout* _per_mesh_layout = nullptr;
     };
 } // namespace Piccolo

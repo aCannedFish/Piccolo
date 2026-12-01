@@ -29,7 +29,7 @@ namespace Piccolo
     /// 封装 RigidBodyShape 类型相关的数据和操作。
     class RigidBodyShape;
 
-    /// 保存当前对象使用的xffffffff 数据。
+    /// 保存ID。
     static constexpr uint32_t s_invalid_rigidbody_id = 0xffffffff;
 
     /// 描述一次射线或形状扫描命中的世界位置、法线、距离和刚体 ID。
@@ -61,9 +61,9 @@ namespace Piccolo
             /// 把对象层映射到宽相位层。
             JPH::BroadPhaseLayerInterface* m_jolt_broad_phase_layer_interface {nullptr};
 
-            /// 保存当前对象使用的m_collision_steps 数据。
+            /// 保存碰撞。
             int m_collision_steps {1};
-            /// 保存当前对象使用的m_integration_substeps 数据。
+            /// 保存积分。
             int m_integration_substeps {1};
         };
 

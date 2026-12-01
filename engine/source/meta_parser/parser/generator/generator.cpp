@@ -13,7 +13,7 @@ namespace Generator
             fs::create_directories(path);
         }
     }
-    /// 执行 genClassRenderData 对应的处理流程。
+    /// 把类及其基类、字段和方法组织为模板数据。
     void GeneratorInterface::genClassRenderData(std::shared_ptr<Class> class_temp, Mustache::data& class_def)
     {
         class_def.set("class_name", class_temp->getClassName());
@@ -43,7 +43,7 @@ namespace Generator
         genClassMethodRenderData(class_temp, class_method_defines);
         class_def.set("class_method_defines", class_method_defines);
     }
-    /// 执行 genClassFieldRenderData 对应的处理流程。
+    /// 把可反射字段组织为 Mustache 模板数组。
     void GeneratorInterface::genClassFieldRenderData(std::shared_ptr<Class> class_temp, Mustache::data& feild_defs)
     {
         static const std::string vector_prefix = "std::vector<";
@@ -63,7 +63,7 @@ namespace Generator
         }
     }
 
-    /// 执行 genClassMethodRenderData 对应的处理流程。
+    /// 把可反射方法组织为 Mustache 模板数组。
     void GeneratorInterface::genClassMethodRenderData(std::shared_ptr<Class> class_temp, Mustache::data& method_defs)
     {
        for (auto& method : class_temp->m_methods)

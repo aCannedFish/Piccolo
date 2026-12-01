@@ -14,17 +14,17 @@ namespace Piccolo
         REFLECTION_BODY(VignetteSettings);
 
     public:
-        /// 记录m_enabled 数据是否成立或启用。
+        /// 标记启用状态是否启用。
         bool  m_enabled {false};
-        /// 保存当前对象使用的m_strength 数据。
+        /// 保存强度。
         float m_strength {0.35f};
-        /// 保存当前对象使用的m_inner_radius 数据。
+        /// 保存半径。
         float m_inner_radius {0.5f};
-        /// 保存当前对象使用的m_outer_radius 数据。
+        /// 保存半径。
         float m_outer_radius {1.5f};
 
         // Keep smoothstep's edges ordered and the attenuation in the range [0, 1].
-        /// 执行 sanitize 对应的处理流程。
+        /// 限制配置参数范围，并保证内外半径顺序有效。
         void sanitize()
         {
             m_strength     = std::clamp(m_strength, 0.f, 1.f);

@@ -16,24 +16,24 @@ public:
     /// 释放 Field 实例所需的状态。
     virtual ~Field(void) {}
 
-    /// 执行 shouldCompile 对应的处理流程。
+    /// 检查是否需要compile 数据。
     bool shouldCompile(void) const;
 
 public:
-    /// 记录m_is_const 数据是否成立或启用。
+    /// 标记状态常量标记是否启用。
     bool m_is_const;
 
-    /// 引用当前流程使用的m_parent 数据。
+    /// 持有父节点的引用或句柄。
     Class* m_parent;
 
-    /// 保存当前对象使用的m_name 数据。
+    /// 保存名称。
     std::string m_name;
-    /// 保存当前对象使用的m_display_name 数据。
+    /// 保存显示名称名称。
     std::string m_display_name;
-    /// 保存当前对象使用的类型。
+    /// 保存类型。
     std::string m_type;
 
-    /// 保存当前对象使用的m_default 数据。
+    /// 保存默认值。
     std::string m_default;
 
     /// 检查accessible 数据。

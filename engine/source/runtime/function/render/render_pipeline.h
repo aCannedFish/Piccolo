@@ -11,15 +11,15 @@ namespace Piccolo
         /// 初始化当前对象。
         virtual void initialize(RenderPipelineInitInfo init_info) override final;
 
-        /// 执行 forwardRender 对应的处理流程。
+        /// 使用前向路径记录并提交当前帧渲染命令。
         virtual void forwardRender(std::shared_ptr<RHI>                rhi,
                                    std::shared_ptr<RenderResourceBase> render_resource) override final;
 
-        /// 执行 deferredRender 对应的处理流程。
+        /// 使用延迟路径记录并提交当前帧渲染命令。
         virtual void deferredRender(std::shared_ptr<RHI>                rhi,
                                     std::shared_ptr<RenderResourceBase> render_resource) override final;
 
-        /// 执行 passUpdateAfterRecreateSwapchain 对应的处理流程。
+        /// 交换链重建后更新所有 Pass 的 framebuffer 和附件描述符。
         void passUpdateAfterRecreateSwapchain();
 
         /// 返回网格。

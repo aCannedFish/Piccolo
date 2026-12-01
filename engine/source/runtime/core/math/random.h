@@ -17,7 +17,7 @@ namespace Piccolo
     {
 
     private:
-        /// 保存当前对象使用的随机数引擎。
+        /// 保存随机数引擎。
         RandomEngine m_engine;
 
     public:
@@ -87,9 +87,9 @@ namespace Piccolo
         using ResultType = typename DistributionFunc::result_type;
 
     private:
-        /// 保存当前对象使用的随机数引擎。
+        /// 保存随机数引擎。
         RandomEngine      m_engine;
-        /// 引用当前流程使用的nullptr 数据。
+        /// 持有概率分布的引用或句柄。
         DistributionFunc* m_dist = nullptr;
 
     public:

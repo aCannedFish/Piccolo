@@ -32,10 +32,10 @@ public:
 
     /// 返回children 数据。
     List getChildren(void) const;
-    /// 执行 visitChildren 对应的处理流程。
+    /// 遍历children 数据。
     void visitChildren(Visitor visitor, void* data = nullptr);
 
 private:
-    /// 保存当前对象使用的m_handle 数据。
+    /// 保存原生句柄。
     CXCursor m_handle;
 };

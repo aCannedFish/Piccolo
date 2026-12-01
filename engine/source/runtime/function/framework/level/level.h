@@ -61,19 +61,19 @@ namespace Piccolo
         /// 清理当前对象。
         void clear();
 
-        /// 记录m_is_loaded 数据是否成立或启用。
+        /// 标记状态加载状态是否启用。
         bool        m_is_loaded {false};
-        /// 保存当前对象使用的关卡。
+        /// 保存关卡。
         std::string m_level_res_url;
 
         // all game objects in this level, key: object id, value: object instance
-        /// 保存当前对象使用的m_gobjects 数据。
+        /// 保存游戏对象表。
         LevelObjectsMap m_gobjects;
 
-        /// 引用当前流程使用的m_current_active_character 数据。
+        /// 持有角色的引用或句柄。
         std::shared_ptr<Character> m_current_active_character;
 
-        /// 引用当前流程使用的物理场景。
+        /// 持有物理场景的引用或句柄。
         std::weak_ptr<PhysicsScene> m_physics_scene;
     };
 } // namespace Piccolo

@@ -99,7 +99,7 @@ namespace Piccolo
         }
     }
 
-    /// 执行 inialize 对应的处理流程。
+    /// 初始化当前对象所需的运行时状态。
     void DebugDrawFont::inialize()
     {
         loadFont();

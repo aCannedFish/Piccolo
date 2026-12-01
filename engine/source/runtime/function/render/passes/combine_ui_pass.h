@@ -7,11 +7,11 @@ namespace Piccolo
     /// 保存CombineUIPassInitInfo 数据所需的配置与运行数据。
     struct CombineUIPassInitInfo : RenderPassInitInfo
     {
-        /// 引用当前流程使用的渲染渲染 Pass。
+        /// 持有RenderPass的引用或句柄。
         RHIRenderPass* render_pass;
-        /// 引用当前流程使用的场景输入附件。
+        /// 持有场景输入附件的引用或句柄。
         RHIImageView*  scene_input_attachment;
-        /// 引用当前流程使用的界面输入附件。
+        /// 持有界面输入附件的引用或句柄。
         RHIImageView*  ui_input_attachment;
     };
 

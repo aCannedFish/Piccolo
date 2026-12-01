@@ -49,14 +49,14 @@ namespace Piccolo
         m_invRotation = m_rotation.conjugate();
     }
 
-    /// 执行 zoom 对应的处理流程。
+    /// 调整相机视场角并限制在合法范围。
     void RenderCamera::zoom(float offset)
     {
         // > 0 = zoom in (decrease FOV by <offset> angles)
         m_fovx = Math::clamp(m_fovx - offset, MIN_FOV, MAX_FOV);
     }
 
-    /// 执行 lookAt 对应的处理流程。
+    /// 设置观察at 数据。
     void RenderCamera::lookAt(const Vector3& position, const Vector3& target, const Vector3& up)
     {
         m_position = position;

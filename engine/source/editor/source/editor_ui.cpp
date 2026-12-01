@@ -269,7 +269,7 @@ namespace Piccolo
         return parent_label;
     }
 
-    /// 执行 showEditorUI 对应的处理流程。
+    /// 显示编辑器界面。
     void EditorUI::showEditorUI()
     {
         showEditorMenu(&m_editor_menu_window_open);
@@ -279,7 +279,7 @@ namespace Piccolo
         showEditorDetailWindow(&m_detail_window_open);
     }
 
-    /// 执行 showEditorMenu 对应的处理流程。
+    /// 显示编辑器。
     void EditorUI::showEditorMenu(bool* p_open)
     {
         ImGuiDockNodeFlags dock_flags   = ImGuiDockNodeFlags_DockSpace;
@@ -396,7 +396,7 @@ namespace Piccolo
         ImGui::End();
     }
 
-    /// 执行 showEditorWorldObjectsWindow 对应的处理流程。
+    /// 显示编辑器世界窗口。
     void EditorUI::showEditorWorldObjectsWindow(bool* p_open)
     {
         ImGuiWindowFlags window_flags = ImGuiWindowFlags_None;
@@ -535,7 +535,7 @@ namespace Piccolo
         delete[] fields;
     }
 
-    /// 执行 showEditorDetailWindow 对应的处理流程。
+    /// 显示编辑器窗口。
     void EditorUI::showEditorDetailWindow(bool* p_open)
     {
         ImGuiWindowFlags window_flags = ImGuiWindowFlags_None;
@@ -581,7 +581,7 @@ namespace Piccolo
         ImGui::End();
     }
 
-    /// 执行 showEditorFileContentWindow 对应的处理流程。
+    /// 显示编辑器文件窗口。
     void EditorUI::showEditorFileContentWindow(bool* p_open)
     {
         ImGuiWindowFlags window_flags = ImGuiWindowFlags_None;
@@ -625,7 +625,7 @@ namespace Piccolo
         ImGui::End();
     }
 
-    /// 执行 showEditorGameWindow 对应的处理流程。
+    /// 显示编辑器窗口。
     void EditorUI::showEditorGameWindow(bool* p_open)
     {
         ImGuiIO&         io           = ImGui::GetIO();
@@ -863,7 +863,7 @@ namespace Piccolo
         }
     }
 
-    /// 执行 windowContentScaleUpdate 对应的处理流程。
+    /// 更新 ImGui 全局缩放和字体缩放。
     inline void windowContentScaleUpdate(float scale)
     {
 #if defined(__GNUC__) && defined(__MACH__)
@@ -873,7 +873,7 @@ namespace Piccolo
         // TOOD: Reload fonts if DPI scale is larger than previous font loading DPI scale
     }
 
-    /// 执行 windowContentScaleCallback 对应的处理流程。
+    /// 把 GLFW 内容缩放事件转发给界面缩放逻辑。
     inline void windowContentScaleCallback(GLFWwindow* window, float x_scale, float y_scale)
     {
         windowContentScaleUpdate(fmaxf(x_scale, y_scale));
@@ -994,7 +994,7 @@ namespace Piccolo
         colors[ImGuiCol_ModalWindowDimBg]      = ImVec4(0.80f, 0.80f, 0.80f, 0.35f);
     }
 
-    /// 执行 preRender 对应的处理流程。
+    /// 执行前置处理渲染。
     void EditorUI::preRender() { showEditorUI(); }
 
     /// 绘制vec_control 数据。

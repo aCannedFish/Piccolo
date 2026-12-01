@@ -11,7 +11,7 @@ namespace Piccolo
     public:
         /// 构造 EditorTranslationAxis 实例所需的状态。
         EditorTranslationAxis();
-        /// 保存当前对象使用的网格。
+        /// 保存网格。
         RenderMeshData m_mesh_data;
     };
 
@@ -21,7 +21,7 @@ namespace Piccolo
     public:
         /// 构造 EditorRotationAxis 实例所需的状态。
         EditorRotationAxis();
-        /// 保存当前对象使用的网格。
+        /// 保存网格。
         RenderMeshData m_mesh_data;
     };
 
@@ -31,7 +31,7 @@ namespace Piccolo
     public:
         /// 构造 EditorScaleAxis 实例所需的状态。
         EditorScaleAxis();
-        /// 保存当前对象使用的网格。
+        /// 保存网格。
         RenderMeshData m_mesh_data;
     };
 } // namespace Piccolo

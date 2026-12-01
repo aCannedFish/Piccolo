@@ -91,20 +91,20 @@ namespace Piccolo
         /// 复制法线图像。
         void copyNormalAndDepthImage();
 
-        /// 引用当前流程使用的光源阴影图像。
+        /// 持有光源阴影图像的引用或句柄。
         RHIImageView* m_point_light_shadow_color_image_view;
-        /// 引用当前流程使用的光源阴影图像。
+        /// 持有光源阴影图像的引用或句柄。
         RHIImageView* m_directional_light_shadow_color_image_view;
 
-        /// 记录m_is_show_axis 数据是否成立或启用。
+        /// 标记坐标轴是否启用。
         bool                                         m_is_show_axis{ false };
-        /// 记录m_enable_fxaa 数据是否成立或启用。
+        /// 标记FXAA 开关是否启用。
         bool                                         m_enable_fxaa{ false };
-        /// 保存当前对象使用的m_selected_axis 数据。
+        /// 保存选中项坐标轴。
         size_t                                       m_selected_axis{ 3 };
-        /// 保存当前对象使用的网格缓冲区对象。
+        /// 保存网格缓冲区对象。
         MeshPerframeStorageBufferObject              m_mesh_perframe_storage_buffer_object;
-        /// 保存当前对象使用的缓冲区对象。
+        /// 保存缓冲区对象。
         AxisStorageBufferObject                      m_axis_storage_buffer_object;
 
         /// 更新帧缓冲。
@@ -121,7 +121,7 @@ namespace Piccolo
         void setupParticlePass();
         /// 配置attachments 数据。
         void setupAttachments();
-        /// 配置渲染渲染 Pass。
+        /// 配置RenderPass。
         void setupRenderPass();
         /// 配置描述符布局。
         void setupDescriptorSetLayout();
@@ -159,9 +159,9 @@ namespace Piccolo
 
 
     private:
-        /// 引用当前流程使用的交换链。
+        /// 持有交换链的引用或句柄。
         std::vector<RHIFramebuffer*> m_swapchain_framebuffers;
-        /// 引用当前流程使用的粒子渲染 Pass。
+        /// 持有粒子渲染 Pass的引用或句柄。
         std::shared_ptr<ParticlePass> m_particle_pass;
     };
 } // namespace Piccolo

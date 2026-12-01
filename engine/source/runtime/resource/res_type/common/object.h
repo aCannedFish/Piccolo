@@ -17,9 +17,9 @@ namespace Piccolo
         REFLECTION_BODY(ComponentDefinitionRes);
 
     public:
-        /// 保存当前对象使用的类型。
+        /// 保存类型。
         std::string m_type_name;
-        /// 保存当前对象使用的组件。
+        /// 保存组件。
         std::string m_component;
     };
 
@@ -30,7 +30,7 @@ namespace Piccolo
         REFLECTION_BODY(ObjectDefinitionRes);
 
     public:
-        /// 保存当前流程维护的m_components 数据集合。
+        /// 保存组件集合。
         std::vector<Reflection::ReflectionPtr<Component>> m_components;
     };
 
@@ -41,12 +41,12 @@ namespace Piccolo
         REFLECTION_BODY(ObjectInstanceRes);
 
     public:
-        /// 保存当前对象使用的m_name 数据。
+        /// 保存名称。
         std::string              m_name;
-        /// 保存当前对象使用的m_definition 数据。
+        /// 保存资源定义。
         std::string              m_definition;
 
-        /// 保存当前流程维护的m_instanced_components 数据集合。
+        /// 保存组件集合。
         std::vector<Reflection::ReflectionPtr<Component>> m_instanced_components;
     };
 } // namespace Piccolo

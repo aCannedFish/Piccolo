@@ -12,7 +12,7 @@ namespace Piccolo
 {
     /// helper function: split the input string with separator, and filter the substring
     std::vector<std::string>
-    /// 执行 splitString 对应的处理流程。
+    /// 拆分字符串。
     splitString(std::string input_string, const std::string& separator, const std::string& filter_string = "")
     {
         std::vector<std::string> output_string;
@@ -44,7 +44,7 @@ namespace Piccolo
         return output_string;
     }
 
-    /// 构建随机数引擎文件。
+    /// 构建编辑器资产文件树。
     void EditorFileService::buildEngineFileTree()
     {
         std::string                              asset_folder = g_runtime_global_context.m_config_manager->getAssetFolder().generic_string();

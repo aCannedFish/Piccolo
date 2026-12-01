@@ -75,19 +75,19 @@ namespace Piccolo
         /// 记录上次刷新资产树的时间，限制磁盘扫描频率。
         std::chrono::time_point<std::chrono::steady_clock>                       m_last_file_tree_update;
 
-        /// 记录true 数据是否成立或启用。
+        /// 标记编辑器窗口是否启用。
         bool m_editor_menu_window_open       = true;
-        /// 记录true 数据是否成立或启用。
+        /// 标记资产窗口是否启用。
         bool m_asset_window_open             = true;
-        /// 记录true 数据是否成立或启用。
+        /// 标记游戏场景窗口是否启用。
         bool m_game_engine_window_open       = true;
-        /// 记录true 数据是否成立或启用。
+        /// 标记文件窗口是否启用。
         bool m_file_content_window_open      = true;
-        /// 记录true 数据是否成立或启用。
+        /// 标记窗口是否启用。
         bool m_detail_window_open            = true;
-        /// 记录true 数据是否成立或启用。
+        /// 标记场景窗口是否启用。
         bool m_scene_lights_window_open      = true;
-        /// 记录true 数据是否成立或启用。
+        /// 标记场景数据窗口是否启用。
         bool m_scene_lights_data_window_open = true;
     };
 } // namespace Piccolo

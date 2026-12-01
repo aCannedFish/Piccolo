@@ -24,13 +24,19 @@ namespace Piccolo
     {
         static constexpr uint8_t UNUSED1 = 0; // 4 unused values so that broadphase layers values don't match with
                                               // object layer values (for testing purposes)
+        /// 保存当前对象使用的UNUSED2 数据。
         static constexpr uint8_t UNUSED2    = 1;
+        /// 保存当前对象使用的UNUSED3 数据。
         static constexpr uint8_t UNUSED3    = 2;
+        /// 保存当前对象使用的UNUSED4 数据。
         static constexpr uint8_t UNUSED4    = 3;
+        /// 保存当前对象使用的移动状态。
         static constexpr uint8_t NON_MOVING = 4;
+        /// 保存当前对象使用的移动状态。
         static constexpr uint8_t MOVING     = 5;
         static constexpr uint8_t DEBRIS     = 6; // Example: Debris collides only with NON_MOVING
         static constexpr uint8_t SENSOR     = 7; // Sensors only collide with MOVING objects
+        /// 保存当前对象使用的图层数。
         static constexpr uint8_t NUM_LAYERS = 8;
     }; // namespace Layers
 
@@ -69,15 +75,16 @@ namespace Piccolo
 #endif // JPH_EXTERNAL_PROFILE || JPH_PROFILE_ENABLED
 
     private:
+        /// 保存当前对象使用的对象宽相位。
         JPH::BroadPhaseLayer m_object_to_broad_phase[Layers::NUM_LAYERS];
     };
 
     /// Function that determines if two object layers can collide
-    /// 执行 ObjectCanCollide 对应的处理流程。
+    /// 按对象碰撞层判断两个刚体是否允许接触。
     bool ObjectCanCollide(JPH::ObjectLayer inObject1, JPH::ObjectLayer inObject2);
 
     /// Function that determines if two broadphase layers can collide
-    /// 执行 BroadPhaseCanCollide 对应的处理流程。
+    /// 按对象层和宽相位层过滤碰撞候选。
     bool BroadPhaseCanCollide(JPH::ObjectLayer inLayer1, JPH::BroadPhaseLayer inLayer2);
 
     /// 转换vec3 数据。

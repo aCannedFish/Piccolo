@@ -190,7 +190,7 @@ namespace Piccolo
         m_pending_remove_bodies.clear();
     }
 
-    /// 执行 raycast 对应的处理流程。
+    /// 沿射线收集全部命中，并按距离排序。
     bool PhysicsScene::raycast(Vector3                      ray_origin,
                                Vector3                      ray_directory,
                                float                        ray_length,
@@ -240,7 +240,7 @@ namespace Piccolo
         return true;
     }
 
-    /// 执行 sweep 对应的处理流程。
+    /// 沿指定方向扫描形状并返回按距离排序的碰撞结果。
     bool PhysicsScene::sweep(const RigidBodyShape&        shape,
                              const Matrix4x4&             shape_transform,
                              Vector3                      sweep_direction,

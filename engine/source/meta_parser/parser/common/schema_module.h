@@ -13,9 +13,9 @@ class Enum;
 /// 封装 SchemaMoudle 类型相关的数据和操作。
 struct SchemaMoudle
 {
-    /// 保存当前对象使用的name 数据。
+    /// 保存名称。
     std::string name;
 
-    /// 引用当前流程使用的classes 数据。
+    /// 持有类列表的引用或句柄。
     std::vector<std::shared_ptr<Class>> classes;
 };

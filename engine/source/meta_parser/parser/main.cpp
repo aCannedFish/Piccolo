@@ -9,7 +9,7 @@ int parse(std::string project_file_name,
           std::string module_name,
           std::string show_errors);
 
-/// 执行 main 对应的处理流程。
+/// 解析启动参数并执行该可执行程序的主流程。
 int main(int argc, char* argv[])
 {
     auto start_time = std::chrono::system_clock::now();

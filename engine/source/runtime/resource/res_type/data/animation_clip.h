@@ -13,7 +13,7 @@ namespace Piccolo
         REFLECTION_BODY(AnimNodeMap);
 
     public:
-        /// 保存当前流程维护的convert 数据集合。
+        /// 保存动画骨骼映射集合。
         std::vector<std::string> convert;
     };
 
@@ -24,13 +24,13 @@ namespace Piccolo
         REFLECTION_BODY(AnimationChannel);
 
     public:
-        /// 保存当前对象使用的name 数据。
+        /// 保存名称。
         std::string             name;
-        /// 保存当前流程维护的位置集合。
+        /// 保存位置集合。
         std::vector<Vector3>    position_keys;
-        /// 保存当前流程维护的旋转集合。
+        /// 保存旋转集合。
         std::vector<Quaternion> rotation_keys;
-        /// 保存当前流程维护的scaling_keys 数据集合。
+        /// 保存关键帧集合。
         std::vector<Vector3>    scaling_keys;
     };
 
@@ -41,11 +41,11 @@ namespace Piccolo
         REFLECTION_BODY(AnimationClip);
 
     public:
-        /// 保存当前对象使用的帧。
+        /// 保存帧。
         int                           total_frame {0};
-        /// 保存当前对象使用的节点。
+        /// 保存节点。
         int                           node_count {0};
-        /// 保存当前流程维护的节点集合。
+        /// 保存节点集合。
         std::vector<AnimationChannel> node_channels;
     };
 
@@ -56,11 +56,11 @@ namespace Piccolo
         REFLECTION_BODY(AnimationAsset);
 
     public:
-        /// 保存当前对象使用的节点映射表。
+        /// 保存节点映射表。
         AnimNodeMap   node_map;
-        /// 保存当前对象使用的片段。
+        /// 保存片段。
         AnimationClip clip_data;
-        /// 保存当前对象使用的骨架文件。
+        /// 保存骨架文件。
         std::string   skeleton_file_path;
     };
 

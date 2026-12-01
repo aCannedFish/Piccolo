@@ -13,7 +13,7 @@ namespace Piccolo
     STRUCT(GameObjectMeshDesc, Fields)
     {
         REFLECTION_BODY(GameObjectMeshDesc)
-        /// 保存当前对象使用的网格文件。
+        /// 保存网格文件。
         std::string m_mesh_file;
     };
 
@@ -22,7 +22,7 @@ namespace Piccolo
     STRUCT(SkeletonBindingDesc, Fields)
     {
         REFLECTION_BODY(SkeletonBindingDesc)
-        /// 保存当前对象使用的骨架文件。
+        /// 保存骨架文件。
         std::string m_skeleton_binding_file;
     };
 
@@ -31,7 +31,7 @@ namespace Piccolo
     STRUCT(SkeletonAnimationResultTransform, WhiteListFields)
     {
         REFLECTION_BODY(SkeletonAnimationResultTransform)
-        /// 保存当前对象使用的m_matrix 数据。
+        /// 保存矩阵。
         Matrix4x4 m_matrix;
     };
 
@@ -40,7 +40,7 @@ namespace Piccolo
     STRUCT(SkeletonAnimationResult, Fields)
     {
         REFLECTION_BODY(SkeletonAnimationResult)
-        /// 保存当前流程维护的m_transforms 数据集合。
+        /// 保存变换矩阵集合。
         std::vector<SkeletonAnimationResultTransform> m_transforms;
     };
 
@@ -49,17 +49,17 @@ namespace Piccolo
     STRUCT(GameObjectMaterialDesc, Fields)
     {
         REFLECTION_BODY(GameObjectMaterialDesc)
-        /// 保存当前对象使用的纹理文件。
+        /// 保存纹理文件。
         std::string m_base_color_texture_file;
-        /// 保存当前对象使用的纹理文件。
+        /// 保存纹理文件。
         std::string m_metallic_roughness_texture_file;
-        /// 保存当前对象使用的法线纹理文件。
+        /// 保存法线纹理文件。
         std::string m_normal_texture_file;
-        /// 保存当前对象使用的纹理文件。
+        /// 保存纹理文件。
         std::string m_occlusion_texture_file;
-        /// 保存当前对象使用的纹理文件。
+        /// 保存纹理文件。
         std::string m_emissive_texture_file;
-        /// 记录纹理是否成立或启用。
+        /// 标记纹理是否启用。
         bool        m_with_texture {false};
     };
 
@@ -68,7 +68,7 @@ namespace Piccolo
     STRUCT(GameObjectTransformDesc, WhiteListFields)
     {
         REFLECTION_BODY(GameObjectTransformDesc)
-        /// 保存当前对象使用的变换。
+        /// 保存变换。
         Matrix4x4 m_transform_matrix {Matrix4x4::IDENTITY};
     };
 
@@ -77,17 +77,17 @@ namespace Piccolo
     STRUCT(GameObjectPartDesc, Fields)
     {
         REFLECTION_BODY(GameObjectPartDesc)
-        /// 保存当前对象使用的网格。
+        /// 保存网格。
         GameObjectMeshDesc      m_mesh_desc;
-        /// 保存当前对象使用的材质。
+        /// 保存材质。
         GameObjectMaterialDesc  m_material_desc;
-        /// 保存当前对象使用的变换。
+        /// 保存变换。
         GameObjectTransformDesc m_transform_desc;
-        /// 记录动画是否成立或启用。
+        /// 标记动画是否启用。
         bool                    m_with_animation {false};
-        /// 保存当前对象使用的骨架。
+        /// 保存骨架。
         SkeletonBindingDesc     m_skeleton_binding_desc;
-        /// 保存当前对象使用的骨架动画结果。
+        /// 保存骨架动画结果。
         SkeletonAnimationResult m_skeleton_animation_result;
     };
 
@@ -96,9 +96,9 @@ namespace Piccolo
     /// 封装 GameObjectPartId 类型相关的数据和操作。
     struct GameObjectPartId
     {
-        /// 保存当前对象使用的m_go_id 数据。
+        /// 保存ID。
         GObjectID m_go_id {k_invalid_gobject_id};
-        /// 保存当前对象使用的m_part_id 数据。
+        /// 保存ID。
         size_t    m_part_id {k_invalid_part_id};
 
         /// 执行该类型定义的运算，并返回运算结果。
@@ -125,9 +125,9 @@ namespace Piccolo
         const std::vector<GameObjectPartDesc>& getObjectParts() const { return m_object_parts; }
 
     private:
-        /// 保存当前对象使用的m_go_id 数据。
+        /// 保存ID。
         GObjectID                       m_go_id {k_invalid_gobject_id};
-        /// 保存当前流程维护的对象集合。
+        /// 保存对象集合。
         std::vector<GameObjectPartDesc> m_object_parts;
     };
 } // namespace Piccolo

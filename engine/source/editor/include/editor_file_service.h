@@ -13,15 +13,15 @@ namespace Piccolo
     /// 封装 EditorFileNode 类型相关的数据和操作。
     struct EditorFileNode
     {
-        /// 保存当前对象使用的文件。
+        /// 保存文件。
         std::string         m_file_name;
-        /// 保存当前对象使用的文件类型。
+        /// 保存文件类型。
         std::string         m_file_type;
-        /// 保存当前对象使用的文件。
+        /// 保存文件。
         std::string         m_file_path;
-        /// 保存当前对象使用的节点。
+        /// 保存节点。
         int                 m_node_depth;
-        /// 保存当前对象使用的m_child_nodes 数据。
+        /// 保存节点。
         EditorFileNodeArray m_child_nodes;
         /// 构造 EditorFileNode 实例所需的状态。
         EditorFileNode() = default;
@@ -34,9 +34,9 @@ namespace Piccolo
     /// 封装 EditorFileService 类型相关的数据和操作。
     class EditorFileService
     {
-        /// 保存当前对象使用的文件节点数组。
+        /// 保存文件节点数组。
         EditorFileNodeArray m_file_node_array;
-        /// 保存当前对象使用的节点。
+        /// 保存节点。
         EditorFileNode      m_root_node{ "asset", "Folder", "asset", -1 };
 
     private:
@@ -49,7 +49,7 @@ namespace Piccolo
         /// 返回编辑器节点。
         EditorFileNode* getEditorRootNode() { return m_file_node_array.empty() ? nullptr : m_file_node_array[0].get(); }
 
-        /// 构建随机数引擎文件。
+        /// 构建编辑器资产文件树。
         void buildEngineFileTree();
     };
 } // namespace Piccolo

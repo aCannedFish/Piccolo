@@ -32,6 +32,6 @@ public:
     bool IsConst(void) const;
 
 private:
-    /// 保存当前对象使用的m_handle 数据。
+    /// 保存原生句柄。
     CXType m_handle;
 };

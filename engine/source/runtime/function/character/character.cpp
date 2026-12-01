@@ -90,7 +90,7 @@ namespace Piccolo
         //    (m_position * (s_camera_blend_time - frame_length) + new_position * frame_length) / s_camera_blend_time;
     }
 
-    /// 执行 toggleFreeCamera 对应的处理流程。
+    /// 切换相机。
     void Character::toggleFreeCamera()
     {
         CameraComponent* camera_component = m_character_object->tryGetComponent(CameraComponent);

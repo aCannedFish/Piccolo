@@ -47,93 +47,93 @@ namespace Piccolo
     /// 封装 VisiableNodes 类型相关的数据和操作。
     struct VisiableNodes
     {
-        /// 引用当前流程使用的光源网格。
+        /// 持有光源网格的引用或句柄。
         std::vector<RenderMeshNode>*              p_directional_light_visible_mesh_nodes {nullptr};
-        /// 引用当前流程使用的网格。
+        /// 持有网格的引用或句柄。
         std::vector<RenderMeshNode>*              p_point_lights_visible_mesh_nodes {nullptr};
-        /// 引用当前流程使用的相机网格。
+        /// 持有相机网格的引用或句柄。
         std::vector<RenderMeshNode>*              p_main_camera_visible_mesh_nodes {nullptr};
-        /// 引用当前流程使用的节点。
+        /// 持有节点的引用或句柄。
         RenderAxisNode*                           p_axis_node {nullptr};
     };
 
-    /// 实现渲染渲染 Pass所需的资源绑定、管线配置与绘制命令。
+    /// 实现RenderPass所需的资源绑定、管线配置与绘制命令。
     class RenderPass : public RenderPassBase
     {
     public:
         /// 封装 FrameBufferAttachment 类型相关的数据和操作。
         struct FrameBufferAttachment
         {
-            /// 引用当前流程使用的图像。
+            /// 持有图像的引用或句柄。
             RHIImage*        image;
-            /// 引用当前流程使用的mem 数据。
+            /// 持有设备内存的引用或句柄。
             RHIDeviceMemory* mem;
-            /// 引用当前流程使用的view 数据。
+            /// 持有图像视图的引用或句柄。
             RHIImageView*    view;
-            /// 保存当前对象使用的format 数据。
+            /// 保存格式。
             RHIFormat       format;
         };
 
         /// 封装 Framebuffer 类型相关的数据和操作。
         struct Framebuffer
         {
-            /// 保存当前对象使用的width 数据。
+            /// 保存宽度。
             int           width;
-            /// 保存当前对象使用的height 数据。
+            /// 保存高度。
             int           height;
-            /// 引用当前流程使用的帧缓冲。
+            /// 持有帧缓冲的引用或句柄。
             RHIFramebuffer* framebuffer;
-            /// 引用当前流程使用的渲染渲染 Pass。
+            /// 持有RenderPass的引用或句柄。
             RHIRenderPass*  render_pass;
 
-            /// 保存当前流程维护的attachments 数据集合。
+            /// 保存附件集合。
             std::vector<FrameBufferAttachment> attachments;
         };
 
         /// 封装 Descriptor 类型相关的数据和操作。
         struct Descriptor
         {
-            /// 引用当前流程使用的布局。
+            /// 持有布局的引用或句柄。
             RHIDescriptorSetLayout* layout;
-            /// 引用当前流程使用的描述符。
+            /// 持有描述符的引用或句柄。
             RHIDescriptorSet*       descriptor_set;
         };
 
         /// 封装 RenderPipelineBase 类型相关的数据和操作。
         struct RenderPipelineBase
         {
-            /// 引用当前流程使用的布局。
+            /// 持有布局的引用或句柄。
             RHIPipelineLayout* layout;
-            /// 引用当前流程使用的管线。
+            /// 持有管线的引用或句柄。
             RHIPipeline*       pipeline;
         };
 
-        /// 引用当前流程使用的全局渲染资源。
+        /// 持有全局渲染资源的引用或句柄。
         GlobalRenderResource*      m_global_render_resource {nullptr};
 
-        /// 保存当前流程维护的描述符集合。
+        /// 保存描述符集合。
         std::vector<Descriptor>         m_descriptor_infos;
-        /// 保存当前流程维护的渲染集合。
+        /// 保存渲染集合。
         std::vector<RenderPipelineBase> m_render_pipelines;
-        /// 保存当前对象使用的帧缓冲。
+        /// 保存帧缓冲。
         Framebuffer                     m_framebuffer;
 
         /// 初始化当前对象。
         void initialize(const RenderPassInitInfo* init_info) override;
-        /// 执行 postInitialize 对应的处理流程。
+        /// 依赖 Pass 初始化完成后，补充需要延后绑定的资源。
         void postInitialize() override;
 
         /// 绘制当前对象。
         virtual void draw();
 
-        /// 返回渲染渲染 Pass。
+        /// 返回RenderPass。
         virtual RHIRenderPass*                       getRenderPass() const;
         /// 返回帧缓冲图像。
         virtual std::vector<RHIImageView*>           getFramebufferImageViews() const;
         /// 返回描述符。
         virtual std::vector<RHIDescriptorSetLayout*> getDescriptorSetLayouts() const;
 
-        /// 保存当前对象使用的m_visiable_nodes 数据。
+        /// 保存节点。
         static VisiableNodes m_visiable_nodes;
 
     private:

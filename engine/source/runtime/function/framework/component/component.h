@@ -12,11 +12,11 @@ namespace Piccolo
     {
         REFLECTION_BODY(Component)
     protected:
-        /// 引用当前流程使用的对象。
+        /// 持有对象的引用或句柄。
         std::weak_ptr<GObject> m_parent_object;
-        /// 记录m_is_dirty 数据是否成立或启用。
+        /// 标记状态脏标记是否启用。
         bool                   m_is_dirty {false};
-        /// 记录m_is_scale_dirty 数据是否成立或启用。
+        /// 标记状态缩放脏标记是否启用。
         bool                   m_is_scale_dirty {false};
 
     public:
@@ -26,7 +26,7 @@ namespace Piccolo
         virtual ~Component() {}
 
         // Instantiating the component after definition loaded
-        /// 执行 postLoadResource 对应的处理流程。
+        /// 资源反序列化后连接父对象，并创建组件运行时依赖。
         virtual void postLoadResource(std::weak_ptr<GObject> parent_object) { m_parent_object = parent_object; }
 
         /// 更新当前对象。
@@ -38,7 +38,7 @@ namespace Piccolo
         /// 设置dirty_flag 数据。
         void setDirtyFlag(bool is_dirty) { m_is_dirty = is_dirty; }
 
-        /// 记录编辑器是否成立或启用。
+        /// 标记编辑器是否启用。
         bool m_tick_in_editor_mode {false};
     };
 

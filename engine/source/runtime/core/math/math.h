@@ -47,7 +47,7 @@ namespace Piccolo
     /// 以弧度保存角度，并提供角度制转换和算术运算。
     class Radian
     {
-        /// 保存当前对象使用的弧度值。
+        /// 保存弧度值。
         float m_rad;
 
     public:
@@ -250,7 +250,7 @@ namespace Piccolo
     /// 按照 Math 当前使用的角度单位保存角度。
     class Angle
     {
-        /// 保存当前对象使用的角度。
+        /// 保存角度。
         float m_angle;
 
     public:
@@ -277,7 +277,7 @@ namespace Piccolo
         };
 
         // angle units used by the api
-        /// 保存当前对象使用的角度单位值。
+        /// 保存角度单位值。
         static AngleUnit k_AngleUnit;
 
     public:
@@ -357,7 +357,7 @@ namespace Piccolo
         }
 
         template<class T>
-        /// 执行 min3 对应的处理流程。
+        /// 返回三个输入值中的最小值。
         static constexpr T min3(const T A, const T B, const T C)
         {
             return std::min({A, B, C});

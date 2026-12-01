@@ -96,7 +96,7 @@ namespace Generator
         return 0;
     }
 
-    /// 执行 finish 对应的处理流程。
+    /// 完成当前对象。
     void SerializerGenerator::finish()
     {
         Mustache::data mustache_data;

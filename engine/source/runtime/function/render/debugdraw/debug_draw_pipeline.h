@@ -9,38 +9,38 @@ namespace Piccolo
     /// 封装 DebugDrawFrameBufferAttachment 类型相关的数据和操作。
     struct DebugDrawFrameBufferAttachment
     {
-        /// 引用当前流程使用的nullptr 数据。
+        /// 持有图像的引用或句柄。
         RHIImage* image = nullptr;
-        /// 引用当前流程使用的nullptr 数据。
+        /// 持有设备内存的引用或句柄。
         RHIDeviceMemory* mem = nullptr;
-        /// 引用当前流程使用的nullptr 数据。
+        /// 持有图像视图的引用或句柄。
         RHIImageView* view = nullptr;
-        /// 保存当前对象使用的format 数据。
+        /// 保存格式。
         RHIFormat       format;
     };
 
     /// 封装 DebugDrawFramebuffer 类型相关的数据和操作。
     struct DebugDrawFramebuffer
     {
-        /// 保存当前对象使用的width 数据。
+        /// 保存宽度。
         int           width;
-        /// 保存当前对象使用的height 数据。
+        /// 保存高度。
         int           height;
-        /// 引用当前流程使用的nullptr 数据。
+        /// 持有RenderPass的引用或句柄。
         RHIRenderPass* render_pass = nullptr;
 
-        /// 引用当前流程使用的framebuffers 数据。
+        /// 持有帧缓冲的引用或句柄。
         std::vector<RHIFramebuffer*> framebuffers;
-        /// 保存当前流程维护的attachments 数据集合。
+        /// 保存附件集合。
         std::vector<DebugDrawFrameBufferAttachment> attachments;
     };
 
     /// 封装 DebugDrawPipelineBase 类型相关的数据和操作。
     struct DebugDrawPipelineBase
     {
-        /// 引用当前流程使用的nullptr 数据。
+        /// 持有布局的引用或句柄。
         RHIPipelineLayout* layout = nullptr;
-        /// 引用当前流程使用的nullptr 数据。
+        /// 持有管线的引用或句柄。
         RHIPipeline* pipeline = nullptr;
     };
 
@@ -60,13 +60,13 @@ namespace Piccolo
     class DebugDrawPipeline
     {
     public:
-        /// 保存当前对象使用的管线类型。
+        /// 保存管线类型。
         DebugDrawPipelineType m_pipeline_type;
         /// 构造 DebugDrawPipeline 实例所需的状态。
         DebugDrawPipeline(DebugDrawPipelineType pipelineType) {m_pipeline_type = pipelineType; }
         /// 初始化当前对象。
         void initialize();
-        /// 执行 destory 对应的处理流程。
+        /// 销毁该对象持有的运行时资源。
         void destory();
         /// 返回管线。
         const DebugDrawPipelineBase &getPipeline() const;
@@ -81,20 +81,20 @@ namespace Piccolo
         void setupAttachments();
         /// 配置帧缓冲。
         void setupFramebuffer();
-        /// 配置渲染渲染 Pass。
+        /// 配置RenderPass。
         void setupRenderPass();
         /// 配置描述符布局。
         void setupDescriptorLayout();
         /// 配置pipelines 数据。
         void setupPipelines();
 
-        /// 引用当前流程使用的描述符布局。
+        /// 持有描述符布局的引用或句柄。
         RHIDescriptorSetLayout* m_descriptor_layout;
-        /// 保存当前流程维护的渲染集合。
+        /// 保存渲染集合。
         std::vector<DebugDrawPipelineBase> m_render_pipelines;
-        /// 保存当前对象使用的帧缓冲。
+        /// 保存帧缓冲。
         DebugDrawFramebuffer m_framebuffer;
-        /// 引用当前流程使用的m_rhi 数据。
+        /// 持有RHI 后端的引用或句柄。
         std::shared_ptr<RHI> m_rhi;
 
     };

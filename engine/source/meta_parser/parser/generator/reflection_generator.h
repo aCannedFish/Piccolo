@@ -12,7 +12,7 @@ namespace Generator
         ReflectionGenerator(std::string source_directory, std::function<std::string(std::string)> get_include_function);
         /// 生成当前对象。
         virtual int  generate(std::string path, SchemaMoudle schema) override;
-        /// 执行 finish 对应的处理流程。
+        /// 完成当前对象。
         virtual void finish() override;
         /// 释放 ReflectionGenerator 实例所需的状态。
         virtual ~ReflectionGenerator() override;
@@ -24,9 +24,9 @@ namespace Generator
         virtual std::string processFileName(std::string path) override;
 
     private:
-        /// 保存当前流程维护的文件列表集合。
+        /// 保存文件列表集合。
         std::vector<std::string> m_head_file_list;
-        /// 保存当前流程维护的列表集合。
+        /// 保存列表集合。
         std::vector<std::string> m_sourcefile_list;
     };
 } // namespace Generator

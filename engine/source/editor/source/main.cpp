@@ -12,7 +12,7 @@
 #define PICCOLO_XSTR(s) PICCOLO_STR(s)
 #define PICCOLO_STR(s) #s
 
-/// 执行 main 对应的处理流程。
+/// 解析启动参数并执行该可执行程序的主流程。
 int main(int argc, char** argv)
 {
     std::filesystem::path executable_path(argv[0]);

@@ -1747,9 +1747,9 @@ namespace Piccolo
     class BufferData
     {
     public:
-        /// 保存当前对象使用的m_size 数据。
+        /// 保存尺寸。
         size_t m_size {0};
-        /// 引用当前流程使用的m_data 数据。
+        /// 持有数据的引用或句柄。
         void*  m_data {nullptr};
 
         /// 构造 BufferData 实例所需的状态。
@@ -1776,22 +1776,22 @@ namespace Piccolo
     class TextureData
     {
     public:
-        /// 保存当前对象使用的m_width 数据。
+        /// 保存宽度。
         uint32_t m_width {0};
-        /// 保存当前对象使用的m_height 数据。
+        /// 保存高度。
         uint32_t m_height {0};
-        /// 保存当前对象使用的m_depth 数据。
+        /// 保存深度。
         uint32_t m_depth {0};
-        /// 保存当前对象使用的m_mip_levels 数据。
+        /// 保存mip 层级层级数。
         uint32_t m_mip_levels {0};
-        /// 保存当前对象使用的数组。
+        /// 保存数组。
         uint32_t m_array_layers {0};
-        /// 引用当前流程使用的m_pixels 数据。
+        /// 持有像素数据的引用或句柄。
         void*    m_pixels {nullptr};
 
-        /// 保存当前对象使用的RHI_FORMAT_MAX_ENUM 数据。
+        /// 保存格式最大值。
         RHIFormat m_format = RHI_FORMAT_MAX_ENUM;
-        /// 保存当前对象使用的类型。
+        /// 保存类型。
         PICCOLO_IMAGE_TYPE   m_type { PICCOLO_IMAGE_TYPE::PICCOLO_IMAGE_TYPE_UNKNOWM};
 
         /// 构造 TextureData 实例所需的状态。
@@ -1820,29 +1820,29 @@ namespace Piccolo
     /// 封装 MeshVertexBindingDataDefinition 类型相关的数据和操作。
     struct MeshVertexBindingDataDefinition
     {
-        /// 保存当前对象使用的m_index0 数据。
+        /// 保存第一关节索引。
         int m_index0 {0};
-        /// 保存当前对象使用的m_index1 数据。
+        /// 保存第二关节索引。
         int m_index1 {0};
-        /// 保存当前对象使用的m_index2 数据。
+        /// 保存第三关节索引。
         int m_index2 {0};
-        /// 保存当前对象使用的m_index3 数据。
+        /// 保存第四关节索引。
         int m_index3 {0};
 
-        /// 保存当前对象使用的m_weight0 数据。
+        /// 保存第一关节权重。
         float m_weight0 {0.f};
-        /// 保存当前对象使用的m_weight1 数据。
+        /// 保存第二关节权重。
         float m_weight1 {0.f};
-        /// 保存当前对象使用的m_weight2 数据。
+        /// 保存第三关节权重。
         float m_weight2 {0.f};
-        /// 保存当前对象使用的m_weight3 数据。
+        /// 保存第四关节权重。
         float m_weight3 {0.f};
     };
 
     /// 保存网格所需的配置与运行数据。
     struct MeshSourceDesc
     {
-        /// 保存当前对象使用的网格文件。
+        /// 保存网格文件。
         std::string m_mesh_file;
 
         /// 执行该类型定义的运算，并返回运算结果。
@@ -1854,15 +1854,15 @@ namespace Piccolo
     /// 保存材质所需的配置与运行数据。
     struct MaterialSourceDesc
     {
-        /// 保存当前对象使用的文件。
+        /// 保存文件。
         std::string m_base_color_file;
-        /// 保存当前对象使用的文件。
+        /// 保存文件。
         std::string m_metallic_roughness_file;
-        /// 保存当前对象使用的法线文件。
+        /// 保存法线文件。
         std::string m_normal_file;
-        /// 保存当前对象使用的文件。
+        /// 保存文件。
         std::string m_occlusion_file;
-        /// 保存当前对象使用的文件。
+        /// 保存文件。
         std::string m_emissive_file;
 
         /// 执行该类型定义的运算，并返回运算结果。
@@ -1892,33 +1892,33 @@ namespace Piccolo
     /// 保存网格所需的配置与运行数据。
     struct StaticMeshData
     {
-        /// 引用当前流程使用的顶点缓冲区。
+        /// 持有顶点缓冲区的引用或句柄。
         std::shared_ptr<BufferData> m_vertex_buffer;
-        /// 引用当前流程使用的索引缓冲区。
+        /// 持有索引缓冲区的引用或句柄。
         std::shared_ptr<BufferData> m_index_buffer;
     };
 
     /// 保存渲染网格所需的配置与运行数据。
     struct RenderMeshData
     {
-        /// 保存当前对象使用的网格。
+        /// 保存网格。
         StaticMeshData              m_static_mesh_data;
-        /// 引用当前流程使用的骨架缓冲区。
+        /// 持有骨架缓冲区的引用或句柄。
         std::shared_ptr<BufferData> m_skeleton_binding_buffer;
     };
 
     /// 保存渲染材质所需的配置与运行数据。
     struct RenderMaterialData
     {
-        /// 引用当前流程使用的纹理。
+        /// 持有纹理的引用或句柄。
         std::shared_ptr<TextureData> m_base_color_texture;
-        /// 引用当前流程使用的纹理。
+        /// 持有纹理的引用或句柄。
         std::shared_ptr<TextureData> m_metallic_roughness_texture;
-        /// 引用当前流程使用的法线纹理。
+        /// 持有法线纹理的引用或句柄。
         std::shared_ptr<TextureData> m_normal_texture;
-        /// 引用当前流程使用的纹理。
+        /// 持有纹理的引用或句柄。
         std::shared_ptr<TextureData> m_occlusion_texture;
-        /// 引用当前流程使用的纹理。
+        /// 持有纹理的引用或句柄。
         std::shared_ptr<TextureData> m_emissive_texture;
     };
 } // namespace Piccolo

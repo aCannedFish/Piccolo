@@ -38,14 +38,14 @@ namespace Piccolo
         /// 清理当前对象。
         void clear();
 
-        /// 保存当前对象使用的m_cursor_delta_x 数据。
+        /// 保存Cursor增量。
         int m_cursor_delta_x {0};
-        /// 保存当前对象使用的m_cursor_delta_y 数据。
+        /// 保存Cursor增量。
         int m_cursor_delta_y {0};
 
-        /// 保存当前对象使用的m_cursor_delta_yaw 数据。
+        /// 保存Cursor增量偏航角。
         Radian m_cursor_delta_yaw {0};
-        /// 保存当前对象使用的m_cursor_delta_pitch 数据。
+        /// 保存Cursor增量俯仰角。
         Radian m_cursor_delta_pitch {0};
 
         /// 重置命令。
@@ -60,12 +60,12 @@ namespace Piccolo
         /// 计算cursor_delta_angles 数据。
         void calculateCursorDeltaAngles();
 
-        /// 保存当前对象使用的命令。
+        /// 保存命令。
         unsigned int m_game_command {0};
 
-        /// 保存当前对象使用的m_last_cursor_x 数据。
+        /// 保存上一值Cursor。
         int m_last_cursor_x {0};
-        /// 保存当前对象使用的m_last_cursor_y 数据。
+        /// 保存上一值Cursor。
         int m_last_cursor_y {0};
     };
 } // namespace Piccolo

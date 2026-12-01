@@ -16,13 +16,13 @@ namespace Piccolo
     {
         friend class PiccoloEditor;
 
-        /// 保存当前对象使用的s_fps_alpha 数据。
+        /// 保存帧率透明度。
         static const float s_fps_alpha;
 
     public:
-        /// 启动随机数引擎。
+        /// 注册反射类型并按配置启动全部运行时系统。
         void startEngine(const std::string& config_file_path);
-        /// 关闭随机数引擎。
+        /// 按依赖逆序关闭运行时系统并清空反射注册表。
         void shutdownEngine();
 
         /// 初始化当前对象。
@@ -32,7 +32,7 @@ namespace Piccolo
 
         /// 检查quit 数据。
         bool isQuit() const { return m_is_quit; }
-        /// 执行 run 对应的处理流程。
+        /// 进入主循环，持续更新逻辑和渲染，直到收到退出请求。
         void run();
         /// 更新帧。
         bool tickOneFrame(float delta_time);
@@ -41,9 +41,9 @@ namespace Piccolo
         int getFPS() const { return m_fps; }
 
     protected:
-        /// 执行 logicalTick 对应的处理流程。
+        /// 更新当前世界、关卡和输入系统的逻辑状态。
         void logicalTick(float delta_time);
-        /// 执行 rendererTick 对应的处理流程。
+        /// 提交本帧渲染系统更新和 GPU 命令。
         bool rendererTick(float delta_time);
 
         /// 计算fps 数据。
@@ -56,17 +56,17 @@ namespace Piccolo
         float calculateDeltaTime();
 
     protected:
-        /// 记录m_is_quit 数据是否成立或启用。
+        /// 标记状态退出状态是否启用。
         bool m_is_quit {false};
 
-        /// 执行 now 对应的处理流程。
+        /// 返回单调时钟当前时间点。
         std::chrono::steady_clock::time_point m_last_tick_time_point {std::chrono::steady_clock::now()};
 
-        /// 保存当前对象使用的m_average_duration 数据。
+        /// 保存平均值帧时长。
         float m_average_duration {0.f};
-        /// 保存当前对象使用的帧。
+        /// 保存帧。
         int   m_frame_count {0};
-        /// 保存当前对象使用的m_fps 数据。
+        /// 保存帧率。
         int   m_fps {0};
     };
 

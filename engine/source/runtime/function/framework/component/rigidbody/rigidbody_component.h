@@ -17,7 +17,7 @@ namespace Piccolo
         /// 释放 RigidBodyComponent 实例所需的状态。
         ~RigidBodyComponent() override;
 
-        /// 执行 postLoadResource 对应的处理流程。
+        /// 资源反序列化后连接父对象，并创建组件运行时依赖。
         void postLoadResource(std::weak_ptr<GObject> parent_object) override;
 
         /// 更新当前对象。
@@ -34,10 +34,10 @@ namespace Piccolo
         void removeRigidBody();
 
         META(Enable)
-        /// 保存当前对象使用的m_rigidbody_res 数据。
+        /// 保存刚体资源。
         RigidBodyComponentRes m_rigidbody_res;
 
-        /// 保存当前对象使用的m_rigidbody_id 数据。
+        /// 保存ID。
         uint32_t m_rigidbody_id {0xffffffff};
     };
 } // namespace Piccolo

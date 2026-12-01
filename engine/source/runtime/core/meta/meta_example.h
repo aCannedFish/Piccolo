@@ -11,9 +11,9 @@ namespace Piccolo
         REFLECTION_BODY(BaseTest);
 
     public:
-        /// 保存当前对象使用的m_int 数据。
+        /// 保存整数字段。
         int               m_int;
-        /// 引用当前流程使用的m_int_vector 数据。
+        /// 持有整数字段向量的引用或句柄。
         std::vector<int*> m_int_vector;
     };
 
@@ -25,7 +25,7 @@ namespace Piccolo
 
     public:
         META(Enable)
-        /// 保存当前对象使用的m_char 数据。
+        /// 保存字符字段。
         char m_char;
     };
 
@@ -36,7 +36,7 @@ namespace Piccolo
         REFLECTION_BODY(Test2);
 
     public:
-        /// 保存当前流程维护的数组集合。
+        /// 保存数组集合。
         std::vector<Reflection::ReflectionPtr<BaseTest>> m_test_base_array;
     };
 } // namespace Piccolo

@@ -26,15 +26,15 @@ namespace Piccolo
     class RenderCamera;
     /// 封装 WindowUI 类型相关的数据和操作。
     class WindowUI;
-    /// 管理的生命周期、缓存与访问入口。
+    /// 管理调试图元缓存，并把本帧调试绘制命令提交到渲染管线。
     class DebugDrawManager;
 
     /// 保存渲染系统初始化时依赖的窗口与调试绘制管理器。
     struct RenderSystemInitInfo
     {
-        /// 引用当前流程使用的窗口系统。
+        /// 持有窗口系统的引用或句柄。
         std::shared_ptr<WindowSystem> window_system;
-        /// 引用当前流程使用的管理器。
+        /// 持有管理器的引用或句柄。
         std::shared_ptr<DebugDrawManager> debugdraw_manager;
     };
 
@@ -108,21 +108,21 @@ namespace Piccolo
         void clearForLevelReloading();
 
     private:
-        /// 保存当前对象使用的渲染管线类型。
+        /// 保存渲染管线类型。
         RENDER_PIPELINE_TYPE m_render_pipeline_type {RENDER_PIPELINE_TYPE::DEFERRED_PIPELINE};
 
-        /// 保存当前对象使用的上下文。
+        /// 保存上下文。
         RenderSwapContext m_swap_context;
 
-        /// 引用当前流程使用的m_rhi 数据。
+        /// 持有RHI 后端的引用或句柄。
         std::shared_ptr<RHI>                m_rhi;
-        /// 引用当前流程使用的渲染相机。
+        /// 持有渲染相机的引用或句柄。
         std::shared_ptr<RenderCamera>       m_render_camera;
-        /// 引用当前流程使用的渲染场景。
+        /// 持有渲染场景的引用或句柄。
         std::shared_ptr<RenderScene>        m_render_scene;
-        /// 引用当前流程使用的渲染资源。
+        /// 持有渲染资源的引用或句柄。
         std::shared_ptr<RenderResourceBase> m_render_resource;
-        /// 引用当前流程使用的渲染管线。
+        /// 持有渲染管线的引用或句柄。
         std::shared_ptr<RenderPipelineBase> m_render_pipeline;
 
         /// 消费交换缓冲中的资源、对象、相机和粒子变更，并更新渲染场景。

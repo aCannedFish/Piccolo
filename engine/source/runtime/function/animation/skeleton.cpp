@@ -48,7 +48,7 @@ namespace Piccolo
     {
         // 每条轨道独立限制采样帧；缺失轨道使用单位偏移。
         template<typename Value, typename Interpolator>
-        /// 执行 sampleTrack 对应的处理流程。
+        /// 采样track 数据。
         Value sampleTrack(const std::vector<Value>& keys,
                           float frame,
                           const Value& fallback,
@@ -71,7 +71,7 @@ namespace Piccolo
         applyLocalPose(sampleLocalPose(blend_state));
     }
 
-    /// 执行 sampleLocalPose 对应的处理流程。
+    /// 采样local_pose 数据。
     LocalPose Skeleton::sampleLocalPose(const BlendStateWithClipData& blend_state) const
     {
         std::vector<Vector3> positions(m_bone_count, Vector3::ZERO);
@@ -156,7 +156,7 @@ namespace Piccolo
         return pose;
     }
 
-    /// 执行 currentLocalPose 对应的处理流程。
+    /// 返回骨架当前所有骨骼的父空间局部姿态。
     LocalPose Skeleton::currentLocalPose() const
     {
         LocalPose pose(m_bone_count);
@@ -194,7 +194,7 @@ namespace Piccolo
         }
     }
 
-    /// 执行 solveLeg 对应的处理流程。
+    /// 求解leg 数据。
     void Skeleton::solveLeg(const LegBones& leg, const Vector3& target)
     {
         Bone& thigh = m_bones[leg.thigh];
@@ -246,7 +246,7 @@ namespace Piccolo
         }
     }
 
-    /// 执行 outputAnimationResult 对应的处理流程。
+    /// 输出动画结果。
     AnimationResult Skeleton::outputAnimationResult()
     {
         AnimationResult animation_result;

@@ -229,7 +229,7 @@ namespace Piccolo
         // special
         /// 定义所有分量为零的常量。
         static const Vector4 ZERO;
-        /// 保存当前对象使用的单位值。
+        /// 保存单位值。
         static const Vector4 UNIT_SCALE;
     };
 

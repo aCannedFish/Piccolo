@@ -17,33 +17,33 @@ namespace Piccolo
     class RenderCamera
     {
     public:
-        /// 保存当前对象使用的相机类型。
+        /// 保存相机类型。
         RenderCameraType m_current_camera_type {RenderCameraType::Editor};
 
-        /// 保存当前对象使用的Z 数据。
+        /// 保存Z 分量。
         static const Vector3 X, Y, Z;
 
-        /// 保存当前对象使用的位置。
+        /// 保存位置。
         Vector3    m_position {0.0f, 0.0f, 0.0f};
-        /// 保存当前对象使用的旋转。
+        /// 保存旋转。
         Quaternion m_rotation {Quaternion::IDENTITY};
-        /// 保存当前对象使用的旋转。
+        /// 保存旋转。
         Quaternion m_invRotation {Quaternion::IDENTITY};
-        /// 保存当前对象使用的m_znear 数据。
+        /// 保存近裁剪面。
         float      m_znear {1000.0f};
-        /// 保存当前对象使用的m_zfar 数据。
+        /// 保存远裁剪面。
         float      m_zfar {0.1f};
-        /// 保存当前对象使用的m_up_axis 数据。
+        /// 保存坐标轴。
         Vector3    m_up_axis {Z};
 
-        /// 保存当前对象使用的MIN_FOV 数据。
+        /// 保存最小值视场角。
         static constexpr float MIN_FOV {10.0f};
-        /// 保存当前对象使用的MAX_FOV 数据。
+        /// 保存最大值视场角。
         static constexpr float MAX_FOV {89.0f};
-        /// 保存当前对象使用的索引。
+        /// 保存索引。
         static constexpr int   MAIN_VIEW_MATRIX_INDEX {0};
 
-        /// 保存当前流程维护的m_view_matrices 数据集合。
+        /// 保存图像视图矩阵集合。
         std::vector<Matrix4x4> m_view_matrices {Matrix4x4::IDENTITY};
 
         /// 设置相机类型。
@@ -55,9 +55,9 @@ namespace Piccolo
         void move(Vector3 delta);
         /// 旋转当前对象。
         void rotate(Vector2 delta);
-        /// 执行 zoom 对应的处理流程。
+        /// 调整相机视场角并限制在合法范围。
         void zoom(float offset);
-        /// 执行 lookAt 对应的处理流程。
+        /// 设置观察at 数据。
         void lookAt(const Vector3& position, const Vector3& target, const Vector3& up);
 
         /// 设置aspect 数据。
@@ -65,16 +65,16 @@ namespace Piccolo
         /// 设置fovx 数据。
         void setFOVx(float fovx) { m_fovx = fovx; }
 
-        /// 执行 position 对应的处理流程。
+        /// 返回相机或节点当前位置。
         Vector3    position() const { return m_position; }
-        /// 执行 rotation 对应的处理流程。
+        /// 返回当前旋转四元数。
         Quaternion rotation() const { return m_rotation; }
 
-        /// 执行 forward 对应的处理流程。
+        /// 返回相机当前的前方向。
         Vector3   forward() const { return (m_invRotation * Y); }
-        /// 执行 up 对应的处理流程。
+        /// 返回相机当前的上方向。
         Vector3   up() const { return (m_invRotation * Z); }
-        /// 执行 right 对应的处理流程。
+        /// 返回相机当前的右方向。
         Vector3   right() const { return (m_invRotation * X); }
         /// 返回fov 数据。
         Vector2   getFOV() const { return {m_fovx, m_fovy}; }
@@ -88,14 +88,14 @@ namespace Piccolo
         float     getFovYDeprecated() const { return m_fovy; }
 
     protected:
-        /// 保存当前对象使用的m_aspect 数据。
+        /// 保存宽高比。
         float m_aspect {0.f};
-        /// 执行 Degree 对应的处理流程。
+        /// 以角度制构造角度值。
         float m_fovx {Degree(89.f).valueDegrees()};
-        /// 保存当前对象使用的m_fovy 数据。
+        /// 保存垂直视场角。
         float m_fovy {0.f};
 
-        /// 保存当前对象使用的m_view_matrix_mutex 数据。
+        /// 保存图像视图互斥量。
         std::mutex m_view_matrix_mutex;
     };
 

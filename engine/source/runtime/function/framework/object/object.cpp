@@ -17,7 +17,7 @@
 
 namespace Piccolo
 {
-    /// 执行 shouldComponentTick 对应的处理流程。
+    /// 检查是否需要组件。
     bool shouldComponentTick(std::string component_type_name)
     {
         if (g_is_editor_mode)

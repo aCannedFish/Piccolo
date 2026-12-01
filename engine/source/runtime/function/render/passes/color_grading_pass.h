@@ -7,9 +7,9 @@ namespace Piccolo
     /// 保存渲染 Pass所需的配置与运行数据。
     struct ColorGradingPassInitInfo : RenderPassInitInfo
     {
-        /// 引用当前流程使用的渲染渲染 Pass。
+        /// 持有RenderPass的引用或句柄。
         RHIRenderPass* render_pass;
-        /// 引用当前流程使用的输入附件。
+        /// 持有输入附件的引用或句柄。
         RHIImageView* input_attachment;
     };
 

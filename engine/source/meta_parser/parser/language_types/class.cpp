@@ -37,17 +37,17 @@ Class::Class(const Cursor& cursor, const Namespace& current_namespace) :
     }
 }
 
-/// 执行 shouldCompile 对应的处理流程。
+/// 检查是否需要compile 数据。
 bool Class::shouldCompile(void) const { return shouldCompileFields()|| shouldCompileMethods(); }
 
-/// 执行 shouldCompileFields 对应的处理流程。
+/// 检查是否需要compile_fields 数据。
 bool Class::shouldCompileFields(void) const
 {
     return m_meta_data.getFlag(NativeProperty::All) || m_meta_data.getFlag(NativeProperty::Fields) ||
            m_meta_data.getFlag(NativeProperty::WhiteListFields);
 }
 
-/// 执行 shouldCompileMethods 对应的处理流程。
+/// 检查是否需要compile_methods 数据。
 bool Class::shouldCompileMethods(void) const{
     
     return m_meta_data.getFlag(NativeProperty::All) || m_meta_data.getFlag(NativeProperty::Methods) ||

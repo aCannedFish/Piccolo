@@ -24,18 +24,18 @@ namespace Piccolo
         REFLECTION_BODY(RigidBodyShape);
 
     public:
-        /// 保存当前对象使用的全局变换。
+        /// 保存全局变换。
         Transform          m_global_transform;
-        /// 保存当前对象使用的m_bounding_box 数据。
+        /// 保存包围盒包围盒。
         AxisAlignedBox     m_bounding_box;
-        /// 保存当前对象使用的类型。
+        /// 保存类型。
         RigidBodyShapeType m_type {RigidBodyShapeType::invalid};
 
         META(Enable)
-        /// 保存当前对象使用的变换。
+        /// 保存变换。
         Transform m_local_transform;
         META(Enable)
-        /// 保存当前对象使用的m_geometry 数据。
+        /// 保存几何形状。
         Reflection::ReflectionPtr<Geometry> m_geometry;
 
         /// 构造 RigidBodyShape 实例所需的状态。
@@ -54,11 +54,11 @@ namespace Piccolo
         REFLECTION_BODY(RigidBodyComponentRes);
 
     public:
-        /// 保存当前流程维护的m_shapes 数据集合。
+        /// 保存碰撞形状集合。
         std::vector<RigidBodyShape> m_shapes;
-        /// 保存当前对象使用的m_inverse_mass 数据。
+        /// 保存逆变换。
         float                       m_inverse_mass;
-        /// 保存当前对象使用的类型。
+        /// 保存类型。
         int                         m_actor_type;
     };
 } // namespace Piccolo

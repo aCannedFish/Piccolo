@@ -22,7 +22,7 @@ namespace Piccolo
         /// 构造 MeshComponent 实例所需的状态。
         MeshComponent() {};
 
-        /// 执行 postLoadResource 对应的处理流程。
+        /// 资源反序列化后连接父对象，并创建组件运行时依赖。
         void postLoadResource(std::weak_ptr<GObject> parent_object) override;
 
         /// 返回raw_meshes 数据。
@@ -33,10 +33,10 @@ namespace Piccolo
 
     private:
         META(Enable)
-        /// 保存当前对象使用的网格。
+        /// 保存网格。
         MeshComponentRes m_mesh_res;
 
-        /// 保存当前流程维护的m_raw_meshes 数据集合。
+        /// 保存原始网格网格集合。
         std::vector<GameObjectPartDesc> m_raw_meshes;
     };
 } // namespace Piccolo

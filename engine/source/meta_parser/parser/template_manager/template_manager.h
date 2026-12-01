@@ -1,6 +1,6 @@
 #pragma once
 #include "common/precompiled.h"
-/// 管理的生命周期、缓存与访问入口。
+/// 缓存 Mustache 模板文本，并按模板名提供渲染入口。
 class TemplateManager
 {
 public:
@@ -15,7 +15,7 @@ public:
     /// 加载templates 数据。
     void loadTemplates(std::string path, std::string template_name);
 
-    /// 执行 renderByTemplate 对应的处理流程。
+    /// 使用指定 Mustache 模板和数据生成源码文本。
     std::string renderByTemplate(std::string template_name, Mustache::data& template_data);
 
 private:
@@ -25,6 +25,6 @@ private:
     TemplateManager(const TemplateManager&);
     /// 执行该类型定义的运算，并返回运算结果。
     TemplateManager&                             operator=(const TemplateManager&);
-    /// 保存当前流程维护的m_template_pool 数据集合。
+    /// 保存资源池集合。
     std::unordered_map<std::string, std::string> m_template_pool;
 };

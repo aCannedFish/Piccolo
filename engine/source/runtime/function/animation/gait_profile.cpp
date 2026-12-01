@@ -8,7 +8,7 @@ namespace Piccolo
 {
     namespace
     {
-        /// 执行 wrapPhase 对应的处理流程。
+        /// 把任意相位折返到零到一的循环区间。
         float wrapPhase(float phase) { return phase - std::floor(phase); }
 
         /// 查找bone 数据。
@@ -25,7 +25,7 @@ namespace Piccolo
         }
     } // namespace
 
-    /// 执行 resolve 对应的处理流程。
+    /// 按骨骼名称解析双足骨架索引并验证父子关系。
     bool BipedRig::resolve(const Skeleton& skeleton)
     {
         pelvis = findBone(skeleton, "biped Pelvis");
@@ -50,7 +50,7 @@ namespace Piccolo
         return pelvis >= 0;
     }
 
-    /// 执行 measureFeet 对应的处理流程。
+    /// 读取骨架当前骨盆、脚踝和脚趾的模型空间位置。
     FootFrame measureFeet(const Skeleton& skeleton, const BipedRig& rig)
     {
         FootFrame   frame;
@@ -138,7 +138,7 @@ namespace Piccolo
         has_cycle = marked_feet == 2 && separation > 0.1f && separation < 0.9f && cycle_distance > 0.05f;
     }
 
-    /// 执行 clipPhase 对应的处理流程。
+    /// 把公共步态相位映射到片段自身相位。
     float GaitProfile::clipPhase(float gait_phase) const
     {
         const float split = wrapPhase(touchdown[1] - touchdown[0]);
@@ -150,7 +150,7 @@ namespace Piccolo
         return wrapPhase(touchdown[1] + (2.f * t - 1.f) * (1.f - split));
     }
 
-    /// 执行 gaitPhase 对应的处理流程。
+    /// 把片段相位转换为左右触地对齐的公共步态相位。
     float GaitProfile::gaitPhase(float clip_phase) const
     {
         const float split = wrapPhase(touchdown[1] - touchdown[0]);
@@ -162,14 +162,14 @@ namespace Piccolo
         return 0.5f + 0.5f * (t - split) / (1.f - split);
     }
 
-    /// 执行 frameAt 对应的处理流程。
+    /// 返回最接近指定相位的足部采样帧。
     const FootFrame& GaitProfile::frameAt(float phase) const
     {
         const size_t index = static_cast<size_t>(std::round(std::clamp(phase, 0.f, 1.f) * (frames.size() - 1)));
         return frames[index];
     }
 
-    /// 执行 closestEntry 对应的处理流程。
+    /// 查找与当前骨盆和足部姿态最接近的片段入口。
     float GaitProfile::closestEntry(const FootFrame& current, float last_phase) const
     {
         float  best_cost = std::numeric_limits<float>::max();

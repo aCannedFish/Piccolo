@@ -10,7 +10,7 @@ namespace Piccolo
     /// 保存UIPassInitInfo 数据所需的配置与运行数据。
     struct UIPassInitInfo : RenderPassInitInfo
     {
-        /// 引用当前流程使用的渲染渲染 Pass。
+        /// 持有RenderPass的引用或句柄。
         RHIRenderPass* render_pass;
     };
 
@@ -30,7 +30,7 @@ namespace Piccolo
         void uploadFonts();
 
     private:
-        /// 引用当前流程使用的窗口界面。
+        /// 持有窗口界面的引用或句柄。
         WindowUI* m_window_ui;
     };
 } // namespace Piccolo

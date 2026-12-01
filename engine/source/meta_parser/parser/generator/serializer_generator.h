@@ -14,7 +14,7 @@ namespace Generator
         /// 生成当前对象。
         virtual int generate(std::string path, SchemaMoudle schema) override;
 
-        /// 执行 finish 对应的处理流程。
+        /// 完成当前对象。
         virtual void finish() override;
 
         /// 释放 SerializerGenerator 实例所需的状态。
@@ -28,9 +28,9 @@ namespace Generator
         virtual std::string processFileName(std::string path) override;
 
     private:
-        /// 保存当前对象使用的m_class_defines 数据。
+        /// 保存类。
         Mustache::data m_class_defines {Mustache::data::type::list};
-        /// 保存当前对象使用的m_include_headfiles 数据。
+        /// 保存include 列表头文件。
         Mustache::data m_include_headfiles {Mustache::data::type::list};
     };
 } // namespace Generator

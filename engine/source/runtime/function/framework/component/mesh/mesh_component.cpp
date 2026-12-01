@@ -13,7 +13,7 @@
 
 namespace Piccolo
 {
-    /// 执行 postLoadResource 对应的处理流程。
+    /// 资源反序列化后连接父对象，并创建组件运行时依赖。
     void MeshComponent::postLoadResource(std::weak_ptr<GObject> parent_object)
     {
         m_parent_object = parent_object;

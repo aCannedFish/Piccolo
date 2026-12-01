@@ -8,7 +8,7 @@ namespace Piccolo
     class DebugDrawContext
     {
     public:
-        /// 引用当前流程使用的m_debug_draw_groups 数据。
+        /// 持有调试状态绘制参数的引用或句柄。
         std::vector<DebugDrawGroup*> m_debug_draw_groups;
         /// 尝试处理get_or_create_debug_draw_group 数据。
         DebugDrawGroup* tryGetOrCreateDebugDrawGroup(const std::string& name);
@@ -18,7 +18,7 @@ namespace Piccolo
         void tick(float delta_time);
     
     private:
-        /// 保存当前对象使用的m_mutex 数据。
+        /// 保存互斥量。
         std::mutex m_mutex;
         /// 移除dead_primitives 数据。
         void removeDeadPrimitives(float delta_time);

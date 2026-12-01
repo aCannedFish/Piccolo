@@ -30,7 +30,7 @@ namespace Piccolo
         /// 构造 CameraComponent 实例所需的状态。
         CameraComponent() = default;
 
-        /// 执行 postLoadResource 对应的处理流程。
+        /// 资源反序列化后连接父对象，并创建组件运行时依赖。
         void postLoadResource(std::weak_ptr<GObject> parent_object) override;
 
         /// 更新当前对象。
@@ -54,20 +54,20 @@ namespace Piccolo
         void tickFreeCamera(float delta_time);
 
         META(Enable)
-        /// 保存当前对象使用的相机。
+        /// 保存相机。
         CameraComponentRes m_camera_res;
 
-        /// 保存当前对象使用的相机。
+        /// 保存相机。
         CameraMode m_camera_mode {CameraMode::invalid};
 
-        /// 保存当前对象使用的位置。
+        /// 保存位置。
         Vector3 m_position;
 
-        /// 保存当前对象使用的m_forward 数据。
+        /// 保存前方向。
         Vector3 m_forward {Vector3::NEGATIVE_UNIT_Y};
-        /// 保存当前对象使用的m_up 数据。
+        /// 保存上方向。
         Vector3 m_up {Vector3::UNIT_Z};
-        /// 保存当前对象使用的m_left 数据。
+        /// 保存左方向。
         Vector3 m_left {Vector3::UNIT_X};
     };
 } // namespace Piccolo

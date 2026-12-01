@@ -25,7 +25,7 @@ namespace Piccolo
         /// 释放 Box 实例所需的状态。
         ~Box() override {}
 
-        /// 保存当前对象使用的半尺寸。
+        /// 保存半尺寸。
         Vector3 m_half_extents {0.5f, 0.5f, 0.5f};
     };
 
@@ -38,7 +38,7 @@ namespace Piccolo
     public:
         /// 释放 Sphere 实例所需的状态。
         ~Sphere() override {}
-        /// 保存当前对象使用的m_radius 数据。
+        /// 保存半径。
         float m_radius {0.5f};
     };
 
@@ -51,9 +51,9 @@ namespace Piccolo
     public:
         /// 释放 Capsule 实例所需的状态。
         ~Capsule() override {}
-        /// 保存当前对象使用的m_radius 数据。
+        /// 保存半径。
         float m_radius {0.3f};
-        /// 保存当前对象使用的半尺寸。
+        /// 保存半尺寸。
         float m_half_height {0.7f};
     };
 } // namespace Piccolo

@@ -13,13 +13,13 @@ namespace Piccolo
     class ParticleEmitterIDAllocator
     {
     public:
-        /// 执行 alloc 对应的处理流程。
+        /// 分配当前对象。
         static ParticleEmitterID alloc();
         /// 重置当前对象。
         static void reset();
 
     private:
-        /// 保存当前对象使用的m_next_id 数据。
+        /// 保存下一个值ID。
         static std::atomic<ParticleEmitterID> m_next_id;
     };
 } // namespace Piccolo

@@ -14,15 +14,15 @@ namespace Piccolo
         REFLECTION_BODY(RawBone);
 
     public:
-        /// 保存当前对象使用的name 数据。
+        /// 保存名称。
         std::string name;
-        /// 保存当前对象使用的索引。
+        /// 保存索引。
         int         index {0};
-        /// 保存当前对象使用的binding_pose 数据。
+        /// 保存绑定。
         Transform   binding_pose;
-        /// 保存当前对象使用的tpose_matrix 数据。
+        /// 保存T Pose。
         Matrix4x4_  tpose_matrix;
-        /// 保存当前对象使用的索引。
+        /// 保存索引。
         int         parent_index {-1};
     };
 
@@ -33,10 +33,10 @@ namespace Piccolo
         REFLECTION_BODY(SkeletonData);
 
     public:
-        /// 保存当前流程维护的映射表集合。
+        /// 保存映射表集合。
         std::vector<RawBone> bones_map;
         bool                 is_flat = false; //"bone.index" equals index in bones_map
-        /// 保存当前对象使用的索引。
+        /// 保存索引。
         int                  root_index;
         bool in_topological_order = false; // TODO: if not in topological order, we need to topology sort in skeleton
                                            // build process

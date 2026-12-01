@@ -13,11 +13,11 @@ namespace Piccolo
         REFLECTION_BODY(Transform);
 
     public:
-        /// 保存当前对象使用的位置。
+        /// 保存位置。
         Vector3    m_position {Vector3::ZERO};
         /// 保存当前变换的三轴缩放。
         Vector3    m_scale {Vector3::UNIT_SCALE};
-        /// 保存当前对象使用的旋转。
+        /// 保存旋转。
         Quaternion m_rotation {Quaternion::IDENTITY};
 
         /// 构造 Transform 实例所需的状态。

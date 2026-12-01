@@ -21,7 +21,7 @@ namespace
         ~TestReflection() { Reflection::TypeMetaRegister::metaUnregister(); }
     };
 
-    /// 执行 testJumpModes 对应的处理流程。
+    /// 验证 JumpModes 对应的回归场景和边界行为。
     void testJumpModes()
     {
         MotorComponentRes resource;
@@ -40,7 +40,7 @@ namespace
         requireNear(MotorComponent::calculateJumpInitialSpeed(resource, 9.8f), 0.f, "Negative height disables takeoff");
     }
 
-    /// 执行 testReflectionAndSerialization 对应的处理流程。
+    /// 验证 ReflectionAndSerialization 对应的回归场景和边界行为。
     void testReflectionAndSerialization()
     {
         MotorComponentRes resource;
@@ -68,7 +68,7 @@ namespace
         PICCOLO_REFLECTION_DELETE(resource.m_controller_config);
     }
 
-    /// 执行 testLegacyResource 对应的处理流程。
+    /// 验证 LegacyResource 对应的回归场景和边界行为。
     void testLegacyResource()
     {
         MotorComponentRes resource;
@@ -79,7 +79,7 @@ namespace
                     std::sqrt(29.4f),
                     "Old jump height is preserved");
     }
-    /// 执行 testEmptyControllerRoundTrip 对应的处理流程。
+    /// 验证 EmptyControllerRoundTrip 对应的回归场景和边界行为。
     void testEmptyControllerRoundTrip()
     {
         MotorComponentRes resource;
@@ -98,7 +98,7 @@ namespace
     }
 } // namespace
 
-/// 执行 main 对应的处理流程。
+/// 解析启动参数并执行该可执行程序的主流程。
 int main()
 {
     try

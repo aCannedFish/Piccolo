@@ -18,7 +18,7 @@
 
 namespace Piccolo
 {
-    /// 执行 freeUpBatch 对应的处理流程。
+    /// 释放up_batch 数据。
     void ParticleEmitterBufferBatch::freeUpBatch(std::shared_ptr<RHI> rhi)
     {
         rhi->freeMemory(m_counter_host_memory);
@@ -1985,7 +1985,7 @@ namespace Piccolo
         m_render_command_buffer = command_buffer;
     }
 
-    /// 设置渲染渲染 Pass。
+    /// 设置RenderPass。
     void ParticlePass::setRenderPassHandle(RHIRenderPass* render_pass) { m_render_pass = render_pass; }
 
     /// 设置tick_indices 数据。

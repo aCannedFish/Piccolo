@@ -33,7 +33,7 @@ namespace Piccolo
     {
 
     }
-    /// 配置渲染渲染 Pass。
+    /// 配置RenderPass。
     void DebugDrawPipeline::setupRenderPass()
     {
         RHIAttachmentDescription color_attachment_description{};
@@ -319,7 +319,7 @@ namespace Piccolo
         m_rhi->destroyShaderModule(frag_shader_module);
     }
 
-    /// 执行 destory 对应的处理流程。
+    /// 销毁该对象持有的运行时资源。
     void DebugDrawPipeline::destory()
     {
         

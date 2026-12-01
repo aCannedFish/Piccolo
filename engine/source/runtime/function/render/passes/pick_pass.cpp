@@ -31,7 +31,7 @@ namespace Piccolo
         setupPipelines();
         setupDescriptorSet();
     }
-    /// 执行 postInitialize 对应的处理流程。
+    /// 依赖 Pass 初始化完成后，补充需要延后绑定的资源。
     void PickPass::postInitialize() {}
     /// 准备渲染 Pass。
     void PickPass::preparePassData(std::shared_ptr<RenderResourceBase> render_resource)
@@ -72,7 +72,7 @@ namespace Piccolo
                                1,
                                m_framebuffer.attachments[0].view);
     }
-    /// 配置渲染渲染 Pass。
+    /// 配置RenderPass。
     void PickPass::setupRenderPass()
     {
         RHIAttachmentDescription color_attachment_description {};
@@ -424,7 +424,7 @@ namespace Piccolo
         setupAttachments();
         setupFramebuffer();
     }
-    /// 执行 pick 对应的处理流程。
+    /// 读取拾取附件中指定 UV 的实例 ID。
     uint32_t PickPass::pick(const Vector2& picked_uv)
     {
         uint32_t pixel_x =

@@ -17,13 +17,13 @@ namespace Piccolo
     class AnimationManager
     {
     private:
-        /// 引用当前流程使用的骨架。
+        /// 持有骨架的引用或句柄。
         static std::map<std::string, std::shared_ptr<SkeletonData>>  m_skeleton_definition_cache;
-        /// 引用当前流程使用的动画。
+        /// 持有动画的引用或句柄。
         static std::map<std::string, std::shared_ptr<AnimationClip>> m_animation_data_cache;
-        /// 引用当前流程使用的动画骨架映射表。
+        /// 持有动画骨架映射表的引用或句柄。
         static std::map<std::string, std::shared_ptr<AnimSkelMap>>   m_animation_skeleton_map_cache;
-        /// 引用当前流程使用的骨架。
+        /// 持有骨架的引用或句柄。
         static std::map<std::string, std::shared_ptr<BoneBlendMask>> m_skeleton_mask_cache;
 
     public:

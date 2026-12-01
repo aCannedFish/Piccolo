@@ -10,7 +10,7 @@
 
 namespace Piccolo
 {
-    /// 管理的生命周期、缓存与访问入口。
+    /// 管理调试绘制上下文、GPU 管线和各交换链图像的 framebuffer。
     class DebugDrawManager
     {
     public:
@@ -22,7 +22,7 @@ namespace Piccolo
         void setupPipelines();
         /// 准备渲染 Pass。
         void preparePassData(std::shared_ptr<RenderResourceBase> render_resource);
-        /// 执行 destory 对应的处理流程。
+        /// 销毁该对象持有的运行时资源。
         void destory();
         /// 清理当前对象。
         void clear();
@@ -39,7 +39,7 @@ namespace Piccolo
         ~DebugDrawManager() { destory(); }
 
     private:
-        /// 执行 swapDataToRender 对应的处理流程。
+        /// 交换渲染。
         void swapDataToRender();
         /// 绘制对象。
         void drawDebugObject(uint32_t current_swapchain_image_index);
@@ -50,54 +50,55 @@ namespace Piccolo
         /// 绘制帧对象。
         void drawWireFrameObject(uint32_t current_swapchain_image_index);
         
-        /// 保存当前对象使用的m_mutex 数据。
+        /// 保存互斥量。
         std::mutex m_mutex;
-        /// 引用当前流程使用的nullptr 数据。
+        /// 持有RHI 后端的引用或句柄。
         std::shared_ptr<RHI> m_rhi = nullptr;
+        /// 引用当前流程使用的调试状态绘制参数管线。
         DebugDrawPipeline* m_debug_draw_pipeline[DebugDrawPipelineType::_debug_draw_pipeline_type_count] = {};
         
-        /// 引用当前流程使用的nullptr 数据。
+        /// 持有缓冲区分配器的引用或句柄。
         DebugDrawAllocator* m_buffer_allocator = nullptr;
 
-        /// 保存当前对象使用的上下文。
+        /// 保存上下文。
         DebugDrawContext m_debug_draw_context;
 
-        /// 保存当前对象使用的渲染。
+        /// 保存渲染。
         DebugDrawGroup m_debug_draw_group_for_render;
 
-        /// 引用当前流程使用的nullptr 数据。
+        /// 持有字体的引用或句柄。
         DebugDrawFont* m_font = nullptr;
 
-        /// 保存当前对象使用的m_proj_view_matrix 数据。
+        /// 保存图像视图。
         Matrix4x4 m_proj_view_matrix;
         
-        /// 保存当前对象使用的m_point_start_offset 数据。
+        /// 保存起始位置偏移集合。
         size_t m_point_start_offset;
-        /// 保存当前对象使用的m_point_end_offset 数据。
+        /// 保存偏移集合。
         size_t m_point_end_offset;
-        /// 保存当前对象使用的m_line_start_offset 数据。
+        /// 保存行号起始位置偏移集合。
         size_t m_line_start_offset;
-        /// 保存当前对象使用的m_line_end_offset 数据。
+        /// 保存行号偏移集合。
         size_t m_line_end_offset;
-        /// 保存当前对象使用的m_triangle_start_offset 数据。
+        /// 保存三角形起始位置偏移集合。
         size_t m_triangle_start_offset;
-        /// 保存当前对象使用的m_triangle_end_offset 数据。
+        /// 保存三角形偏移集合。
         size_t m_triangle_end_offset;
-        /// 保存当前对象使用的m_no_depth_test_point_start_offset 数据。
+        /// 保存起始位置偏移集合。
         size_t m_no_depth_test_point_start_offset;
-        /// 保存当前对象使用的m_no_depth_test_point_end_offset 数据。
+        /// 保存偏移集合。
         size_t m_no_depth_test_point_end_offset;
-        /// 保存当前对象使用的m_no_depth_test_line_start_offset 数据。
+        /// 保存行号起始位置偏移集合。
         size_t m_no_depth_test_line_start_offset;
-        /// 保存当前对象使用的m_no_depth_test_line_end_offset 数据。
+        /// 保存行号偏移集合。
         size_t m_no_depth_test_line_end_offset;
-        /// 保存当前对象使用的m_no_depth_test_triangle_start_offset 数据。
+        /// 保存三角形起始位置偏移集合。
         size_t m_no_depth_test_triangle_start_offset;
-        /// 保存当前对象使用的m_no_depth_test_triangle_end_offset 数据。
+        /// 保存三角形偏移集合。
         size_t m_no_depth_test_triangle_end_offset;
-        /// 保存当前对象使用的m_text_start_offset 数据。
+        /// 保存文本起始位置偏移集合。
         size_t m_text_start_offset;
-        /// 保存当前对象使用的m_text_end_offset 数据。
+        /// 保存文本偏移集合。
         size_t m_text_end_offset;
     };
 

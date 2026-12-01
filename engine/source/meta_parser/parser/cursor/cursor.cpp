@@ -75,5 +75,5 @@ Cursor::List Cursor::getChildren(void) const
     return children;
 }
 
-/// 执行 visitChildren 对应的处理流程。
+/// 遍历children 数据。
 void Cursor::visitChildren(Visitor visitor, void* data) { clang_visitChildren(m_handle, visitor, data); }

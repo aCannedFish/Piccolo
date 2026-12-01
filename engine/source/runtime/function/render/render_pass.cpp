@@ -18,10 +18,10 @@ namespace Piccolo
     /// 绘制当前对象。
     void RenderPass::draw() {}
 
-    /// 执行 postInitialize 对应的处理流程。
+    /// 依赖 Pass 初始化完成后，补充需要延后绑定的资源。
     void RenderPass::postInitialize() {}
 
-    /// 返回渲染渲染 Pass。
+    /// 返回RenderPass。
     RHIRenderPass* RenderPass::getRenderPass() const { return m_framebuffer.render_pass; }
 
     /// 返回帧缓冲图像。

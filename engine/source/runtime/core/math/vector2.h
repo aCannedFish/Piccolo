@@ -392,15 +392,15 @@ namespace Piccolo
         // special points
         /// 定义所有分量为零的常量。
         static const Vector2 ZERO;
-        /// 保存当前对象使用的单位值。
+        /// 保存单位值。
         static const Vector2 UNIT_X;
-        /// 保存当前对象使用的单位值。
+        /// 保存单位值。
         static const Vector2 UNIT_Y;
-        /// 保存当前对象使用的单位值。
+        /// 保存单位值。
         static const Vector2 NEGATIVE_UNIT_X;
-        /// 保存当前对象使用的单位值。
+        /// 保存单位值。
         static const Vector2 NEGATIVE_UNIT_Y;
-        /// 保存当前对象使用的单位值。
+        /// 保存单位值。
         static const Vector2 UNIT_SCALE;
     };
 

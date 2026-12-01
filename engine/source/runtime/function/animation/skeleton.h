@@ -21,11 +21,11 @@ namespace Piccolo
     class Skeleton
     {
     private:
-        /// 记录m_is_flat 数据是否成立或启用。
+        /// 标记状态扁平骨架标记是否启用。
         bool  m_is_flat {false};
-        /// 保存当前对象使用的m_bone_count 数据。
+        /// 保存数量。
         int   m_bone_count {0};
-        /// 引用当前流程使用的m_bones 数据。
+        /// 持有骨骼的引用或句柄。
         Bone* m_bones {nullptr};
 
     public:
@@ -36,16 +36,16 @@ namespace Piccolo
         void            buildSkeleton(const SkeletonData& skeleton_definition);
         /// 应用动画。
         void            applyAnimation(const BlendStateWithClipData& blend_state);
-        /// 执行 sampleLocalPose 对应的处理流程。
+        /// 采样local_pose 数据。
         LocalPose sampleLocalPose(const BlendStateWithClipData& blend_state) const;
-        /// 执行 currentLocalPose 对应的处理流程。
+        /// 返回骨架当前所有骨骼的父空间局部姿态。
         LocalPose currentLocalPose() const;
         /// 应用local_pose 数据。
         void applyLocalPose(const LocalPose& pose);
         // Aim the thigh and calf at a model-space ankle target, retaining foot orientation.
-        /// 执行 solveLeg 对应的处理流程。
+        /// 求解leg 数据。
         void solveLeg(const LegBones& leg, const Vector3& target);
-        /// 执行 outputAnimationResult 对应的处理流程。
+        /// 输出动画结果。
         AnimationResult outputAnimationResult();
         /// 重置骨架。
         void            resetSkeleton();

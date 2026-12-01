@@ -11,7 +11,7 @@ namespace Piccolo
         REFLECTION_BODY(CameraParameter);
 
     public:
-        /// 保存当前对象使用的m_fov 数据。
+        /// 保存视场角。
         float m_fov {50.f};
 
         /// 释放 CameraParameter 实例所需的状态。
@@ -25,7 +25,7 @@ namespace Piccolo
         REFLECTION_BODY(FirstPersonCameraParameter);
 
     public:
-        /// 保存当前对象使用的m_vertical_offset 数据。
+        /// 保存竖直运动偏移集合。
         float m_vertical_offset {0.6f};
     };
 
@@ -37,14 +37,14 @@ namespace Piccolo
 
     public:
         META(Enable)
-        /// 保存当前对象使用的m_horizontal_offset 数据。
+        /// 保存水平运动偏移集合。
         float m_horizontal_offset {3.f};
         META(Enable)
-        /// 保存当前对象使用的m_vertical_offset 数据。
+        /// 保存竖直运动偏移集合。
         float      m_vertical_offset {2.5f};
-        /// 保存当前对象使用的m_cursor_pitch 数据。
+        /// 保存Cursor俯仰角。
         Quaternion m_cursor_pitch;
-        /// 保存当前对象使用的m_cursor_yaw 数据。
+        /// 保存Cursor偏航角。
         Quaternion m_cursor_yaw;
     };
 
@@ -55,7 +55,7 @@ namespace Piccolo
         REFLECTION_BODY(FreeCameraParameter);
 
     public:
-        /// 保存当前对象使用的m_speed 数据。
+        /// 保存速度。
         float m_speed {1.f};
     };
 
@@ -66,7 +66,7 @@ namespace Piccolo
         REFLECTION_BODY(CameraComponentRes);
 
     public:
-        /// 保存当前对象使用的m_parameter 数据。
+        /// 保存相机参数。
         Reflection::ReflectionPtr<CameraParameter> m_parameter;
 
         /// 构造 CameraComponentRes 实例所需的状态。

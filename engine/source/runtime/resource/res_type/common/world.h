@@ -12,15 +12,15 @@ namespace Piccolo
 
     public:
         // world name
-        /// 保存当前对象使用的m_name 数据。
+        /// 保存名称。
         std::string              m_name;
 
         // all level urls for this world
-        /// 保存当前流程维护的关卡集合。
+        /// 保存关卡集合。
         std::vector<std::string> m_level_urls;
 
         // the default level for this world, which should be first loading level
-        /// 保存当前对象使用的关卡。
+        /// 保存关卡。
         std::string m_default_level_url;
     };
 } // namespace Piccolo

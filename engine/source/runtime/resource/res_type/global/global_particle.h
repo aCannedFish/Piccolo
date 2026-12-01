@@ -16,19 +16,19 @@ namespace Piccolo
         GlobalParticleRes() {}
 
         META(Enable)
-        /// 保存当前对象使用的m_emit_gap 数据。
+        /// 保存发射。
         int         m_emit_gap;
-        /// 保存当前对象使用的m_emit_count 数据。
+        /// 保存发射数量。
         int         m_emit_count;
-        /// 保存当前对象使用的m_time_step 数据。
+        /// 保存时间步长。
         float       m_time_step;
-        /// 保存当前对象使用的m_max_life 数据。
+        /// 保存最大值生命周期。
         float       m_max_life;
-        /// 保存当前对象使用的m_gravity 数据。
+        /// 保存重力。
         Vector3     m_gravity;
-        /// 保存当前对象使用的粒子纹理。
+        /// 保存粒子纹理。
         std::string m_particle_billboard_texture_path;
-        /// 保存当前对象使用的纹理。
+        /// 保存纹理。
         std::string m_piccolo_logo_texture_path;
     };
 } // namespace Piccolo

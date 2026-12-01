@@ -18,7 +18,7 @@ public:
 private:
     typedef std::pair<std::string, std::string> Property;
 
-    /// 保存当前流程维护的m_properties 数据集合。
+    /// 保存属性表集合。
     std::unordered_map<std::string, std::string> m_properties;
 
 private:

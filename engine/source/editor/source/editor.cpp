@@ -53,7 +53,7 @@ namespace Piccolo
     /// 清理当前对象。
     void PiccoloEditor::clear() { g_editor_global_context.clear(); }
 
-    /// 执行 run 对应的处理流程。
+    /// 进入主循环，持续更新逻辑和渲染，直到收到退出请求。
     void PiccoloEditor::run()
     {
         assert(m_engine_runtime);

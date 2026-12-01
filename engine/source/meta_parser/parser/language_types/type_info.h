@@ -28,20 +28,20 @@ public:
     Cursor& getCurosr();
 
 protected:
-    /// 保存当前对象使用的元数据。
+    /// 保存元数据。
     MetaInfo m_meta_data;
 
-    /// 记录m_enabled 数据是否成立或启用。
+    /// 标记启用状态是否启用。
     bool m_enabled;
 
-    /// 保存当前对象使用的m_alias_cn 数据。
+    /// 保存别名中文名。
     std::string m_alias_cn;
 
-    /// 保存当前对象使用的m_namespace 数据。
+    /// 保存命名空间。
     Namespace m_namespace;
 
 private:
     // cursor that represents the root of this language type
-    /// 保存当前对象使用的m_root_cursor 数据。
+    /// 保存根目录Cursor。
     Cursor m_root_cursor;
 };

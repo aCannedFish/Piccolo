@@ -11,11 +11,11 @@ namespace Piccolo
         REFLECTION_BODY(SubMeshRes);
 
     public:
-        /// 保存当前对象使用的文件。
+        /// 保存文件。
         std::string m_obj_file_ref;
-        /// 保存当前对象使用的变换。
+        /// 保存变换。
         Transform   m_transform;
-        /// 保存当前对象使用的材质。
+        /// 保存材质。
         std::string m_material;
     };
 
@@ -26,7 +26,7 @@ namespace Piccolo
         REFLECTION_BODY(MeshComponentRes);
 
     public:
-        /// 保存当前流程维护的m_sub_meshes 数据集合。
+        /// 保存子资源网格集合。
         std::vector<SubMeshRes> m_sub_meshes;
     };
 } // namespace Piccolo

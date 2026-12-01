@@ -65,7 +65,7 @@ namespace
             m_pass.updateAfterFramebufferRecreate(m_views[0]);
         }
 
-        /// 执行 render 对应的处理流程。
+        /// 记录离屏暗角 Pass，并把结果复制到主机可见缓冲。
         std::vector<uint8_t> render(const VignetteSettings& settings, const RHIViewport& viewport)
         {
             m_pass.setSettings(settings);
@@ -129,7 +129,7 @@ namespace
         }
 
     private:
-        /// 创建渲染渲染 Pass。
+        /// 创建RenderPass。
         void createRenderPass()
         {
             RHIAttachmentDescription attachments[2] {};
@@ -253,31 +253,31 @@ namespace
             m_rhi->freeMemory(m_readback_memory);
         }
 
-        /// 引用当前流程使用的m_rhi 数据。
+        /// 持有RHI 后端的引用或句柄。
         std::shared_ptr<VulkanRHI>      m_rhi;
-        /// 保存当前对象使用的渲染 Pass。
+        /// 保存渲染 Pass。
         VignettePass                    m_pass;
-        /// 引用当前流程使用的渲染渲染 Pass。
+        /// 持有RenderPass的引用或句柄。
         RHIRenderPass*                  m_render_pass {nullptr};
-        /// 引用当前流程使用的帧缓冲。
+        /// 持有帧缓冲的引用或句柄。
         RHIFramebuffer*                 m_framebuffer {nullptr};
-        /// 引用当前流程使用的m_images 数据。
+        /// 持有图像的引用或句柄。
         std::array<RHIImage*, 2>        m_images {};
-        /// 引用当前流程使用的m_views 数据。
+        /// 持有图像视图的引用或句柄。
         std::array<RHIImageView*, 2>    m_views {};
-        /// 引用当前流程使用的内存。
+        /// 持有内存的引用或句柄。
         std::array<RHIDeviceMemory*, 2> m_memory {};
-        /// 引用当前流程使用的m_readback 数据。
+        /// 持有GPU 回读缓冲的引用或句柄。
         RHIBuffer*                      m_readback {nullptr};
-        /// 引用当前流程使用的内存。
+        /// 持有内存的引用或句柄。
         RHIDeviceMemory*                m_readback_memory {nullptr};
-        /// 保存当前对象使用的m_width 数据。
+        /// 保存宽度。
         uint32_t                        m_width {0};
-        /// 保存当前对象使用的m_height 数据。
+        /// 保存高度。
         uint32_t                        m_height {0};
     };
 
-    /// 执行 verifyViewport 对应的处理流程。
+    /// 读回 GPU 像素并验证暗角在指定视口中的颜色衰减。
     void verifyViewport(OffscreenVignette& fixture, uint32_t image_width, const RHIViewport& viewport)
     {
         VignetteSettings settings;
@@ -317,7 +317,7 @@ namespace
     }
 } // namespace
 
-/// 执行 main 对应的处理流程。
+/// 解析启动参数并执行该可执行程序的主流程。
 int main()
 {
     try

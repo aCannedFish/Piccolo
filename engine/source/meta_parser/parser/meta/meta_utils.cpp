@@ -46,7 +46,7 @@ namespace Utils
         return getQualifiedName(cursor.getSpelling(), current_namespace);
     }
 
-    /// 执行 formatQualifiedName 对应的处理流程。
+    /// 格式化qualified_name 数据。
     std::string formatQualifiedName(std::string& source_string)
     {
         Utils::replace(source_string, '<', 'L');
@@ -106,7 +106,7 @@ namespace Utils
         return final_path;
     }
 
-    /// 执行 fatalError 对应的处理流程。
+    /// 记录不可恢复错误并终止当前解析流程。
     void fatalError(const std::string& error)
     {
         std::cerr << "Error: " << error << std::endl;
@@ -114,7 +114,7 @@ namespace Utils
         exit(EXIT_FAILURE);
     }
 
-    /// 执行 split 对应的处理流程。
+    /// 拆分当前对象。
     std::vector<std::string> split(std::string input, std::string pat)
     {
         std::vector<std::string> ret_list;
@@ -193,7 +193,7 @@ namespace Utils
         }
     }
 
-    /// 执行 trim 对应的处理流程。
+    /// 移除当前对象。
     std::string trim(const std::string& context)
     {
 
@@ -205,7 +205,7 @@ namespace Utils
         return ret_string;
     }
 
-    /// 执行 replace 对应的处理流程。
+    /// 替换当前对象。
     std::string replace(std::string& source_string, std::string sub_string, const std::string new_string)
     {
         std::string::size_type pos = 0;
@@ -216,7 +216,7 @@ namespace Utils
         return source_string;
     }
 
-    /// 执行 replace 对应的处理流程。
+    /// 替换当前对象。
     std::string replace(std::string& source_string, char taget_char, const char new_char)
     {
         std::replace(source_string.begin(), source_string.end(), taget_char, new_char);
@@ -230,7 +230,7 @@ namespace Utils
         return source_string;
     }
 
-    /// 执行 join 对应的处理流程。
+    /// 连接当前对象。
     std::string join(std::vector<std::string> context_list, std::string separator)
     {
         std::string ret_string;
@@ -247,7 +247,7 @@ namespace Utils
         return ret_string;
     }
 
-    /// 执行 trim 对应的处理流程。
+    /// 移除当前对象。
     std::string trim(std::string& source_string, const std::string trim_chars)
     {
         size_t left_pos = source_string.find_first_not_of(trim_chars);
@@ -300,7 +300,7 @@ namespace Utils
         return;
     }
 
-    /// 执行 replaceAll 对应的处理流程。
+    /// 替换all 数据。
     void replaceAll(std::string& resource_str, std::string sub_str, std::string new_str)
     {
         std::string::size_type pos = 0;
@@ -311,7 +311,7 @@ namespace Utils
         return;
     }
 
-    /// 执行 formatPathString 对应的处理流程。
+    /// 格式化字符串。
     unsigned long formatPathString(const std::string& path_string, std::string& out_string)
     {
         unsigned int ulRet             = 0;
@@ -345,7 +345,7 @@ namespace Utils
         out_string.append(out_sub_string[out_sub_string.size() - 1]);
         return 0;
     }
-    /// 执行 convertNameToUpperCamelCase 对应的处理流程。
+    /// 转换name_to_upper_camel_case 数据。
     std::string convertNameToUpperCamelCase(const std::string& name, std::string pat)
     {
         std::string ret_string;

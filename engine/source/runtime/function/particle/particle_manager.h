@@ -40,7 +40,7 @@ namespace Piccolo
                                    ParticleEmitterTransformDesc& transform_desc);
 
     private:
-        /// 保存当前对象使用的全局粒子。
+        /// 保存全局粒子。
         GlobalParticleRes m_global_particle_res;
     };
 } // namespace Piccolo

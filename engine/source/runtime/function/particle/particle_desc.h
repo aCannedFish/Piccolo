@@ -14,34 +14,34 @@ namespace Piccolo
     /// 保存粒子变换所需的配置与运行数据。
     struct ParticleEmitterTransformDesc
     {
-        /// 保存当前对象使用的m_id 数据。
+        /// 保存ID。
         ParticleEmitterID m_id;
-        /// 保存当前对象使用的位置。
+        /// 保存位置。
         Vector4           m_position;
-        /// 保存当前对象使用的旋转。
+        /// 保存旋转。
         Matrix4x4         m_rotation;
     };
 
     /// 保存粒子所需的配置与运行数据。
     struct ParticleEmitterDesc
     {
-        /// 保存当前对象使用的位置。
+        /// 保存位置。
         Vector4   m_position;
-        /// 保存当前对象使用的旋转。
+        /// 保存旋转。
         Matrix4x4 m_rotation;
-        /// 保存当前对象使用的m_velocity 数据。
+        /// 保存速度。
         Vector4   m_velocity;
-        /// 保存当前对象使用的m_acceleration 数据。
+        /// 保存加速度。
         Vector4   m_acceleration;
-        /// 保存当前对象使用的m_size 数据。
+        /// 保存尺寸。
         Vector3   m_size;
-        /// 保存当前对象使用的类型。
+        /// 保存类型。
         int       m_emitter_type;
-        /// 保存当前对象使用的m_life 数据。
+        /// 保存生命周期。
         Vector2   m_life;
-        /// 保存当前对象使用的m_padding 数据。
+        /// 保存对齐填充。
         Vector2   m_padding;
-        /// 保存当前对象使用的m_color 数据。
+        /// 保存颜色。
         Vector4   m_color;
 
         /// 构造 ParticleEmitterDesc 实例所需的状态。

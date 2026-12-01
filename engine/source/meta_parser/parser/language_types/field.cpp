@@ -16,7 +16,7 @@ Field::Field(const Cursor& cursor, const Namespace& current_namespace, Class* pa
     m_default       = ret_string;
 }
 
-/// 执行 shouldCompile 对应的处理流程。
+/// 检查是否需要compile 数据。
 bool Field::shouldCompile(void) const { return isAccessible(); }
 
 /// 检查accessible 数据。

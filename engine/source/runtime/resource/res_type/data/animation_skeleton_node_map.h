@@ -13,7 +13,7 @@ namespace Piccolo
         REFLECTION_BODY(AnimSkelMap);
 
     public:
-        /// 保存当前流程维护的convert 数据集合。
+        /// 保存动画骨骼映射集合。
         std::vector<int> convert;
     };
 

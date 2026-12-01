@@ -14,7 +14,7 @@ namespace Piccolo
         REFLECTION_BODY(BoneBlendWeight);
 
     public:
-        /// 保存当前流程维护的blend_weight 数据集合。
+        /// 保存混合权重集合。
         std::vector<float> blend_weight;
     };
 
@@ -25,15 +25,15 @@ namespace Piccolo
         REFLECTION_BODY(BlendStateWithClipData);
 
     public:
-        /// 保存当前对象使用的片段。
+        /// 保存片段。
         int                          clip_count {0};
-        /// 保存当前流程维护的片段集合。
+        /// 保存片段集合。
         std::vector<AnimationClip>   blend_clip;
-        /// 保存当前流程维护的映射表集合。
+        /// 保存映射表集合。
         std::vector<AnimSkelMap>     blend_anim_skel_map;
-        /// 保存当前流程维护的blend_weight 数据集合。
+        /// 保存混合权重集合。
         std::vector<BoneBlendWeight> blend_weight;
-        /// 保存当前流程维护的blend_ratio 数据集合。
+        /// 保存混合比例集合。
         std::vector<float>           blend_ratio;
     };
 
@@ -44,19 +44,19 @@ namespace Piccolo
         REFLECTION_BODY(BlendState);
 
     public:
-        /// 保存当前对象使用的片段。
+        /// 保存片段。
         int                      clip_count {0};
-        /// 保存当前流程维护的片段文件集合。
+        /// 保存片段文件集合。
         std::vector<std::string> blend_clip_file_path;
-        /// 保存当前流程维护的片段文件集合。
+        /// 保存片段文件集合。
         std::vector<float>       blend_clip_file_length;
-        /// 保存当前流程维护的映射表集合。
+        /// 保存映射表集合。
         std::vector<std::string> blend_anim_skel_map_path;
-        /// 保存当前流程维护的blend_weight 数据集合。
+        /// 保存混合权重集合。
         std::vector<float>       blend_weight;
-        /// 保存当前流程维护的文件集合。
+        /// 保存文件集合。
         std::vector<std::string> blend_mask_file_path;
-        /// 保存当前流程维护的blend_ratio 数据集合。
+        /// 保存混合比例集合。
         std::vector<float>       blend_ratio;
     };
 

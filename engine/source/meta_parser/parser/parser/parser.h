@@ -73,7 +73,7 @@ private:
     /// 保存反射和序列化生成器；MetaParser 负责其生命周期。
     std::vector<Generator::GeneratorInterface*> m_generators;
 
-    /// 记录m_is_show_errors 数据是否成立或启用。
+    /// 标记状态显示开关错误输出开关是否启用。
     bool m_is_show_errors;
 
 private:

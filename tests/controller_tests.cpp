@@ -45,7 +45,7 @@ namespace
         require(body != s_invalid_rigidbody_id, "Fixture body was created");
     }
 
-    /// 执行 testPlatformLanding 对应的处理流程。
+    /// 验证 PlatformLanding 对应的回归场景和边界行为。
     void testPlatformLanding(PhysicsScene& scene)
     {
         CharacterController controller {Capsule()};
@@ -57,7 +57,7 @@ namespace
         require(!controller.isGrounded(), "Jump clears grounded state");
     }
 
-    /// 执行 testWallAndSliding 对应的处理流程。
+    /// 验证 WallAndSliding 对应的回归场景和边界行为。
     void testWallAndSliding(PhysicsScene& scene)
     {
         CharacterController controller {Capsule()};
@@ -68,7 +68,7 @@ namespace
         requireNear(slide.y, 2.f, "Slide retains tangential movement", 0.02f);
     }
 
-    /// 执行 testFallingAlongWall 对应的处理流程。
+    /// 验证 FallingAlongWall 对应的回归场景和边界行为。
     void testFallingAlongWall(PhysicsScene& scene)
     {
         CharacterController controller {Capsule()};
@@ -77,7 +77,7 @@ namespace
         require(!controller.isGrounded(), "Wall cannot count as ground");
     }
 
-    /// 执行 testLeavingPlatform 对应的处理流程。
+    /// 验证 LeavingPlatform 对应的回归场景和边界行为。
     void testLeavingPlatform(PhysicsScene& scene)
     {
         CharacterController controller {Capsule()};
@@ -86,7 +86,7 @@ namespace
         require(!controller.isGrounded(), "Ground probe uses the final horizontal position");
     }
 
-    /// 执行 testCeiling 对应的处理流程。
+    /// 验证 Ceiling 对应的回归场景和边界行为。
     void testCeiling(PhysicsScene& scene)
     {
         CharacterController controller {Capsule()};
@@ -97,7 +97,7 @@ namespace
     }
 
     // Same compound boxes, spacing and capsule as the default level's Stairs and Player.
-    /// 执行 testStaircase 对应的处理流程。
+    /// 验证 Staircase 对应的回归场景和边界行为。
     void testStaircase(PhysicsScene& scene)
     {
         RigidBodyComponentRes stairs {};
@@ -148,7 +148,7 @@ namespace
         }
     }
 
-    /// 执行 testStepLimits 对应的处理流程。
+    /// 验证 StepLimits 对应的回归场景和边界行为。
     void testStepLimits(PhysicsScene& scene)
     {
         addBox(scene, Vector3(-7.f, -4.f, 0.25f), Vector3(0.6f, 0.6f, 0.25f));
@@ -173,7 +173,7 @@ namespace
         require(!controller.isGrounded() && ledge.z > 0.49f, "A large drop starts a real fall");
     }
 
-    /// 执行 testSweepContract 对应的处理流程。
+    /// 验证 SweepContract 对应的回归场景和边界行为。
     void testSweepContract(PhysicsScene& scene)
     {
         RigidBodyShape shape;
@@ -193,7 +193,7 @@ namespace
     }
 } // namespace
 
-/// 执行 main 对应的处理流程。
+/// 解析启动参数并执行该可执行程序的主流程。
 int main()
 {
     try

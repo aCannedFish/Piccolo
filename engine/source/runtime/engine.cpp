@@ -17,7 +17,7 @@ namespace Piccolo
     bool                            g_is_editor_mode {false};
     std::unordered_set<std::string> g_editor_tick_component_types {};
 
-    /// 启动随机数引擎。
+    /// 注册反射类型并按配置启动全部运行时系统。
     void PiccoloEngine::startEngine(const std::string& config_file_path)
     {
         Reflection::TypeMetaRegister::metaRegister();
@@ -27,7 +27,7 @@ namespace Piccolo
         LOG_INFO("engine start");
     }
 
-    /// 关闭随机数引擎。
+    /// 按依赖逆序关闭运行时系统并清空反射注册表。
     void PiccoloEngine::shutdownEngine()
     {
         LOG_INFO("engine shutdown");
@@ -42,7 +42,7 @@ namespace Piccolo
     /// 清理当前对象。
     void PiccoloEngine::clear() {}
 
-    /// 执行 run 对应的处理流程。
+    /// 进入主循环，持续更新逻辑和渲染，直到收到退出请求。
     void PiccoloEngine::run()
     {
         std::shared_ptr<WindowSystem> window_system = g_runtime_global_context.m_window_system;
@@ -97,14 +97,14 @@ namespace Piccolo
         return !should_window_close;
     }
 
-    /// 执行 logicalTick 对应的处理流程。
+    /// 更新当前世界、关卡和输入系统的逻辑状态。
     void PiccoloEngine::logicalTick(float delta_time)
     {
         g_runtime_global_context.m_world_manager->tick(delta_time);
         g_runtime_global_context.m_input_system->tick();
     }
 
-    /// 执行 rendererTick 对应的处理流程。
+    /// 提交本帧渲染系统更新和 GPU 命令。
     bool PiccoloEngine::rendererTick(float delta_time)
     {
         g_runtime_global_context.m_render_system->tick(delta_time);

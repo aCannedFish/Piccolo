@@ -16,7 +16,7 @@
 
 namespace Piccolo
 {
-    /// 执行 postLoadResource 对应的处理流程。
+    /// 资源反序列化后连接父对象，并创建组件运行时依赖。
     void MotorComponent::postLoadResource(std::weak_ptr<GObject> parent_object)
     {
         m_parent_object = parent_object;
@@ -102,7 +102,7 @@ namespace Piccolo
         transform_component->setPosition(m_target_position);
     }
 
-    /// 执行 calculatedDesiredHorizontalMoveSpeed 对应的处理流程。
+    /// 根据移动与冲刺输入更新水平速度比例。
     void MotorComponent::calculatedDesiredHorizontalMoveSpeed(unsigned int command, float delta_time)
     {
         bool has_move_command = ((unsigned int)GameCommand::forward | (unsigned int)GameCommand::backward |
@@ -149,7 +149,7 @@ namespace Piccolo
         return Math::sqrt(2.f * std::max(gravity, 0.f) * std::max(resource.m_jump_height, 0.f));
     }
 
-    /// 执行 calculatedDesiredVerticalMoveSpeed 对应的处理流程。
+    /// 根据跳跃状态和重力更新竖直速度。
     void MotorComponent::calculatedDesiredVerticalMoveSpeed(unsigned int command, float delta_time)
     {
         std::shared_ptr<PhysicsScene> physics_scene =
@@ -183,7 +183,7 @@ namespace Piccolo
         }
     }
 
-    /// 执行 calculatedDesiredMoveDirection 对应的处理流程。
+    /// 根据输入命令和角色朝向计算水平移动方向。
     void MotorComponent::calculatedDesiredMoveDirection(unsigned int command, const Quaternion& object_rotation)
     {
         if (m_jump_state == JumpState::idle)

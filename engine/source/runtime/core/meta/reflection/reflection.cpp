@@ -264,7 +264,7 @@ namespace Piccolo
             (std::get<0>(*m_functions))(instance, value);
         }
 
-        /// 返回所属类型类型元数据。
+        /// 返回所属类型的元数据。
         TypeMeta FieldAccessor::getOwnerTypeMeta()
         {
             // todo: should check validation

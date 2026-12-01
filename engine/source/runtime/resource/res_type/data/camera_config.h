@@ -13,11 +13,11 @@ namespace Piccolo
         REFLECTION_BODY(CameraPose);
 
     public:
-        /// 保存当前对象使用的位置。
+        /// 保存位置。
         Vector3 m_position;
-        /// 保存当前对象使用的m_target 数据。
+        /// 保存观察目标。
         Vector3 m_target;
-        /// 保存当前对象使用的m_up 数据。
+        /// 保存上方向。
         Vector3 m_up;
     };
 
@@ -28,13 +28,13 @@ namespace Piccolo
         REFLECTION_BODY(CameraConfig);
 
     public:
-        /// 保存当前对象使用的m_pose 数据。
+        /// 保存姿态。
         CameraPose m_pose;
-        /// 保存当前对象使用的m_aspect 数据。
+        /// 保存宽高比。
         Vector2    m_aspect;
-        /// 保存当前对象使用的m_z_far 数据。
+        /// 保存远裁剪面。
         float      m_z_far;
-        /// 保存当前对象使用的m_z_near 数据。
+        /// 保存近裁剪面。
         float      m_z_near;
     };
 } // namespace Piccolo

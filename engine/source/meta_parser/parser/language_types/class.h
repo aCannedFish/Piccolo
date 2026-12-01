@@ -11,7 +11,7 @@ struct BaseClass
     /// 构造 BaseClass 实例所需的状态。
     BaseClass(const Cursor& cursor);
 
-    /// 保存当前对象使用的name 数据。
+    /// 保存名称。
     std::string name;
 };
 

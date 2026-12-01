@@ -14,7 +14,7 @@ namespace Piccolo
         /// 构造 LuaComponent 实例所需的状态。
         LuaComponent() = default;
 
-        /// 执行 postLoadResource 对应的处理流程。
+        /// 资源反序列化后连接父对象，并创建组件运行时依赖。
         void postLoadResource(std::weak_ptr<GObject> parent_object) override;
 
         /// 更新当前对象。
@@ -31,10 +31,10 @@ namespace Piccolo
         /// 调用当前对象。
         static void invoke(std::weak_ptr<GObject> game_object, const char* name);
     protected:
-        /// 保存当前对象使用的状态。
+        /// 保存状态。
         sol::state m_lua_state;
         META(Enable)
-        /// 保存当前对象使用的m_lua_script 数据。
+        /// 保存Lua。
         std::string m_lua_script;
     };
 } // namespace Piccolo

@@ -290,11 +290,11 @@ namespace Piccolo
             ArrayAccessor(ArrayFunctionTuple* array_func);
 
         private:
-            /// 引用当前流程使用的m_func 数据。
+            /// 持有函数表的引用或句柄。
             ArrayFunctionTuple* m_func;
-            /// 引用当前流程使用的数组类型。
+            /// 持有数组类型的引用或句柄。
             const char*         m_array_type_name;
-            /// 引用当前流程使用的类型。
+            /// 持有类型的引用或句柄。
             const char*         m_element_type_name;
         };
 
@@ -314,9 +314,9 @@ namespace Piccolo
             ReflectionInstance& operator=(ReflectionInstance&& dest);
 
         public:
-            /// 保存当前对象使用的元数据。
+            /// 保存元数据。
             TypeMeta m_meta;
-            /// 引用当前流程使用的实例。
+            /// 持有实例的引用或句柄。
             void*    m_instance;
         };
 
@@ -459,10 +459,10 @@ namespace Piccolo
             operator bool() const { return (m_instance != nullptr); }
 
         private:
-            /// 保存当前对象使用的类型。
+            /// 保存类型。
             std::string m_type_name {""};
             typedef T   m_type;
-            /// 引用当前流程使用的实例。
+            /// 持有实例的引用或句柄。
             T*          m_instance {nullptr};
         };
 

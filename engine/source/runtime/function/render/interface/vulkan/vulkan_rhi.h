@@ -91,7 +91,7 @@ namespace Piccolo
         bool createComputePipelines(RHIPipelineCache* pipelineCache, uint32_t createInfoCount, const RHIComputePipelineCreateInfo* pCreateInfos, RHIPipeline*& pPipelines) override;
         /// 创建管线布局。
         bool createPipelineLayout(const RHIPipelineLayoutCreateInfo* pCreateInfo, RHIPipelineLayout* &pPipelineLayout) override;
-        /// 创建渲染渲染 Pass。
+        /// 创建RenderPass。
         bool createRenderPass(const RHIRenderPassCreateInfo* pCreateInfo, RHIRenderPass* &pRenderPass) override;
         /// 创建sampler 数据。
         bool createSampler(const RHISamplerCreateInfo* pCreateInfo, RHISampler* &pSampler) override;
@@ -99,7 +99,7 @@ namespace Piccolo
         bool createSemaphore(const RHISemaphoreCreateInfo* pCreateInfo, RHISemaphore* &pSemaphore) override;
 
         // command and command write
-        /// 执行 waitForFencesPFN 对应的处理流程。
+        /// 等待for_fences_pfn 数据。
         bool waitForFencesPFN(uint32_t fenceCount, RHIFence* const* pFence, RHIBool32 waitAll, uint64_t timeout) override;
         /// 重置fences_pfn 数据。
         bool resetFencesPFN(uint32_t fenceCount, RHIFence* const* pFences) override;
@@ -109,28 +109,28 @@ namespace Piccolo
         bool beginCommandBufferPFN(RHICommandBuffer* commandBuffer, const RHICommandBufferBeginInfo* pBeginInfo) override;
         /// 结束处理命令缓冲区。
         bool endCommandBufferPFN(RHICommandBuffer* commandBuffer) override;
-        /// 执行 cmdBeginRenderPassPFN 对应的处理流程。
+        /// 向命令缓冲记录RenderPass。
         void cmdBeginRenderPassPFN(RHICommandBuffer* commandBuffer, const RHIRenderPassBeginInfo* pRenderPassBegin, RHISubpassContents contents) override;
-        /// 执行 cmdNextSubpassPFN 对应的处理流程。
+        /// 向命令缓冲记录next_subpass_pfn 数据。
         void cmdNextSubpassPFN(RHICommandBuffer* commandBuffer, RHISubpassContents contents) override;
-        /// 执行 cmdEndRenderPassPFN 对应的处理流程。
+        /// 向命令缓冲记录RenderPass。
         void cmdEndRenderPassPFN(RHICommandBuffer* commandBuffer) override;
-        /// 执行 cmdBindPipelinePFN 对应的处理流程。
+        /// 向命令缓冲记录管线。
         void cmdBindPipelinePFN(RHICommandBuffer* commandBuffer, RHIPipelineBindPoint pipelineBindPoint, RHIPipeline* pipeline) override;
-        /// 执行 cmdSetViewportPFN 对应的处理流程。
+        /// 向命令缓冲记录视口。
         void cmdSetViewportPFN(RHICommandBuffer* commandBuffer, uint32_t firstViewport, uint32_t viewportCount, const RHIViewport* pViewports) override;
-        /// 执行 cmdSetScissorPFN 对应的处理流程。
+        /// 向命令缓冲记录set_scissor_pfn 数据。
         void cmdSetScissorPFN(RHICommandBuffer* commandBuffer, uint32_t firstScissor, uint32_t scissorCount, const RHIRect2D* pScissors) override;
-        /// 执行 cmdBindVertexBuffersPFN 对应的处理流程。
+        /// 向命令缓冲记录顶点。
         void cmdBindVertexBuffersPFN(
             RHICommandBuffer* commandBuffer,
             uint32_t firstBinding,
             uint32_t bindingCount,
             RHIBuffer* const* pBuffers,
             const RHIDeviceSize* pOffsets) override;
-        /// 执行 cmdBindIndexBufferPFN 对应的处理流程。
+        /// 向命令缓冲记录索引缓冲区。
         void cmdBindIndexBufferPFN(RHICommandBuffer* commandBuffer, RHIBuffer* buffer, RHIDeviceSize offset, RHIIndexType indexType) override;
-        /// 执行 cmdBindDescriptorSetsPFN 对应的处理流程。
+        /// 向命令缓冲记录描述符。
         void cmdBindDescriptorSetsPFN(
             RHICommandBuffer* commandBuffer,
             RHIPipelineBindPoint pipelineBindPoint,
@@ -140,47 +140,47 @@ namespace Piccolo
             const RHIDescriptorSet* const* pDescriptorSets,
             uint32_t dynamicOffsetCount,
             const uint32_t* pDynamicOffsets) override;
-        /// 执行 cmdDrawIndexedPFN 对应的处理流程。
+        /// 向命令缓冲记录draw_indexed_pfn 数据。
         void cmdDrawIndexedPFN(RHICommandBuffer* commandBuffer, uint32_t indexCount, uint32_t instanceCount, uint32_t firstIndex, int32_t vertexOffset, uint32_t firstInstance) override;
-        /// 执行 cmdClearAttachmentsPFN 对应的处理流程。
+        /// 向命令缓冲记录clear_attachments_pfn 数据。
         void cmdClearAttachmentsPFN(RHICommandBuffer* commandBuffer, uint32_t attachmentCount, const RHIClearAttachment* pAttachments, uint32_t rectCount, const RHIClearRect* pRects) override;
 
         /// 开始处理命令缓冲区。
         bool beginCommandBuffer(RHICommandBuffer* commandBuffer, const RHICommandBufferBeginInfo* pBeginInfo) override;
-        /// 执行 cmdCopyImageToBuffer 对应的处理流程。
+        /// 向命令缓冲记录图像缓冲区。
         void cmdCopyImageToBuffer(RHICommandBuffer* commandBuffer, RHIImage* srcImage, RHIImageLayout srcImageLayout, RHIBuffer* dstBuffer, uint32_t regionCount, const RHIBufferImageCopy* pRegions) override;
-        /// 执行 cmdCopyImageToImage 对应的处理流程。
+        /// 向命令缓冲记录图像图像。
         void cmdCopyImageToImage(RHICommandBuffer* commandBuffer, RHIImage* srcImage, RHIImageAspectFlagBits srcFlag, RHIImage* dstImage, RHIImageAspectFlagBits dstFlag, uint32_t width, uint32_t height) override;
-        /// 执行 cmdCopyBuffer 对应的处理流程。
+        /// 向命令缓冲记录缓冲区。
         void cmdCopyBuffer(RHICommandBuffer* commandBuffer, RHIBuffer* srcBuffer, RHIBuffer* dstBuffer, uint32_t regionCount, RHIBufferCopy* pRegions) override;
-        /// 执行 cmdDraw 对应的处理流程。
+        /// 向命令缓冲记录draw 数据。
         void cmdDraw(RHICommandBuffer* commandBuffer, uint32_t vertexCount, uint32_t instanceCount, uint32_t firstVertex, uint32_t firstInstance) override;
-        /// 执行 cmdPushConstants 对应的处理流程。
+        /// 向命令缓冲记录push_constants 数据。
         void cmdPushConstants(RHICommandBuffer* command_buffer,
                               RHIPipelineLayout* layout,
                               RHIShaderStageFlags stage_flags,
                               uint32_t offset,
                               uint32_t size,
                               const void* values) override;
-        /// 执行 cmdDispatch 对应的处理流程。
+        /// 向命令缓冲记录dispatch 数据。
         void cmdDispatch(RHICommandBuffer* commandBuffer, uint32_t groupCountX, uint32_t groupCountY, uint32_t groupCountZ) override;
-        /// 执行 cmdDispatchIndirect 对应的处理流程。
+        /// 向命令缓冲记录dispatch_indirect 数据。
         void cmdDispatchIndirect(RHICommandBuffer* commandBuffer, RHIBuffer* buffer, RHIDeviceSize offset) override;
-        /// 执行 cmdPipelineBarrier 对应的处理流程。
+        /// 向命令缓冲记录管线。
         void cmdPipelineBarrier(RHICommandBuffer* commandBuffer, RHIPipelineStageFlags srcStageMask, RHIPipelineStageFlags dstStageMask, RHIDependencyFlags dependencyFlags, uint32_t memoryBarrierCount, const RHIMemoryBarrier* pMemoryBarriers, uint32_t bufferMemoryBarrierCount, const RHIBufferMemoryBarrier* pBufferMemoryBarriers, uint32_t imageMemoryBarrierCount, const RHIImageMemoryBarrier* pImageMemoryBarriers) override;
         /// 结束处理命令缓冲区。
         bool endCommandBuffer(RHICommandBuffer* commandBuffer) override;
         /// 更新描述符。
         void updateDescriptorSets(uint32_t descriptorWriteCount, const RHIWriteDescriptorSet* pDescriptorWrites, uint32_t descriptorCopyCount, const RHICopyDescriptorSet* pDescriptorCopies) override;
-        /// 执行 queueSubmit 对应的处理流程。
+        /// 提交到队列submit 数据。
         bool queueSubmit(RHIQueue* queue, uint32_t submitCount, const RHISubmitInfo* pSubmits, RHIFence* fence) override;
-        /// 执行 queueWaitIdle 对应的处理流程。
+        /// 提交到队列wait_idle 数据。
         bool queueWaitIdle(RHIQueue* queue) override;
         /// 重置命令。
         void resetCommandPool() override;
-        /// 执行 waitForFences 对应的处理流程。
+        /// 等待for_fences 数据。
         void waitForFences() override;
-        /// 执行 waitForFences 对应的处理流程。
+        /// 等待for_fences 数据。
         bool waitForFences(uint32_t fenceCount, const RHIFence* const* pFences, RHIBool32 waitAll, uint64_t timeout);
 
         // query
@@ -222,9 +222,9 @@ namespace Piccolo
         bool prepareBeforePass(std::function<void()> passUpdateAfterRecreateSwapchain) override;
         /// 提交rendering 数据。
         void submitRendering(std::function<void()> passUpdateAfterRecreateSwapchain) override;
-        /// 执行 pushEvent 对应的处理流程。
+        /// 压入事件。
         void pushEvent(RHICommandBuffer* commond_buffer, const char* name, const float* color) override;
-        /// 执行 popEvent 对应的处理流程。
+        /// 弹出事件。
         void popEvent(RHICommandBuffer* commond_buffer) override;
 
         // destory
@@ -260,164 +260,173 @@ namespace Piccolo
         void destroyCommandPool(RHICommandPool* commandPool) override;
         /// 销毁缓冲区。
         void destroyBuffer(RHIBuffer* &buffer) override;
-        /// 执行 freeCommandBuffers 对应的处理流程。
+        /// 释放命令。
         void freeCommandBuffers(RHICommandPool* commandPool, uint32_t commandBufferCount, RHICommandBuffer* pCommandBuffers) override;
 
         // memory
-        /// 执行 freeMemory 对应的处理流程。
+        /// 释放内存。
         void freeMemory(RHIDeviceMemory* &memory) override;
-        /// 执行 mapMemory 对应的处理流程。
+        /// 把指定设备内存范围映射到主机地址空间。
         bool mapMemory(RHIDeviceMemory* memory, RHIDeviceSize offset, RHIDeviceSize size, RHIMemoryMapFlags flags, void** ppData) override;
-        /// 执行 unmapMemory 对应的处理流程。
+        /// 结束指定设备内存的主机映射。
         void unmapMemory(RHIDeviceMemory* memory) override;
-        /// 执行 invalidateMappedMemoryRanges 对应的处理流程。
+        /// 使主机映射范围失效，以便读取设备写入的数据。
         void invalidateMappedMemoryRanges(void* pNext, RHIDeviceMemory* memory, RHIDeviceSize offset, RHIDeviceSize size) override;
-        /// 执行 flushMappedMemoryRanges 对应的处理流程。
+        /// 刷新内存。
         void flushMappedMemoryRanges(void* pNext, RHIDeviceMemory* memory, RHIDeviceSize offset, RHIDeviceSize size) override;
         
         //semaphores
         /// 返回纹理。
         RHISemaphore* &getTextureCopySemaphore(uint32_t index) override;
     public:
-        /// 保存当前对象使用的k_max_frames_in_flight 数据。
+        /// 保存最大值帧在途帧。
         static uint8_t const k_max_frames_in_flight {3};
 
         
-        /// 引用当前流程使用的m_graphics_queue 数据。
+        /// 持有图形队列队列的引用或句柄。
         RHIQueue* m_graphics_queue{ nullptr };
-        /// 引用当前流程使用的m_compute_queue 数据。
+        /// 持有计算管线队列的引用或句柄。
         RHIQueue* m_compute_queue{ nullptr };
 
-        /// 保存当前对象使用的交换链图像。
+        /// 保存交换链图像。
         RHIFormat m_swapchain_image_format{ RHI_FORMAT_UNDEFINED };
-        /// 引用当前流程使用的交换链。
+        /// 持有交换链的引用或句柄。
         std::vector<RHIImageView*> m_swapchain_imageviews;
-        /// 保存当前对象使用的交换链范围。
+        /// 保存交换链范围。
         RHIExtent2D m_swapchain_extent;
-        /// 保存当前对象使用的m_viewport 数据。
+        /// 保存视口。
         RHIViewport m_viewport;
-        /// 保存当前对象使用的m_scissor 数据。
+        /// 保存裁剪矩形。
         RHIRect2D m_scissor;
 
-        /// 保存当前对象使用的图像。
+        /// 保存图像。
         RHIFormat m_depth_image_format{ RHI_FORMAT_UNDEFINED };
         RHIImageView* m_depth_image_view = new VulkanImageView();
 
+        /// 引用当前流程使用的RHI 后端状态帧在途帧。
         RHIFence* m_rhi_is_frame_in_flight_fences[k_max_frames_in_flight];
 
         RHIDescriptorPool* m_descriptor_pool = new VulkanDescriptorPool();
 
-        /// 引用当前流程使用的命令。
+        /// 持有命令的引用或句柄。
         RHICommandPool* m_rhi_command_pool; 
 
+        /// 引用当前流程使用的命令。
         RHICommandBuffer* m_command_buffers[k_max_frames_in_flight];
         RHICommandBuffer* m_current_command_buffer = new VulkanCommandBuffer();
 
-        /// 保存当前对象使用的m_queue_indices 数据。
+        /// 保存队列索引。
         QueueFamilyIndices m_queue_indices;
 
-        /// 引用当前流程使用的窗口。
+        /// 持有窗口的引用或句柄。
         GLFWwindow*        m_window {nullptr};
-        /// 保存当前对象使用的实例。
+        /// 保存实例。
         VkInstance         m_instance {nullptr};
-        /// 保存当前对象使用的m_surface 数据。
+        /// 保存表面。
         VkSurfaceKHR       m_surface {nullptr};
-        /// 保存当前对象使用的设备。
+        /// 保存设备。
         VkPhysicalDevice   m_physical_device {nullptr};
-        /// 保存当前对象使用的设备。
+        /// 保存设备。
         VkDevice           m_device {nullptr};
-        /// 保存当前对象使用的m_present_queue 数据。
+        /// 保存呈现模式队列。
         VkQueue            m_present_queue {nullptr};
 
-        /// 保存当前对象使用的交换链。
+        /// 保存交换链。
         VkSwapchainKHR           m_swapchain {nullptr};
-        /// 保存当前流程维护的交换链集合。
+        /// 保存交换链集合。
         std::vector<VkImage>     m_swapchain_images;
 
         RHIImage*        m_depth_image = new VulkanImage();
-        /// 保存当前对象使用的图像内存。
+        /// 保存图像内存。
         VkDeviceMemory m_depth_image_memory {nullptr};
 
-        /// 保存当前流程维护的交换链集合。
+        /// 保存交换链集合。
         std::vector<VkFramebuffer> m_swapchain_framebuffers;
 
         // asset allocator use VMA library
-        /// 保存当前对象使用的m_assets_allocator 数据。
+        /// 保存分配器集合。
         VmaAllocator m_assets_allocator;
 
         // function pointers
-        /// 保存当前对象使用的_vkCmdBeginDebugUtilsLabelEXT 数据。
+        /// 保存Vulkan 对象调试状态标签。
         PFN_vkCmdBeginDebugUtilsLabelEXT _vkCmdBeginDebugUtilsLabelEXT;
-        /// 保存当前对象使用的_vkCmdEndDebugUtilsLabelEXT 数据。
+        /// 保存Vulkan 对象调试状态标签。
         PFN_vkCmdEndDebugUtilsLabelEXT   _vkCmdEndDebugUtilsLabelEXT;
-        /// 保存当前对象使用的_vkWaitForFences 数据。
+        /// 保存Vulkan 对象等待条件。
         PFN_vkWaitForFences         _vkWaitForFences;
-        /// 保存当前流程维护的_vkResetFences 数据集合。
+        /// 保存Vulkan 对象集合。
         PFN_vkResetFences           _vkResetFences;
-        /// 保存当前流程维护的命令集合。
+        /// 保存命令集合。
         PFN_vkResetCommandPool      _vkResetCommandPool;
-        /// 保存当前对象使用的命令缓冲区。
+        /// 保存命令缓冲区。
         PFN_vkBeginCommandBuffer    _vkBeginCommandBuffer;
-        /// 保存当前对象使用的命令缓冲区。
+        /// 保存命令缓冲区。
         PFN_vkEndCommandBuffer      _vkEndCommandBuffer;
-        /// 保存当前对象使用的渲染渲染 Pass。
+        /// 保存RenderPass。
         PFN_vkCmdBeginRenderPass    _vkCmdBeginRenderPass;
-        /// 保存当前对象使用的_vkCmdNextSubpass 数据。
+        /// 保存Vulkan 对象下一个值subpass。
         PFN_vkCmdNextSubpass        _vkCmdNextSubpass;
-        /// 保存当前对象使用的渲染渲染 Pass。
+        /// 保存RenderPass。
         PFN_vkCmdEndRenderPass      _vkCmdEndRenderPass;
-        /// 保存当前对象使用的管线。
+        /// 保存管线。
         PFN_vkCmdBindPipeline       _vkCmdBindPipeline;
-        /// 保存当前对象使用的_vkCmdSetViewport 数据。
+        /// 保存Vulkan 对象视口。
         PFN_vkCmdSetViewport        _vkCmdSetViewport;
-        /// 保存当前对象使用的_vkCmdSetScissor 数据。
+        /// 保存Vulkan 对象裁剪矩形。
         PFN_vkCmdSetScissor         _vkCmdSetScissor;
-        /// 保存当前对象使用的顶点。
+        /// 保存顶点。
         PFN_vkCmdBindVertexBuffers  _vkCmdBindVertexBuffers;
-        /// 保存当前对象使用的索引缓冲区。
+        /// 保存索引缓冲区。
         PFN_vkCmdBindIndexBuffer    _vkCmdBindIndexBuffer;
-        /// 保存当前对象使用的描述符。
+        /// 保存描述符。
         PFN_vkCmdBindDescriptorSets _vkCmdBindDescriptorSets;
-        /// 保存当前对象使用的_vkCmdDrawIndexed 数据。
+        /// 保存Vulkan 对象绘制参数。
         PFN_vkCmdDrawIndexed        _vkCmdDrawIndexed;
-        /// 保存当前对象使用的_vkCmdClearAttachments 数据。
+        /// 保存Vulkan 对象清除参数。
         PFN_vkCmdClearAttachments   _vkCmdClearAttachments;
 
         // global descriptor pool
-        /// 保存当前对象使用的描述符。
+        /// 保存描述符。
         VkDescriptorPool m_vk_descriptor_pool;
 
         // command pool and buffers
-        /// 保存当前对象使用的帧索引。
+        /// 保存帧索引。
         uint8_t              m_current_frame_index {0};
+        /// 保存当前对象使用的命令。
         VkCommandPool        m_command_pools[k_max_frames_in_flight];
+        /// 保存当前对象使用的Vulkan 对象命令。
         VkCommandBuffer      m_vk_command_buffers[k_max_frames_in_flight];
+        /// 保存当前流程维护的图像渲染信号量集合。
         VkSemaphore          m_image_available_for_render_semaphores[k_max_frames_in_flight];
+        /// 保存当前流程维护的图像信号量集合。
         VkSemaphore          m_image_finished_for_presentation_semaphores[k_max_frames_in_flight];
+        /// 引用当前流程使用的图像信号量。
         RHISemaphore*        m_image_available_for_texturescopy_semaphores[k_max_frames_in_flight];
+        /// 记录状态帧在途帧是否成立或启用。
         VkFence              m_is_frame_in_flight_fences[k_max_frames_in_flight];
 
         // TODO: set
-        /// 保存当前对象使用的命令缓冲区。
+        /// 保存命令缓冲区。
         VkCommandBuffer   m_vk_current_command_buffer;
 
-        /// 保存当前对象使用的交换链图像索引。
+        /// 保存交换链图像索引。
         uint32_t m_current_swapchain_image_index;
 
     private:
-        /// 引用当前流程使用的m_validation_layers 数据。
+        /// 持有验证层的引用或句柄。
         const std::vector<char const*> m_validation_layers {"VK_LAYER_KHRONOS_validation"};
-        /// 保存当前对象使用的m_vulkan_api_version 数据。
+        /// 保存Vulkan 对象API 版本。
         uint32_t                       m_vulkan_api_version {VK_API_VERSION_1_0};
 
+        /// 引用当前流程使用的设备。
         std::vector<char const*> m_device_extensions = {VK_KHR_SWAPCHAIN_EXTENSION_NAME};
 
         // default sampler cache
-        /// 引用当前流程使用的nullptr 数据。
+        /// 持有线性采样器采样器的引用或句柄。
         RHISampler* m_linear_sampler = nullptr;
-        /// 引用当前流程使用的nullptr 数据。
+        /// 持有最近点采样器采样器的引用或句柄。
         RHISampler* m_nearest_sampler = nullptr;
-        /// 引用当前流程使用的映射表。
+        /// 持有映射表的引用或句柄。
         std::map<uint32_t, RHISampler*> m_mipmap_sampler_map;
 
     private:
@@ -447,27 +456,27 @@ namespace Piccolo
         bool isPointLightShadowEnabled() override;
 
     private:
-        /// 记录m_enable_validation_Layers 数据是否成立或启用。
+        /// 标记验证层是否启用。
         bool m_enable_validation_Layers{ true };
-        /// 记录m_enable_debug_utils_label 数据是否成立或启用。
+        /// 标记调试状态标签是否启用。
         bool m_enable_debug_utils_label{ true };
-        /// 记录光源阴影是否成立或启用。
+        /// 标记光源阴影是否启用。
         bool m_enable_point_light_shadow{ true };
 
         // used in descriptor pool creation
-        /// 保存当前对象使用的顶点网格。
+        /// 保存顶点网格。
         uint32_t m_max_vertex_blending_mesh_count{ 256 };
-        /// 保存当前对象使用的材质。
+        /// 保存材质。
         uint32_t m_max_material_count{ 256 };
 
         /// 检查validation_layer_support 数据。
         bool                     checkValidationLayerSupport();
         /// 返回required_extensions 数据。
         std::vector<const char*> getRequiredExtensions();
-        /// 执行 populateDebugMessengerCreateInfo 对应的处理流程。
+        /// 填充debug_messenger_create_info 数据。
         void                     populateDebugMessengerCreateInfo(VkDebugUtilsMessengerCreateInfoEXT& createInfo);
 
-        /// 保存当前对象使用的nullptr 数据。
+        /// 保存调试状态。
         VkDebugUtilsMessengerEXT m_debug_messenger = nullptr;
         /// 创建debug_utils_messenger_ext 数据。
         VkResult                 createDebugUtilsMessengerEXT(VkInstance                                instance,
@@ -485,7 +494,7 @@ namespace Piccolo
         bool                    checkDeviceExtensionSupport(VkPhysicalDevice physical_device);
         /// 检查设备。
         bool                    isDeviceSuitable(VkPhysicalDevice physical_device);
-        /// 执行 querySwapChainSupport 对应的处理流程。
+        /// 查询交换缓冲。
         SwapChainSupportDetails querySwapChainSupport(VkPhysicalDevice physical_device);
 
         /// 查找depth_format 数据。
@@ -496,12 +505,12 @@ namespace Piccolo
                                      VkFormatFeatureFlags         features);
 
         VkSurfaceFormatKHR
-        /// 执行 chooseSwapchainSurfaceFormatFromDetails 对应的处理流程。
+        /// 选择交换链。
         chooseSwapchainSurfaceFormatFromDetails(const std::vector<VkSurfaceFormatKHR>& available_surface_formats);
         VkPresentModeKHR
-                   /// 执行 chooseSwapchainPresentModeFromDetails 对应的处理流程。
+                   /// 选择交换链呈现模式。
                    chooseSwapchainPresentModeFromDetails(const std::vector<VkPresentModeKHR>& available_present_modes);
-        /// 执行 chooseSwapchainExtentFromDetails 对应的处理流程。
+        /// 选择交换链范围。
         VkExtent2D chooseSwapchainExtentFromDetails(const VkSurfaceCapabilitiesKHR& capabilities);
     };
 } // namespace Piccolo

@@ -73,7 +73,7 @@ namespace Piccolo
     }
 
 #ifdef ENABLE_PHYSICS_DEBUG_RENDERER
-    /// 执行 renderPhysicsWorld 对应的处理流程。
+    /// 把当前物理场景提交给 Jolt 调试渲染器。
     void PhysicsManager::renderPhysicsWorld(float delta_time)
     {
         std::shared_ptr<PhysicsScene> physics_scene =

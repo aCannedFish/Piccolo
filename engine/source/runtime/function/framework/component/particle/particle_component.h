@@ -20,24 +20,24 @@ namespace Piccolo
         /// 构造 ParticleComponent 实例所需的状态。
         ParticleComponent() {}
 
-        /// 执行 postLoadResource 对应的处理流程。
+        /// 资源反序列化后连接父对象，并创建组件运行时依赖。
         void postLoadResource(std::weak_ptr<GObject> parent_object) override;
 
         /// 更新当前对象。
         void tick(float delta_time) override;
 
     private:
-        /// 执行 computeGlobalTransform 对应的处理流程。
+        /// 计算全局变换。
         void computeGlobalTransform();
 
         META(Enable)
-        /// 保存当前对象使用的粒子。
+        /// 保存粒子。
         ParticleComponentRes m_particle_res;
 
-        /// 保存当前对象使用的变换。
+        /// 保存变换。
         Matrix4x4 m_local_transform;
 
-        /// 保存当前对象使用的变换。
+        /// 保存变换。
         ParticleEmitterTransformDesc m_transform_desc;
     };
 } // namespace Piccolo

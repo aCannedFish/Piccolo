@@ -59,9 +59,9 @@ namespace Piccolo
         Capsule        m_capsule;
         /// 保存用于物理查询的胶囊刚体形状及局部偏移。
         RigidBodyShape m_rigidbody_shape;
-        /// 记录m_is_grounded 数据是否成立或启用。
+        /// 标记状态接地状态是否启用。
         bool           m_is_grounded {false};
-        /// 记录m_hit_ceiling 数据是否成立或启用。
+        /// 标记命中触顶状态是否启用。
         bool           m_hit_ceiling {false};
     };
 } // namespace Piccolo

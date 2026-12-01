@@ -66,7 +66,7 @@ namespace Piccolo
         /// 加载网格。
         StaticMeshData loadStaticMesh(std::string mesh_file, AxisAlignedBox& bounding_box);
 
-        /// 保存当前流程维护的映射表集合。
+        /// 保存映射表集合。
         std::unordered_map<MeshSourceDesc, AxisAlignedBox> m_bounding_box_cache_map;
     };
 } // namespace Piccolo

@@ -19,11 +19,11 @@ namespace Piccolo
     /// 保存渲染管线所需的配置与运行数据。
     struct RenderPipelineInitInfo
     {
-        /// 记录enable_fxaa 数据是否成立或启用。
+        /// 标记FXAA 开关是否启用。
         bool                                enable_fxaa {false};
-        /// 保存当前对象使用的vignette 数据。
+        /// 保存暗角参数。
         VignetteSettings vignette;
-        /// 引用当前流程使用的渲染资源。
+        /// 持有渲染资源的引用或句柄。
         std::shared_ptr<RenderResourceBase> render_resource;
     };
 
@@ -44,9 +44,9 @@ namespace Piccolo
 
         /// 准备渲染 Pass。
         virtual void preparePassData(std::shared_ptr<RenderResourceBase> render_resource);
-        /// 执行 forwardRender 对应的处理流程。
+        /// 使用前向路径记录并提交当前帧渲染命令。
         virtual void forwardRender(std::shared_ptr<RHI> rhi, std::shared_ptr<RenderResourceBase> render_resource);
-        /// 执行 deferredRender 对应的处理流程。
+        /// 使用延迟路径记录并提交当前帧渲染命令。
         virtual void deferredRender(std::shared_ptr<RHI> rhi, std::shared_ptr<RenderResourceBase> render_resource);
 
         /// 初始化uirender_backend 数据。
@@ -55,30 +55,30 @@ namespace Piccolo
         virtual uint32_t getGuidOfPickedMesh(const Vector2& picked_uv) = 0;
 
     protected:
-        /// 引用当前流程使用的m_rhi 数据。
+        /// 持有RHI 后端的引用或句柄。
         std::shared_ptr<RHI> m_rhi;
 
-        /// 引用当前流程使用的光源渲染 Pass。
+        /// 持有光源渲染 Pass的引用或句柄。
         std::shared_ptr<RenderPassBase> m_directional_light_pass;
-        /// 引用当前流程使用的光源阴影渲染 Pass。
+        /// 持有光源阴影渲染 Pass的引用或句柄。
         std::shared_ptr<RenderPassBase> m_point_light_shadow_pass;
-        /// 引用当前流程使用的相机渲染 Pass。
+        /// 持有相机渲染 Pass的引用或句柄。
         std::shared_ptr<RenderPassBase> m_main_camera_pass;
-        /// 引用当前流程使用的渲染 Pass。
+        /// 持有渲染 Pass的引用或句柄。
         std::shared_ptr<RenderPassBase> m_color_grading_pass;
-        /// 引用当前流程使用的渲染 Pass。
+        /// 持有渲染 Pass的引用或句柄。
         std::shared_ptr<RenderPassBase> m_fxaa_pass;
-        /// 引用当前流程使用的渲染 Pass。
+        /// 持有渲染 Pass的引用或句柄。
         std::shared_ptr<RenderPassBase> m_vignette_pass;
-        /// 引用当前流程使用的渲染 Pass。
+        /// 持有渲染 Pass的引用或句柄。
         std::shared_ptr<RenderPassBase> m_tone_mapping_pass;
-        /// 引用当前流程使用的界面渲染 Pass。
+        /// 持有界面渲染 Pass的引用或句柄。
         std::shared_ptr<RenderPassBase> m_ui_pass;
-        /// 引用当前流程使用的界面渲染 Pass。
+        /// 持有界面渲染 Pass的引用或句柄。
         std::shared_ptr<RenderPassBase> m_combine_ui_pass;
-        /// 引用当前流程使用的渲染 Pass。
+        /// 持有渲染 Pass的引用或句柄。
         std::shared_ptr<RenderPassBase> m_pick_pass;
-        /// 引用当前流程使用的粒子渲染 Pass。
+        /// 持有粒子渲染 Pass的引用或句柄。
         std::shared_ptr<RenderPassBase> m_particle_pass;
 
     };

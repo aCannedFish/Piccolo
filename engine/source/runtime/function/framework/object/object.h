@@ -79,16 +79,16 @@ namespace Piccolo
 #define tryGetComponentConst(COMPONENT_TYPE) tryGetComponentConst<const COMPONENT_TYPE>(#COMPONENT_TYPE)
 
     protected:
-        /// 保存当前对象使用的m_id 数据。
+        /// 保存ID。
         GObjectID   m_id {k_invalid_gobject_id};
-        /// 保存当前对象使用的m_name 数据。
+        /// 保存名称。
         std::string m_name;
-        /// 保存当前对象使用的m_definition_url 数据。
+        /// 保存资源定义。
         std::string m_definition_url;
 
         // we have to use the ReflectionPtr due to that the components need to be reflected 
         // in editor, and it's polymorphism
-        /// 保存当前流程维护的m_components 数据集合。
+        /// 保存组件集合。
         std::vector<Reflection::ReflectionPtr<Component>> m_components;
     };
 } // namespace Piccolo

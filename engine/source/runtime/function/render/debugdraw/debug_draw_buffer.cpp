@@ -12,7 +12,7 @@ namespace Piccolo
         m_font = font;
         setupDescriptorSet(); 
     }
-    /// 执行 destory 对应的处理流程。
+    /// 销毁该对象持有的运行时资源。
     void DebugDrawAllocator::destory()
     {
         clear();
@@ -31,7 +31,7 @@ namespace Piccolo
     /// 返回描述符。
     RHIDescriptorSet* &DebugDrawAllocator::getDescriptorSet() { return m_descriptor.descriptor_set[m_rhi->getCurrentFrameIndex()]; }
 
-    /// 执行 cacheVertexs 对应的处理流程。
+    /// 缓存vertexs 数据。
     size_t DebugDrawAllocator::cacheVertexs(const std::vector<DebugDrawVertex>& vertexs)
     {
         size_t offset = m_vertex_cache.size();
@@ -42,12 +42,12 @@ namespace Piccolo
         }
         return offset;
     }
-    /// 执行 cacheUniformObject 对应的处理流程。
+    /// 缓存对象。
     void DebugDrawAllocator::cacheUniformObject(Matrix4x4 proj_view_matrix)
     {
         m_uniform_buffer_object.proj_view_matrix = proj_view_matrix;
     }
-    /// 执行 cacheUniformDynamicObject 对应的处理流程。
+    /// 缓存对象。
     size_t DebugDrawAllocator::cacheUniformDynamicObject(const std::vector<std::pair<Matrix4x4, Vector4> >& model_colors)
     {
         size_t offset = m_uniform_buffer_dynamic_object_cache.size();
@@ -71,7 +71,7 @@ namespace Piccolo
         return m_uniform_buffer_dynamic_object_cache.size();
     }
 
-    /// 执行 allocator 对应的处理流程。
+    /// 返回当前调试绘制缓冲使用的线性分配器。
     void DebugDrawAllocator::allocator()
     {
 
@@ -159,7 +159,7 @@ namespace Piccolo
         }
     }
 
-    /// 执行 flushPendingDelete 对应的处理流程。
+    /// 刷新pending_delete 数据。
     void DebugDrawAllocator::flushPendingDelete()
     {
         uint32_t current_frame_to_delete = (m_current_frame + 1) % k_deferred_delete_resource_frame_count;

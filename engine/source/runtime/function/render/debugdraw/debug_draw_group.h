@@ -11,29 +11,29 @@ namespace Piccolo
     class DebugDrawGroup
     {
     private:
-        /// 保存当前对象使用的m_mutex 数据。
+        /// 保存互斥量。
         std::mutex m_mutex;
 
-        /// 保存当前对象使用的m_name 数据。
+        /// 保存名称。
         std::string m_name;
 
-        /// 保存当前对象使用的m_points 数据。
+        /// 保存点。
         std::list<DebugDrawPoint>    m_points;
-        /// 保存当前对象使用的m_lines 数据。
+        /// 保存线段。
         std::list<DebugDrawLine>     m_lines;
-        /// 保存当前对象使用的m_triangles 数据。
+        /// 保存三角形。
         std::list<DebugDrawTriangle> m_triangles;
-        /// 保存当前对象使用的m_quads 数据。
+        /// 保存四边形。
         std::list<DebugDrawQuad>     m_quads;
-        /// 保存当前对象使用的m_boxes 数据。
+        /// 保存包围盒。
         std::list<DebugDrawBox>      m_boxes;
-        /// 保存当前对象使用的m_cylinders 数据。
+        /// 保存圆柱体。
         std::list<DebugDrawCylinder> m_cylinders;
-        /// 保存当前对象使用的m_spheres 数据。
+        /// 保存球体。
         std::list<DebugDrawSphere>   m_spheres;
-        /// 保存当前对象使用的m_capsules 数据。
+        /// 保存胶囊体。
         std::list<DebugDrawCapsule>  m_capsules;
-        /// 保存当前对象使用的m_texts 数据。
+        /// 保存文本。
         std::list<DebugDrawText>     m_texts;
 
     public:

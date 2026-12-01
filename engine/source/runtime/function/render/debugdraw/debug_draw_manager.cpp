@@ -27,7 +27,7 @@ namespace Piccolo
         m_buffer_allocator->initialize(m_font);
     }
 
-    /// 执行 destory 对应的处理流程。
+    /// 销毁该对象持有的运行时资源。
     void DebugDrawManager::destory()
     {
         for (uint8_t i = 0; i < DebugDrawPipelineType::_debug_draw_pipeline_type_count; i++)
@@ -74,7 +74,7 @@ namespace Piccolo
 
     }
 
-    /// 执行 swapDataToRender 对应的处理流程。
+    /// 交换渲染。
     void DebugDrawManager::swapDataToRender()
     {
         std::lock_guard<std::mutex> guard(m_mutex);

@@ -36,7 +36,7 @@ namespace Piccolo
         PhysicsControllerConfig() {}
         /// 释放 PhysicsControllerConfig 实例所需的状态。
         ~PhysicsControllerConfig() {}
-        /// 保存当前对象使用的m_capsule_shape 数据。
+        /// 保存胶囊体碰撞形状。
         Capsule m_capsule_shape;
     };
 
@@ -53,23 +53,23 @@ namespace Piccolo
         /// 释放 MotorComponentRes 实例所需的状态。
         ~MotorComponentRes();
 
-        /// 保存当前对象使用的m_move_speed 数据。
+        /// 保存移动速度。
         float m_move_speed { 0.f};
-        /// 保存当前对象使用的m_jump_height 数据。
+        /// 保存跳跃高度。
         float m_jump_height {0.f};
-        /// 记录m_use_jump_initial_speed 数据是否成立或启用。
+        /// 标记跳跃初始状态速度是否启用。
         bool m_use_jump_initial_speed {false};
         float m_jump_initial_speed {4.5f}; // Metres per second along the world Z axis.
-        /// 保存当前对象使用的m_max_move_speed_ratio 数据。
+        /// 保存最大值移动速度比例。
         float m_max_move_speed_ratio { 0.f};
-        /// 保存当前对象使用的m_max_sprint_speed_ratio 数据。
+        /// 保存最大值冲刺速度比例。
         float m_max_sprint_speed_ratio { 0.f};
-        /// 保存当前对象使用的m_move_acceleration 数据。
+        /// 保存移动加速度。
         float m_move_acceleration {0.f};
-        /// 保存当前对象使用的m_sprint_acceleration 数据。
+        /// 保存冲刺加速度。
         float m_sprint_acceleration { 0.f};
 
-        /// 保存当前对象使用的控制器配置。
+        /// 保存控制器配置。
         Reflection::ReflectionPtr<ControllerConfig> m_controller_config;
     };
 } // namespace Piccolo

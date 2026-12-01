@@ -18,7 +18,7 @@ namespace Piccolo
         Vector4    m_velocity;          // velocity base & variance
         Vector4    m_acceleration;      // acceleration base & variance
         Vector3    m_size;              // size base & variance
-        /// 保存当前对象使用的类型。
+        /// 保存类型。
         int        m_emitter_type;
         Vector2    m_life;  // life base & variance
         Vector4    m_color; // color rgba

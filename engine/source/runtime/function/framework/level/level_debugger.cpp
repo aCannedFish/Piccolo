@@ -40,7 +40,7 @@ namespace Piccolo
         }
     }
 
-    /// 执行 showAllBones 对应的处理流程。
+    /// 显示all_bones 数据。
     void LevelDebugger::showAllBones(std::shared_ptr<Level> level) const
     {
         const LevelObjectsMap& go_map = level->getAllGObjects();
@@ -50,14 +50,14 @@ namespace Piccolo
         }
     }
 
-    /// 执行 showBones 对应的处理流程。
+    /// 显示bones 数据。
     void LevelDebugger::showBones(std::shared_ptr<Level> level, GObjectID go_id) const
     {
         std::shared_ptr<GObject> gobject = level->getGObjectByID(go_id).lock();
         drawBones(gobject);
     }
 
-    /// 执行 showAllBonesName 对应的处理流程。
+    /// 显示all_bones_name 数据。
     void LevelDebugger::showAllBonesName(std::shared_ptr<Level> level) const
     {
         const LevelObjectsMap& go_map = level->getAllGObjects();
@@ -67,14 +67,14 @@ namespace Piccolo
         }
     }
 
-    /// 执行 showBonesName 对应的处理流程。
+    /// 显示bones_name 数据。
     void LevelDebugger::showBonesName(std::shared_ptr<Level> level, GObjectID go_id) const
     {
         std::shared_ptr<GObject> gobject = level->getGObjectByID(go_id).lock();
         drawBonesName(gobject);
     }
 
-    /// 执行 showAllBoundingBox 对应的处理流程。
+    /// 显示包围盒。
     void LevelDebugger::showAllBoundingBox(std::shared_ptr<Level> level) const
     {
         const LevelObjectsMap& go_map = level->getAllGObjects();
@@ -84,14 +84,14 @@ namespace Piccolo
         }
     }
 
-    /// 执行 showBoundingBox 对应的处理流程。
+    /// 显示包围盒。
     void LevelDebugger::showBoundingBox(std::shared_ptr<Level> level, GObjectID go_id) const
     {
         std::shared_ptr<GObject> gobject = level->getGObjectByID(go_id).lock();
         drawBoundingBox(gobject);
     }
 
-    /// 执行 showCameraInfo 对应的处理流程。
+    /// 显示相机。
     void LevelDebugger::showCameraInfo(std::shared_ptr<Level> level) const
     {
         std::shared_ptr<GObject> gobject = level->getCurrentActiveCharacter().lock()->getObject().lock();
